@@ -1,0 +1,19 @@
+seed: 42
+
+paths:
+  genimage_pool: "D:/Bitirme Projesi/GenImage"
+  png_control: "D:/Bitirme Projesi/GenImage/ValPng"
+  tiny_genimage: "D:/Bitirme Projesi/GenImage/TinyGenImage"
+  features: "D:/Bitirme Projesi/ai-content-detection/features"
+  results: "D:/Bitirme Projesi/ai-content-detection/results"
+
+# pool: işlenmiş havuz klasörü | png: ValPng kontrol seti | tiny: Tiny-GenImage (yoksa null)
+generators:
+  midjourney: {pool: Midjourney_jpeg96,               png: Midjourney,              tiny: imagenet_midjourney,     family: commercial}
+  sd14:       {pool: "Stable Diffusion V1.4_jpeg96",  png: "Stable Diffusion V1.4", tiny: null,                    family: latent_diffusion}
+  sd15:       {pool: stable_diffusion_v_1_5_jpeg96,   png: stable_diffusion_v_1_5,  tiny: imagenet_ai_0424_sdv5,   family: latent_diffusion}
+  wukong:     {pool: wukong_jpeg96,                   png: wukong,                  tiny: imagenet_ai_0424_wukong, family: latent_diffusion}
+  vqdm:       {pool: VQDM_jpeg96,                     png: VQDM,                    tiny: imagenet_ai_0419_vqdm,   family: latent_diffusion}
+  adm:        {pool: ADM_jpeg96,                      png: ADM,                     tiny: imagenet_ai_0508_adm,    family: pixel_diffusion}
+  glide:      {pool: Glide_jpeg96,                    png: Glide,                   tiny: imagenet_glide,          family: pixel_diffusion}
+  biggan:     {pool: BigGan_jpeg96,                   png: BigGAN,                  tiny: imagenet_ai_0419_biggan, family: gan}

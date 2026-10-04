@@ -1,0 +1,19 @@
+# Veri ve büyük çıktılar
+data/
+features/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Ortam
+.env
+.vscode/
+.idea/
