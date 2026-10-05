@@ -5,6 +5,7 @@ paths:
   png_control: "D:/Bitirme Projesi/GenImage/ValPng"
   tiny_genimage: "D:/Bitirme Projesi/GenImage/TinyGenImage"
   features: "D:/Bitirme Projesi/ai-content-detection/features"
+  fitdev: "D:/Bitirme Projesi/GenImage_fitdev_v1"
   results: "D:/Bitirme Projesi/ai-content-detection/results"
 
 # pool: işlenmiş havuz klasörü | png: ValPng kontrol seti | tiny: Tiny-GenImage (yoksa null)

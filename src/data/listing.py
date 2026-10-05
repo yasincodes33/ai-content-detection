@@ -8,7 +8,7 @@ Kaynaklar:
 import os
 import random
 from pathlib import Path
-
+from src.config import load_config
 
 IMG_EXT = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 SOURCES = {"pool": "genimage_pool", "png": "png_control", "tiny": "tiny_genimage"}

@@ -1,0 +1,17 @@
+﻿split,generator,gercek,q96_444_yuzde,kisa_kenar_224_alti_yuzde,gri_veya_cmyk
+dev,adm,1000,66.3,5.9,13
+dev,biggan,1000,65.1,6.8,17
+dev,glide,1000,65.9,8.3,19
+dev,midjourney,1000,67.1,7.3,15
+dev,sd14,1000,65.6,7.0,20
+dev,sd15,1000,65.6,7.8,20
+dev,vqdm,1000,64.5,7.7,18
+dev,wukong,1000,64.6,7.4,12
+fit,adm,4000,66.5,7.68,67
+fit,biggan,4000,65.5,7.78,64
+fit,glide,4000,65.2,7.8,49
+fit,midjourney,4000,66.6,7.38,53
+fit,sd14,4000,64.7,8.15,71
+fit,sd15,4000,67.1,7.0,65
+fit,vqdm,4000,65.5,7.98,52
+fit,wukong,4000,64.8,7.68,70
