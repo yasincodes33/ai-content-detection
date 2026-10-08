@@ -1,0 +1,5 @@
+﻿split,cls,k1_etiket_hatasi,k2_dejenere_aday,k3_sizinti,k5_train_ici_kopya,k6_exif,k6_icc,k6_gri_dosya,k6_cmyk_rgba,k6_jpeg_profil_farkli,k6_kisa_kenar_224,k2_dejenere
+train,ai,137,361,3739,145,0,0,0,0,0,161996,35
+train,nature,0,23,895,5935,90673,362815,19970,23,436544,96363,0
+val,ai,9,10,0,0,0,0,0,0,0,6000,2
+val,nature,0,4,0,0,2150,16735,899,1,9067,903,0
