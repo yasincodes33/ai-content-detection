@@ -1,0 +1,24 @@
+# Hafif CI: sözdizimi/tanımsız ad kontrolü ve duman testleri. torch, veri ve GPU gerektirmez.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Bağımlılıklar
+        run: pip install -r requirements-ci.txt
+      - name: flake8 (sözdizimi hataları ve tanımsız adlar)
+        run: flake8 src tests --count --select=E9,F63,F7,F82 --show-source --statistics
+      - name: pytest
+        run: pytest -q

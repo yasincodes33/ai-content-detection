@@ -27,6 +27,7 @@ Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOG
   - `10_selection_protocol`  Katman/havuzlama seçim protokolü (E1 LOGO, E1b çapraz matris, E3 birleşimler)
 - `results/`  Tablolar (`first_lr/`, `selection/`, `noise/`, kök dizindeki veri denetimi tabloları) ve tez figürleri (`figures/`); her tablonun yanında deney kartı (`.json`)
 - `docs/data_card.md`  Veri kartı
+- `tests/`  Duman testleri (`pytest`); her push'ta GitHub Actions ile flake8 sözdizimi kontrolüyle birlikte çalışır (`.github/workflows/ci.yml`, `requirements-ci.txt`; torch ve veri gerektirmez)
 - `features/`, `data/`  Git'e girmez (özellikler: `features/<backbone>/<ön işleme>/<görünüm>/<bölüm>/`)
 
 Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring'ler ve ekran mesajları Türkçedir.
