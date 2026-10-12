@@ -1,0 +1,6 @@
+{
+ "key": "L18_avg+L23_avg+L24_avg",
+ "metric": "dengeli doğruluk, eşik 0",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "date": "2026-10-12T22:36:42"
+}

@@ -1,0 +1,14 @@
+{
+ "data": "mini_v2 fit (8 jeneratör × 4k+4k) → mini dev (8 × 1k+1k)",
+ "view": "clean",
+ "preprocess": {
+  "dinov3_l16": "rc256",
+  "dinov2_l14_reg": "rc224",
+  "clip_l14": "rc224"
+ },
+ "head": "StandardScaler + LR (L-BFGS)",
+ "bootstrap": 1000,
+ "protocol": "yalnız SD1.4 fit; C yalnız SD1.4 dev'inde [CS]; ortalamalar SD1.4 hariç 7 jeneratör",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "date": "2026-10-12T20:14:09"
+}

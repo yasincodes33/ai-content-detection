@@ -1,0 +1,5 @@
+﻿split,cls,k1_label_error,k2_degenerate_candidate,k3_leak,k5_train_duplicate,k6_exif,k6_icc,k6_gray_file,k6_cmyk_rgba,k6_jpeg_profile_mismatch,k6_short_side_224,k2_degenerate
+train,ai,137,361,3739,145,0,0,0,0,0,161996,35
+train,nature,0,23,895,5935,90673,362815,19970,23,436544,96363,0
+val,ai,9,10,0,0,0,0,0,0,0,6000,2
+val,nature,0,4,0,0,2150,16735,899,1,9067,903,0

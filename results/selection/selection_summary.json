@@ -1,0 +1,5 @@
+{
+ "description": "Spearman sıra korelasyonu: vekil ölçüt ~ SD1.4 tek kaynak, 7 jeneratör ortalaması (single7). multi = 8 jeneratör → dev; logo = 8 kat ortalaması; cross = SD1.4 dışındaki 7 kaynaktan tek kaynaklı eğitim → diğer jeneratörler; cross_nosd = yalnız MJ/ADM/GLIDE/VQDM/BigGAN kaynak.",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "date": "2026-10-12T22:36:42"
+}

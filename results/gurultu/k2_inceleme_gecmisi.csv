@@ -1,8 +1,0 @@
-﻿asama,incelenen,isaretlenen
-"Otomatik aday (std<3 ya da siyah oranı>0,95)",2681150,398
-"1. tur, değerlendirici A",398,325
-Gerçekler çıkarıldı (gerçekler K2 ile dışlanmaz),325,312
-"2. tur, değerlendirici A (kontrast açılmış)",312,88
-"2. tur, değerlendirici B (kontrast açılmış)",312,37
-Uzlaştırma (yalnızca anlaşmazlıklar),93,21
-Nihai K2,312,37

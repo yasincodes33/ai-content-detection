@@ -1,0 +1,4 @@
+﻿split,k6_jpeg_profile_mismatch,k6_short_side_224,k6_gray_file,k6_exif,k6_icc
+dev,34.5,7.4,1.5,7.3,28.5
+fit,34.7,7.7,1.6,7.0,27.7
+test,33.7,7.4,1.5,7.1,28.5

@@ -1,0 +1,39 @@
+﻿split,generator,cls,pool_path,reason
+dev,glide,ai,Glide_jpeg96/train/ai/GLIDE_1000_200_09_921_glide_00073.jpg,K2 degenerate
+fit,glide,ai,Glide_jpeg96/train/ai/GLIDE_1000_200_05_549_glide_00173.jpg,K2 degenerate
+fit,glide,nature,Glide_jpeg96/train/nature/n03773504_12375.jpg,duplicate within fit
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/119_sdv4_00007.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/209_sdv4_00119.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/236_sdv4_00165.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/251_sdv4_00155.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/295_sdv4_00056.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/309_sdv4_00183.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/310_sdv4_00123.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/361_sdv4_00139.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/455_sdv4_00095.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/561_sdv4_00095.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/613_sdv4_00157.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/674_sdv4_00044.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/719_sdv4_00139.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/806_sdv4_00077.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/862_sdv4_00066.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/871_sdv4_00137.jpg,fit-dev SD twin (fit side)
+fit,sd14,ai,Stable Diffusion V1.4_jpeg96/train/ai/930_sdv4_00030.jpg,fit-dev SD twin (fit side)
+fit,sd14,nature,Stable Diffusion V1.4_jpeg96/train/nature/n01774384_2121.jpg,duplicate within fit
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/015_sdv5_00166.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/020_sdv5_00166.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/240_sdv5_00030.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/263_sdv5_00057.jpg,K1 label error
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/295_sdv5_00001.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/367_sdv5_00085.jpg,K1 label error
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/385_sdv5_00138.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/400_sdv5_00193.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/459_sdv5_00022.jpg,K1 label error
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/562_sdv5_00126.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/587_sdv5_00028.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/680_sdv5_00190.jpg,K1 label error
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/828_sdv5_00111.jpg,fit-dev SD twin (fit side)
+fit,sd15,ai,stable_diffusion_v_1_5_jpeg96/train/ai/976_sdv5_00082.jpg,fit-dev SD twin (fit side)
+fit,sd15,nature,stable_diffusion_v_1_5_jpeg96/train/nature/n02096294_1396.jpg,fit-dev exact copy (fit side)
+fit,sd15,nature,stable_diffusion_v_1_5_jpeg96/train/nature/n02486261_20021.jpg,duplicate within fit
+fit,sd15,nature,stable_diffusion_v_1_5_jpeg96/train/nature/n02895154_40847.jpg,duplicate within fit

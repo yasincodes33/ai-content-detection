@@ -35,24 +35,24 @@ def fingerprint(path) -> dict:
             # Dosya üst verisi: piksel modeli görmez, ama metadata tabanlı bir ayırıcı görebilir
             out["exif"] = int(bool(im.info.get("exif")))
             out["icc"] = int(bool(im.info.get("icc_profile")))
-            out["progresif"] = int(bool(im.info.get("progressive") or im.info.get("progression")))
+            out["progressive"] = int(bool(im.info.get("progressive") or im.info.get("progression")))
             if im.format == "JPEG":
                 table = sorted(im.quantization[0])
-                out["kalite"] = next((q for q, ref in IJG_TABLES.items() if ref == table), None)
-                out["ornekleme"] = SAMPLING_NAMES[JpegImagePlugin.get_sampling(im)]
+                out["quality"] = next((q for q, ref in IJG_TABLES.items() if ref == table), None)
+                out["subsampling"] = SAMPLING_NAMES[JpegImagePlugin.get_sampling(im)]
             im.draft("RGB", (THUMB * 4, THUMB * 4))  # JPEG'i küçültülmüş çöz (hızlı)
             rgb = np.asarray(im.convert("RGB").resize((64, 64), Image.BILINEAR), dtype=np.float32)
         gray = rgb.mean(axis=2)
         g32 = np.asarray(Image.fromarray(gray.astype(np.uint8)).resize((THUMB, THUMB), Image.BILINEAR))
         out.update(
             phash=phash(g32),
-            ort=round(float(gray.mean()), 2),          # ortalama parlaklık
+            mean=round(float(gray.mean()), 2),         # ortalama parlaklık
             std=round(float(gray.std()), 2),           # kontrast; ~0 ise tek renk
-            siyah_orani=round(float((gray < 10).mean()), 4),
-            renk_std=round(float(rgb.std(axis=2).mean()), 2),  # ~0 ise renksiz (gri)
+            black_frac=round(float((gray < 10).mean()), 4),
+            color_std=round(float(rgb.std(axis=2).mean()), 2),  # ~0 ise renksiz (gri)
         )
     except Exception as e:  # okunamayan görüntü
-        out["hata"] = str(e)[:200]
+        out["error"] = str(e)[:200]
     return out
 
 

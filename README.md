@@ -3,16 +3,38 @@
 Jeneratörler arası genellenebilirlik analizi ve açıklanabilir web tabanlı tespit sistemi
 (Bitirme Projesi, 2026–2027).
 
+Yaklaşım: donuk görüntü backbone'larından (DINOv3-L/16 ana, DINOv2-L/14-reg yedek, CLIP-L/14 taban çizgisi)
+katman × havuzlama özellikleri çıkarılır, üzerine hafif bir başlık (StandardScaler + lojistik regresyon) eğitilir.
+Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOGO) protokolleriyle ölçülür.
+
 ## Yapı
-- `configs/`   Deney ve yol ayarları (`paths.yaml`)
-- `src/`       Ortak kod (veri, özellik çıkarımı, modeller, değerlendirme, açıklanabilirlik, web)
-- `notebooks/` Keşif ve deney notebook'ları (`src/`'yi çağırır)
-- `results/`   `experiments.csv` (her deney bir satır) ve figürler
-- `features/`, `data/`  Git'e girmez
+- `configs/`  Yol ayarları (`paths.yaml`) ve bölme manifestleri (`splits/mini_v2.csv`, `splits/fitdev_v1.csv`)
+- `src/`
+  - `data/`      Dosya listeleme, JPEG başlık analizi, parmak izi (`fingerprint.py`), gürültü bayrakları (`noise.py`), bölmeler (`splits.py`)
+  - `features/`  Backbone'lar (`backbones.py`), ön işleme (`preprocess.py`), bozulma görünümleri (`degradations.py`), özellik çıkarımı (`extract.py`)
+  - `models/`    Başlık: `linear.py` (`fit_head`, C taraması)
+  - `eval/`      Ölçütler ve tablolar (`metrics.py`), genelleme protokolleri (`protocols.py`)
+  - `explain/`, `app/`  Açıklanabilirlik ve web arayüzü (sonraki aşamalar)
+- `notebooks/`
+  - `01_jpeg96_compression`  Havuzun JPEG Q96'ya sıkıştırılması
+  - `02_data_audit`          Veri denetimi ve sıkıştırma boyut analizi
+  - `03_build_fitdev`        fit/dev v1 bölmesi (emekli, kayıt için)
+  - `04_noise_findings`      Kopya, sızıntı, SD ikizi ve etiket hatası bulguları; karantina
+  - `06_build_mini_v2`       mini_v2 bölmesi (jeneratör başına fit 4k+4k, dev 1k+1k, test 1k+1k)
+  - `07_s1c_metadata_baseline`  Yalnızca dosya bilgisiyle ayırt edilebilirlik (S1-c)
+  - `08_feature_extraction`  Mini set özellikleri (3 backbone × fit/dev/test)
+  - `09_first_lr`            İlk LR: çok kaynaklı ve SD1.4 tek kaynaklı tablolar, gerçek bayrak analizi
+  - `10_selection_protocol`  Katman/havuzlama seçim protokolü (E1 LOGO, E1b çapraz matris, E3 birleşimler)
+- `results/`  Tablolar (`first_lr/`, `selection/`, `noise/`, kök dizindeki veri denetimi tabloları) ve tez figürleri (`figures/`); her tablonun yanında deney kartı (`.json`)
+- `docs/data_card.md`  Veri kartı
+- `features/`, `data/`  Git'e girmez (özellikler: `features/<backbone>/<ön işleme>/<görünüm>/<bölüm>/`)
+
+Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring'ler ve ekran mesajları Türkçedir.
 
 ## Veri
 İşlenmiş GenImage havuzu repo dışında: `D:/Bitirme Projesi/GenImage/*_jpeg96`
-(sahteler JPEG Q=96 4:4:4, gerçekler byte byte kopya). Yollar `configs/paths.yaml` içinde.
+(sahteler JPEG Q=96 4:4:4, gerçekler byte byte kopya). Mini set `GenImage_mini_v2/`, karantinaya alınan
+dosyalar `GenImage_quarantine/` altında. Yollar `configs/paths.yaml` içinde.
 
 ## Lisans notu
 GenImage CC BY-NC-SA 4.0. Proje ticari olmayan akademik çalışmadır.

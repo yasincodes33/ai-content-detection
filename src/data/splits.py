@@ -27,10 +27,10 @@ from src.utils import Progress
 
 META_NAME = {"midjourney": "Midjourney", "sd14": "stable_diffusion_v_1_4", "sd15": "stable_diffusion_v_1_5",
              "wukong": "wukong", "vqdm": "VQDM", "adm": "ADM", "glide": "glide", "biggan": "BigGAN"}
-BAYRAK = ROOT / "data" / "gurultu" / "bayraklar_v2.parquet"
-VAL_PAYI = 1 / 9          # 80/10/10'da val / (train + val) = 10 / 90; mini test havuzu da aynı genişlikte
-DISLA = ["k1_etiket_hatasi", "k2_dejenere", "k3_sizinti", "k5_train_ici_kopya"]
-K6 = ["k6_exif", "k6_icc", "k6_gri_dosya", "k6_cmyk_rgba", "k6_jpeg_profil_farkli", "k6_kisa_kenar_224"]
+FLAGS_PATH = ROOT / "data" / "noise" / "flags_v2.parquet"
+VAL_FRAC = 1 / 9          # 80/10/10'da val / (train + val) = 10 / 90; mini test havuzu da aynı genişlikte
+EXCLUDE = ["k1_label_error", "k2_degenerate", "k3_leak", "k5_train_duplicate"]
+K6 = ["k6_exif", "k6_icc", "k6_gray_file", "k6_cmyk_rgba", "k6_jpeg_profile_mismatch", "k6_short_side_224"]
 
 
 def load_metadata() -> pd.DataFrame:
@@ -41,7 +41,7 @@ def load_metadata() -> pd.DataFrame:
     md["gen"] = parts[1].map({v: k for k, v in META_NAME.items()})
     md["split"], md["cls"] = parts[2], parts[3]
     md["stem"] = parts[4].str.rsplit(".", n=1).str[0]
-    return md.rename(columns={"class": "imagenet_class", "compression_rate": "orijinal_kalite"})
+    return md.rename(columns={"class": "imagenet_class", "compression_rate": "original_quality"})
 
 
 def allocate(caps: pd.Series, total: int, rng: np.random.Generator) -> pd.Series:
@@ -93,7 +93,7 @@ def build_manifest(fit_per_cls: int = 4000, dev_per_cls: int = 1000, seed: int |
                                      cls=cls, label=int(cls == "ai"), imagenet_class=c, stem=stem,
                                      pool_path=pool[cls][stem].relative_to(cfg["paths"]["genimage_pool"]).as_posix()))
     man = pd.DataFrame(rows)
-    man = man.merge(md[["gen", "cls", "stem", "width", "height", "orijinal_kalite"]]
+    man = man.merge(md[["gen", "cls", "stem", "width", "height", "original_quality"]]
                     .rename(columns={"gen": "generator"}), on=["generator", "cls", "stem"], how="left")
     man["path"] = (man["split"] + "/" + man["generator"] + "/" + man["cls"] + "/"
                    + man["pool_path"].str.rsplit("/", n=1).str[1])
@@ -102,31 +102,31 @@ def build_manifest(fit_per_cls: int = 4000, dev_per_cls: int = 1000, seed: int |
 
 # ---------- mini_v2 ----------
 
-def sabit_u(anahtar: pd.Series, seed: int) -> np.ndarray:
+def stable_u(key: pd.Series, seed: int) -> np.ndarray:
     """Anahtardan [0, 1) aralığında sabit sayı (sıradan ve örneklemeden bağımsız)."""
-    return np.array([int(hashlib.md5(f"{seed}:{k}".encode()).hexdigest()[:8], 16) / 2**32 for k in anahtar])
+    return np.array([int(hashlib.md5(f"{seed}:{k}".encode()).hexdigest()[:8], 16) / 2**32 for k in key])
 
 
-def adaylar(seed: int | None = None) -> pd.DataFrame:
+def candidates(seed: int | None = None) -> pd.DataFrame:
     """GenImage train'inde temiz görüntüler: bayraklar + ImageNet sınıfı + u."""
     cfg = load_config()
     seed = cfg["seed"] if seed is None else seed
-    b = pd.read_parquet(BAYRAK)
-    b = b[(b["split"] == "train") & ~b[DISLA].any(axis=1)].copy()
+    b = pd.read_parquet(FLAGS_PATH)
+    b = b[(b["split"] == "train") & ~b[EXCLUDE].any(axis=1)].copy()
     b["stem"] = b["file"].str.rsplit(".", n=1).str[0]
     md = load_metadata()
-    md = md.loc[md["split"] == "train", ["gen", "cls", "stem", "imagenet_class", "width", "height", "orijinal_kalite"]]
+    md = md.loc[md["split"] == "train", ["gen", "cls", "stem", "imagenet_class", "width", "height", "original_quality"]]
     b = b.merge(md.rename(columns={"gen": "generator"}), on=["generator", "cls", "stem"], how="left", validate="one_to_one")
     assert b["imagenet_class"].notna().all(), "metadata'da sınıfı bulunamayan dosya var"
-    havuz = {g: v["pool"] for g, v in cfg["generators"].items()}
-    b["pool_path"] = b["generator"].map(havuz) + "/train/" + b["cls"] + "/" + b["file"]
-    anahtar = b["k4_sd_ikiz"].where(b["k4_sd_ikiz"] != "", b["generator"] + "/" + b["cls"] + "/" + b["stem"])
-    b["u"] = sabit_u(anahtar, seed)
+    pool = {g: v["pool"] for g, v in cfg["generators"].items()}
+    b["pool_path"] = b["generator"].map(pool) + "/train/" + b["cls"] + "/" + b["file"]
+    key = b["k4_sd_twin"].where(b["k4_sd_twin"] != "", b["generator"] + "/" + b["cls"] + "/" + b["stem"])
+    b["u"] = stable_u(key, seed)
     return b
 
 
-def havuz_maskesi(u: pd.Series, bolum: str) -> pd.Series:
-    return {"dev": u < VAL_PAYI, "test": (u >= VAL_PAYI) & (u < 2 * VAL_PAYI), "fit": u >= 2 * VAL_PAYI}[bolum]
+def pool_mask(u: pd.Series, split: str) -> pd.Series:
+    return {"dev": u < VAL_FRAC, "test": (u >= VAL_FRAC) & (u < 2 * VAL_FRAC), "fit": u >= 2 * VAL_FRAC}[split]
 
 
 def build_mini_manifest(fit_per_cls: int = 4000, dev_per_cls: int = 1000, test_per_cls: int = 1000,
@@ -134,44 +134,44 @@ def build_mini_manifest(fit_per_cls: int = 4000, dev_per_cls: int = 1000, test_p
     """Jeneratör başına fit / dev / test: her biri ..._per_cls gerçek + ..._per_cls sahte."""
     cfg = load_config()
     seed = cfg["seed"] if seed is None else seed
-    b = adaylar(seed)
+    b = candidates(seed)
     rows = []
     for gi, gen in enumerate(generators()):
         rng = np.random.default_rng([seed, gi])
         g = b[b["generator"] == gen]
-        for ad, n in (("dev", dev_per_cls), ("test", test_per_cls), ("fit", fit_per_cls)):
-            t = g[havuz_maskesi(g["u"], ad)]
+        for name, n in (("dev", dev_per_cls), ("test", test_per_cls), ("fit", fit_per_cls)):
+            t = g[pool_mask(g["u"], name)]
             by_cls = {cls: t[t["cls"] == cls].groupby("imagenet_class")["stem"].apply(sorted) for cls in ("ai", "nature")}
             caps = pd.Series({c: min(len(by_cls["ai"].get(c, [])), len(by_cls["nature"].get(c, []))) for c in range(1000)})
             k = allocate(caps, n, rng)
             for cls in ("ai", "nature"):
                 for c in k[k > 0].index:
                     for stem in rng.permutation(by_cls[cls][c])[: int(k[c])]:
-                        rows.append((ad, gen, cls, stem))
+                        rows.append((name, gen, cls, stem))
     man = pd.DataFrame(rows, columns=["split", "generator", "cls", "stem"])
     man = man.merge(b.drop(columns="split"), on=["generator", "cls", "stem"], how="left", validate="one_to_one")
     man["family"] = man["generator"].map(family_of)
     man["label"] = (man["cls"] == "ai").astype(int)
     man["path"] = man["split"] + "/" + man["generator"] + "/" + man["cls"] + "/" + man["file"]
     cols = ["split", "generator", "family", "cls", "label", "imagenet_class", "stem", "pool_path", "path", "u",
-            "k4_sd_ikiz", "md5", "width", "height", "orijinal_kalite"] + K6
+            "k4_sd_twin", "md5", "width", "height", "original_quality"] + K6
     return man[cols].sort_values(["split", "generator", "cls", "imagenet_class", "stem"]).reset_index(drop=True)
 
 
-def dogrula_mini(man: pd.DataFrame, fit_per_cls: int = 4000, dev_per_cls: int = 1000, test_per_cls: int = 1000):
+def validate_mini(man: pd.DataFrame, fit_per_cls: int = 4000, dev_per_cls: int = 1000, test_per_cls: int = 1000):
     """Bölümün kurallara uyduğunu doğrular; hata varsa AssertionError verir."""
-    beklenen = {"fit": fit_per_cls, "dev": dev_per_cls, "test": test_per_cls}
+    expected = {"fit": fit_per_cls, "dev": dev_per_cls, "test": test_per_cls}
     n = man.groupby(["split", "generator", "cls"]).size()
     for (s, g, c), k in n.items():
-        assert k == beklenen[s], f"{s}/{g}/{c}: {k} ≠ {beklenen[s]}"
+        assert k == expected[s], f"{s}/{g}/{c}: {k} ≠ {expected[s]}"
     assert len(n) == 3 * len(generators()) * 2, "eksik bölüm/jeneratör/sınıf"
-    denge = man.groupby(["split", "generator", "imagenet_class", "cls"]).size().unstack(fill_value=0)
-    assert (denge["ai"] == denge["nature"]).all(), "bir sınıfta gerçek ve sahte sayısı eşit değil"
+    balance = man.groupby(["split", "generator", "imagenet_class", "cls"]).size().unstack(fill_value=0)
+    assert (balance["ai"] == balance["nature"]).all(), "bir sınıfta gerçek ve sahte sayısı eşit değil"
     assert not man["md5"].duplicated().any(), "aynı MD5 iki kez seçilmiş"
-    for s in beklenen:
-        assert havuz_maskesi(man.loc[man["split"] == s, "u"], s).all(), f"{s} kendi havuzunun dışından seçilmiş"
-    ikiz = man[man["k4_sd_ikiz"] != ""]
-    assert (ikiz.groupby("k4_sd_ikiz")["split"].nunique() == 1).all(), "SD ikizi iki bölüme bölünmüş"
+    for s in expected:
+        assert pool_mask(man.loc[man["split"] == s, "u"], s).all(), f"{s} kendi havuzunun dışından seçilmiş"
+    twins = man[man["k4_sd_twin"] != ""]
+    assert (twins.groupby("k4_sd_twin")["split"].nunique() == 1).all(), "SD ikizi iki bölüme bölünmüş"
     print("Doğrulama geçti:", len(man), "görüntü")
 
 
@@ -204,7 +204,7 @@ def copy_split(man: pd.DataFrame, dst_root: Path | None = None, workers: int | N
             prog.update()
     info = pd.DataFrame(info)
     if "md5" in man:
-        hatali = int((man["md5"].values != info["md5"].values).sum())
-        assert hatali == 0, f"{hatali} kopyanın MD5'i bayrak tablosuyla uyuşmuyor"
+        mismatched = int((man["md5"].values != info["md5"].values).sum())
+        assert mismatched == 0, f"{mismatched} kopyanın MD5'i bayrak tablosuyla uyuşmuyor"
         info = info.drop(columns="md5")
     return pd.concat([man.reset_index(drop=True), info], axis=1)
