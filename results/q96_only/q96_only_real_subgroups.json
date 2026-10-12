@@ -1,0 +1,68 @@
+{
+ "experiment": "2.1 Q96-only gerçek varyantı, SD1.4 tek kaynak, mini fit → mini dev",
+ "train_variants": {
+  "all": "bütün gerçekler",
+  "q96": "Q96 4:4:4 gerçekler + sınıf başına eşit sahte",
+  "all_n": "q96 ile aynı sahteler ve sınıf başına sayı, gerçekler profilsiz"
+ },
+ "eval_variants": {
+  "all": "bütün gerçekler",
+  "q96": "yalnızca Q96 4:4:4 gerçekler, sahtelerin hepsi"
+ },
+ "C": "SD1.4 dev'inde, eğitim varyantının gerçek profiliyle",
+ "selection": "sınıf içinde küçük u önce (deterministik)",
+ "bootstrap": 1000,
+ "keys": [
+  [
+   "dinov3_l16",
+   "rc256",
+   "L18_avg+L23_avg+L24_avg"
+  ],
+  [
+   "dinov3_l16",
+   "rc256",
+   "L23_avg"
+  ],
+  [
+   "dinov2_l14_reg",
+   "rc224",
+   "L18_avg+L23_avg+L24_avg"
+  ],
+  [
+   "clip_l14",
+   "rc224",
+   "L24_cls"
+  ]
+ ],
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-13T01:56:10"
+}
