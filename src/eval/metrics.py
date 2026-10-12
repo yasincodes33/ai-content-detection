@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import os
+from threadpoolctl import threadpool_info
 from scipy.stats import rankdata
 from sklearn.metrics import average_precision_score, roc_auc_score
 
@@ -105,6 +107,8 @@ def save_table(t: pd.DataFrame, name: str, card: dict, folder="first_lr") -> Pat
     target.mkdir(parents=True, exist_ok=True)
     t.to_csv(target / f"{name}.csv", index=False)
     card = {**card, "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+            "threads": {"env": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS")},
+                        "blas": sorted({(i["internal_api"], i["num_threads"]) for i in threadpool_info()})},
             "date": datetime.now().isoformat(timespec="seconds")}
     (target / f"{name}.json").write_text(json.dumps(card, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return target / f"{name}.csv"

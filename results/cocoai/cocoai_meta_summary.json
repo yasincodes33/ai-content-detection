@@ -1,0 +1,32 @@
+{
+ "experiment": "MS COCOAI meta veri tablosu (G5 hazırlığı)",
+ "dataset": "Rajarshi-Roy-research/Defactify_Image_Dataset",
+ "cache": "D:\\Bitirme Projesi\\MSCOCO AI\\Rajarshi-Roy-research___defactify_image_dataset\\default\\0.0.0",
+ "label_b": {
+  "0": "real_coco",
+  "1": "sd21",
+  "2": "sdxl",
+  "3": "sd3",
+  "4": "dalle3",
+  "5": "midjourney_v6"
+ },
+ "decode": "yok, yalnızca başlık (PIL + jpeg_info)",
+ "caption_alignment": {
+  "captions": 9884,
+  "6_rows_6_sources": 8330,
+  "split_crossing_captions": 55,
+  "other_shapes": {
+   "30": 1466,
+   "12": 45,
+   "36": 27,
+   "18": 6,
+   "42": 5,
+   "24": 2,
+   "54": 1,
+   "60": 1,
+   "48": 1
+  }
+ },
+ "per_image": "D:\\Bitirme Projesi\\ai-content-detection\\data\\cocoai\\cocoai_meta.parquet",
+ "date": "2026-10-13T01:26:24"
+}

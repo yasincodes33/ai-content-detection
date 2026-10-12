@@ -6,7 +6,7 @@
 |---|---|
 | **Proje** | Yapay Zekâ ile Üretilmiş Görüntü ve Videoların Açıklanabilir Tespiti (KTÜN Bilgisayar Mühendisliği Bitirme Projesi) |
 | **Danışman** | Prof. Dr. Erkan Ülker |
-| **Kart sürümü** | 0.1 (taslak), 9 Ekim 2026 |
+| **Kart sürümü** | 0.2 (taslak), 13 Ekim 2026 |
 | **Veri sürümleri** | Havuz `*_jpeg96`, parmak izi `fingerprints_v1`, bayraklar `flags_v2`, bölme `mini_v2` |
 | **Kaynak veri seti** | GenImage (Zhu vd., NeurIPS 2023 Datasets & Benchmarks) |
 | **Boyut** | 2.680.967 görüntü (1.331.167 gerçek + 1.349.800 sahte); 183'ü karantinada |
@@ -34,10 +34,12 @@ Literatür, GenImage'ın gerçek ve sahte sınıfları arasında içerikten bağ
 | `sd14` | Stable Diffusion V1.4 | Latent difüzyon | 512×512 | Metin |
 | `sd15` | Stable Diffusion V1.5 | Latent difüzyon | 512×512 | Metin |
 | `wukong` | Wukong | Latent difüzyon | 512×512 | Metin (Çince) |
-| `vqdm` | VQDM | Latent difüzyon | 256×256 | Sınıf / metin (kaynak makalede açık değil) |
+| `vqdm` | VQDM | Latent difüzyon | 256×256 | Metin (ImageNet sınıf adı istem olarak)¹ |
 | `adm` | ADM | Piksel difüzyon | 256×256 | ImageNet sınıf etiketi |
 | `glide` | GLIDE | Piksel difüzyon | 256×256 | Metin |
 | `biggan` | BigGAN | GAN | 128×128 | ImageNet sınıf etiketi |
+
+¹ GenImage makalesi VQDM'in koşullandırmasını açıkça yazmıyor. Grommelt vd. (2024, §2.2) VQDM'i MJ, SD, Wukong ve GLIDE ile birlikte ImageNet sınıf adlarını istem olarak kullanan metinden görüntüye modeller arasında sayıyor; ADM ve BigGAN sınıf koşullu. GenImage kod deposundan henüz teyit edilmedi.
 
 Gerçek görüntülerin hepsi ImageNet-1k'dan gelir. Her jeneratörün kendi gerçek alt kümesi vardır; alt kümeler birbirinden ayrıdır.
 
@@ -78,6 +80,20 @@ Havuzdaki sahteler JPEG'e çevrildiği ve orijinal PNG'ler silindiği için, sı
 | **Tiny-GenImage** | GenImage'ın birebir alt kümesi; 7 jeneratör (SD1.4 yok), jeneratör başına train 2.000+2.000, val 500+500; sahteler PNG | S1-a: PNG ile Q96 eğitiminin karşılaştırılması |
 
 Tiny val, GenImage val'ın (resmî test) alt kümesi olduğu için Tiny val üzerinde karar verilmez.
+
+### 2.5 Dış değerlendirme seti: MS COCOAI (G5)
+GenImage dışındaki, daha yeni jeneratörlere genellemeyi ölçmek için kullanılır (Roy vd., 2026; Hugging Face'te `Defactify_Image_Dataset`, yerelde HF `datasets` önbelleği olarak).
+
+| | |
+|---|---|
+| **İçerik** | 16.000 MS COCO görüntü–altyazı çifti; her altyazıdan 5 jeneratörle birer görüntü: SD 2.1, SDXL, SD 3, DALL·E 3, Midjourney v6. Toplam 96.000 (train 42.000 / val 9.000 / test 45.000) |
+| **Kullanım** | Yalnızca değerlendirme (G5). Eğitime ve karar verilen hiçbir aşamaya girmez |
+| **Lisans** | Belirtilmemiş (HF lisans alanı boş). COCO görüntüleri Flickr kaynaklı ve farklı CC lisanslarında; DALL·E 3 ve Midjourney çıktıları servis koşullarına tabi. Yeniden dağıtım yok |
+| **Belgelenmemiş noktalar** | Üretim ayarları (adım sayısı, örnekleyici, guidance) ve gerçeklerin hangi COCO bölümünden alındığı yazılmamış. DALL·E 3 ve Midjourney v6 çıktıları küçültülmüş |
+| **Bilinen bias** | Boyut kısayolu (bizim ölçümümüz; 11 Ekim'de 800 + 800 satırlık örneklemde bulundu, 13 Ekim'de tam sette doğrulandı, aşağıda): her jeneratör tek bir kare boyutta (SD 2.1 768², SDXL ve SD 3 1024², DALL·E 3 270², MJ v6 436²); COCO gerçekleri değişken boyutlu (en uzun kenar ≤ 640, %3,4'ü kare). Makalenin "aynı doğal çözünürlük, yeniden boyutlandırma yok" ifadesi (Bölüm 3.3) meta veriyle uyuşmuyor. G5'te boyut kontrollü satır (kısa kenar 512 + merkez kırpma) ve yalnızca boyutla LR tavanı bu yüzden raporlanacak |
+| **Sıkıştırma** (tam set, 13 Ekim) | 96.000 görüntünün **hepsi**, gerçekler dahil, JPEG **Q75 4:2:0**, RGB, JFIF; EXIF, ICC ve progresif kodlama yok. Gerçekler yeniden kodlanmış: 549 gerçekte orijinal dosyanın yorum alanı korunmuş, bazıları eski kaliteyi yazıyor (ör. "quality = 90"); Q75 4:2:0 ve korunan yorum alanı PIL'in varsayılan kaydetme davranışıyla uyumlu (bizim yorumumuz). Biçim ve JPEG profili kısayolu bu sette kapalı (iki taraf aynı profil), ama profil GenImage hattından (sahteler Q96 4:4:4) farklı. Q96 hattı uygulanmaz, görüntüler olduğu gibi kullanılır |
+| **Boyut ve ölçek** | Gerçekler: 842 farklı boyut, uzun kenar %84,5'inde 640 (yeniden boyutlandırılmamış COCO), %2,5'i kare, kısa kenar medyanı 428. Sahteler: SD 2.1 768², SDXL ve SD 3 1024², DALL·E 3 270² (%0,5'i 351²), MJ v6 436² (1 görüntü 630²). Yalnızca boyutla gerçek/sahte AUC 1,000, yalnızca "kare mi" 0,989; 5 jeneratörlü kaynak tanımada yalnızca boyut %80 doğruluk (SDXL ile SD 3 aynı boyutta). Yalnızca bpp ile AUC 0,57 (jeneratör bazında 0,59–0,74) |
+| **Sayılar ve hizalama** | Her kaynak train 7.000 / val 1.500 / test 7.500; Label_A ile Label_B tutarlı. 9.884 farklı altyazı metni; 8.330'u tam olarak 1 gerçek + 5 sahte. Kalanlar birden fazla grupta tekrar eden altyazı metinleri; bölümler arasında geçen 55 metnin hepsi bu türden (grup sızıntısı işareti yok, ama tekrar eden metinlerde gruplar ayırt edilemiyor). Ayrıntı: `results/cocoai/`, `notebooks/12_cocoai_metadata` |
 
 ---
 
@@ -134,14 +150,23 @@ Bütün havuzun tek geçişte parmak izi çıkarıldı (`data/fingerprints_v1`):
 | Etiket hatası | Sahtelerde toplu MD5 tekrarı (≥ 10) | Tamamlandı |
 | Dejenere üretim | Otomatik aday (std < 3 ya da siyah oranı > 0,95) + 3 aşamalı elle inceleme | Tamamlandı |
 | Üst veri ve dağılım bias'ı | K6 bayrakları + S1-c | Tamamlandı (dosya düzeyi) |
-| Anlamsal yakın kopya | CLIP gömmeleri (Ramos vd. 2025 eşikleri: 0,95 / 0,98) | Bekliyor |
+| Görünmez filigran | `invisible-watermark` dwtDct kod çözücü, SD v1 yükü "StableDiffusionV1"; pozitif kontrollü | Tamamlandı: yok (§5.2) |
+| Anlamsal yakın kopya | **CLIP ViT-B/32** gömmeleri; Ramos vd. (2025) eşikleri: katı ≥ 0,98, yumuşak 0,95–0,98. Eşikler yalnızca ViT-B/32 için seçilmiş (Ramos vd., §6.2), başka kodlayıcıya aktarılamaz; bu yüzden ana backbone'lardan ayrı bir geçiş | Bekliyor (K3-v2, v2 manifestinden önce) |
 | Fotoğraf olmayan gerçekler | CLIP sıfır atış + elle kontrol | Bekliyor |
 | Confident learning ve elle etiket denetimi (400 görüntü) | Model tahminleri | Bekliyor |
 | Temizleme ablasyonu | Temiz ve ham train ile aynı model | Bekliyor |
 
 ### 5.2 Bulgular
 
-**Test ↔ train birebir kopyalar.** Testteki 799 gerçeğin (%1,598) ve 12 sahtenin train'de birebir kopyası var. Gerçeklerdeki oran, ImageNet val için literatürde bildirilen 797 (%1,594; Vasudevan vd., 2022) ve %1,54 (Ramos vd., 2025) değerleriyle örtüşüyor. Bu örtüşme, kendi tespit pipeline'ımızın bağımsız bir doğrulaması.
+**Test ↔ train birebir kopyalar.** Testteki 799 gerçeğin (%1,598) ve 12 sahtenin train'de birebir kopyası var. GenImage test gerçekleri ImageNet val'dan geldiği için doğru karşılaştırma ImageNet val sayılarıdır. Üç bağımsız yöntem aynı aralıkta buluşuyor:
+
+| Kaynak | Yöntem | ImageNet val'ın train'de kopyası |
+|---|---|---:|
+| Ramos vd. (2025, §7.1, Tablo 3) | CLIP ViT-B/32, kosinüs ≥ 0,98 (katı) | 789 (%1,58) |
+| Vasudevan vd. (2022) | Makaledeki kopya analizi | 797 (%1,594) |
+| Bu çalışma | MD5 (birebir) | 799 (%1,598) |
+
+Bu örtüşme, kendi tespit pipeline'ımızın bağımsız bir doğrulaması. Ramos vd. ayrıca ImageNet val için %1,78 yumuşak sızıntı (kosinüs 0,95–0,98) bildiriyor; bu kısım birebir kopya olmadığı için MD5 ile yakalanamaz (bkz. §8).
 
 **Train içi birebir kopyalar.** 6.633 MD5 grubu (13.551 dosya). Çoğu aynı ImageNet fotoğrafının birden fazla jeneratörün gerçek klasörüne düşmesinden kaynaklanıyor.
 
@@ -175,6 +200,8 @@ SD1.4'ün 6.000 test görüntüsünün **3.586'sının (%60) ikizi SD1.5'in trai
 - **Yazılı ölçüt:** "Kontrast açılınca tanınabilir bir nesne ya da sahne yoksa dejenere say; kalite düşüklüğü sebep değildir." Ölçüt netleşince anlaşmazlıkların hepsi uzlaştırmada çözüldü.
 - **Düzeltme yapılmadı:** Kontrast germe gibi işlemler jeneratör izini değiştireceği ve yalnızca bir alt kümeye uygulanırsa yeni bir kısayol yaratacağı için görüntüler onarılmadı.
 - **Sonuç:** Nihai 37 görüntünün dağılımı GLIDE 29, BigGAN 5, ADM 2, VQDM 1. Hepsi tek renk, boş ya da anlamsız doku.
+
+**Görünmez filigran yok.** SD'nin referans betiği (CompVis `txt2img.py`) çıktılara "StableDiffusionV1" yükünü dwtDct yöntemiyle gömüyor; bu, dosya biçiminden bağımsız bir kısayol olabilirdi. SD1.4, SD1.5 ve Wukong'dan 200'er resmî test sahtesi hem ham PNG (ValPng) hem Q96 hâlinde ve 197 gerçek tarandı: 1.397 görüntünün hiçbirinde filigran okunmadı; bit uyumu her grupta 0,50 (gerçeklerle dağılım farkı yok, Mann-Whitney p ≥ 0,36). Pozitif kontrol: aynı PNG'lere filigran gömülünce PNG'de %73,5, Q96 4:4:4 sonrasında %78 oranında okundu (yöntemin kendi duyarlılığı). Buna göre filigranlı görüntü oranı jeneratör başına en fazla ~%2 (tek yönlü %95). Karantinadaki rick.jpeg görüntüleri de filigransız; betik filigranı NSFW değişiminden sonra gömdüğü için GenImage yazarları filigran adımını büyük olasılıkla kapatmış (bizim çıkarımımız). Yalnızca standart yük ve yöntem sınandı. Ayrıntı: `results/watermark_check*`, `notebooks/11_watermark_check`.
 
 **Üst veri.** Gerçeklerin %7,1'inde EXIF, %28,3'ünde ICC profili var; sahtelerin hiçbirinde yok. 20.869 gerçek dosya gri (L modu). Piksel düzeyinde renksiz görüntüler sahtelerde de bulunuyor (örneğin Midjourney'de ~%5,6).
 
@@ -216,6 +243,7 @@ GenImage `val` eksi 11 görüntü = 99.989. Yalnızca G1–G7'nin nihai değerle
 - Üç bölüm de GenImage train'inden gelir.
 - K1, K2, K3 ve K5'e takılan görüntüler aday olamaz.
 - Her ImageNet sınıfında gerçek sayısı = sahte sayısı (su doldurma ile tabakalama).
+- **Kalite filtresi yok.** Aday havuzdan tabakalı rastgele örnekleme yapıldı; estetik puan, çözünürlük ya da JPEG kalitesine göre eleme yok (boyut ve JPEG profili filtreleri yalnızca ablasyon olarak ele alınır). Küratörlü benchmark'larda bu tür filtreler sahte doğruluğunu 20 puana kadar değiştirebildiği için (Li vd., 2025, Ek A.5, Tablo 17) bu sette elde edilen sayılar küratörlü setlerin sayılarıyla doğrudan karşılaştırılmamalı.
 
 **Sabit bölüm ataması.** Her görüntüye `u = md5(seed:anahtar)` ile [0, 1) aralığında sabit bir sayı atanır:
 - u < 1/9 → dev
@@ -290,13 +318,13 @@ Mini-dev ve mini-test, train'den geldiği için train profilini taşır. JPEG pr
 
 ## 8. Sınırlamalar ve açık işler
 
-- **pHash yakın kopya tespitinin duyarlılığı düşük.** Ramos vd.'nin CLIP ile bildirdiği ~%1,95'lik yakın kopya oranına karşılık bizim yöntemimiz 55 gerçek-gerçek çift buldu. Kırpma ve yeniden ölçeklemeyle oluşan kopyalar kaçıyor. CLIP katmanı (K3-v2) özellik çıkarımından sonra eklenecek.
+- **pHash yakın kopya tespitinin duyarlılığı düşük.** Ramos vd.'nin ImageNet val için CLIP ViT-B/32 ile bildirdiği %1,78'lik yumuşak sızıntı oranına (resmî testin gerçeklerinde ~890 görüntüye karşılık gelir) karşı bizim yöntemimiz 55 gerçek-gerçek çift buldu. Kırpma ve yeniden ölçeklemeyle oluşan kopyalar kaçıyor. CLIP katmanı (K3-v2) özellik çıkarımından sonra eklenecek.
 - **Train içi yakın kopyalar** (farklı jeneratörlerin gerçek klasörleri arasında) yalnızca MD5 düzeyinde arandı. pHash araması yalnızca test ↔ train yönünde yapıldı.
 - **Fotoğraf olmayan gerçekler** (çizim, ekran görüntüsü, kolaj) henüz taranmadı.
 - **Genel etiket hata oranı** henüz tahmin edilmedi (confident learning + 400 görüntülük rastgele elle denetim bekliyor).
 - **Elle incelemenin sınırları.** K2 incelemesi yalnızca otomatik eşiğin bulduğu 398 adayla sınırlı; eşiğin kaçırdığı bozuk üretimler bilinmiyor.
 - **Ham piksel senaryosu kısmi.** Sahtelerin PNG halleri yalnızca Tiny (7 jeneratör) ve ValPng'de (yalnızca test) var. Ham ↔ hizalı karşılaştırmasının piksel versiyonu 8 jeneratörün hepsiyle yapılamaz.
-- **Jeneratörlerin yaşı.** GenImage'ın jeneratörleri 2022–2023 dönemine ait. Güncel modeller (SDXL, FLUX, DALL·E 3 ve sonrası) kapsanmıyor; bu genelleme G5'te MS COCOAI ile sınanacak.
+- **Jeneratörlerin yaşı.** GenImage'ın jeneratörleri 2022–2023 dönemine ait. Güncel modeller kapsanmıyor; bu genelleme G5'te MS COCOAI ile sınanacak (§2.5). G5 seti SD 2.1, SDXL, SD 3, DALL·E 3 ve Midjourney v6 içeriyor; FLUX ve sonrası yine kapsam dışı.
 
 ---
 
@@ -318,6 +346,7 @@ Mini-dev ve mini-test, train'den geldiği için train profilini taşır. JPEG pr
 
 - **GenImage:** Metadata paketindeki lisans dosyası CC BY-NC-SA 4.0 diyor (Dataverse sayfası CC0 gösteriyor; daha kısıtlayıcı olan esas alındı).
 - **Gerçek görüntüler:** ImageNet kullanım koşullarına tabidir. Yalnızca ticari olmayan araştırma için kullanılabilir.
+- **MS COCOAI (G5):** Lisans belirtilmemiş; yalnızca değerlendirme için kullanılır, yeniden dağıtılmaz (§2.5).
 - **Bu proje** veriyi yeniden dağıtmaz. Repoda yalnızca manifestler, bayraklar, özet tablolar ve kod bulunur; görüntüler bulunmaz.
 
 ---
@@ -345,7 +374,9 @@ Mini-dev ve mini-test, train'den geldiği için train profilini taşır. JPEG pr
 
 - Zhu, M. vd. (2023). *GenImage: A Million-Scale Benchmark for Detecting AI-Generated Image.* NeurIPS Datasets and Benchmarks.
 - Grommelt, P., Weiss, L., Pfreundt, F.-J., Keuper, J. (2024). *Fake or JPEG? Revealing Common Biases in Generated Image Detection Datasets.* ECCV Workshops. Veri: doi:10.7910/DVN/AKDIHF.
-- Ramos, P., Ramos, R., Garcia, N. (2025). *Data Leakage in Visual Datasets.* ICCV Workshops.
+- Li, Z., Yan, J., He, Z., Zeng, K., Jiang, W., Xiong, L., Fu, Z. (2025). *Is Artificial Intelligence Generated Image Detection a Solved Problem?* (AIGIBench). NeurIPS Datasets and Benchmarks. arXiv:2505.12335.
+- Ramos, P., Ramos, R., Garcia, N. (2025). *Data Leakage in Visual Datasets.* ICCV Workshops, s. 6368–6378. doi:10.1109/ICCVW69036.2025.00661.
+- Roy, R. vd. (2026). *A Comprehensive Dataset for Human vs. AI Generated Image Detection* (MS COCOAI). DeFactify 4.0 Workshop. arXiv:2601.00553.
 - Vasudevan, V. vd. (2022). *When does dough become a bagel? Analyzing the remaining mistakes on ImageNet.* NeurIPS.
 - Northcutt, C. G., Athalye, A., Mueller, J. (2021). *Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks.* NeurIPS Datasets and Benchmarks.
 - Gebru, T. vd. (2021). *Datasheets for Datasets.* Communications of the ACM, 64(12).

@@ -1,0 +1,13 @@
+{
+ "experiment": "2.2 SD görünmez filigran kontrolü",
+ "library": "invisible-watermark 0.2.0, dwtDct",
+ "payload": "StableDiffusionV1",
+ "bits": 136,
+ "threshold": 0.75,
+ "n_per_group": 200,
+ "seed": 42,
+ "fakes": "GenImage val/ai: ValPng (ham PNG) ve havuz (Q96 4:4:4), aynı dosyalar",
+ "reals": "havuz val/nature, 8 jeneratörden 25'er",
+ "control": "aynı SD1.4 PNG'lerine filigran gömülüp PNG ve Q96 4:4:4 sonrası okundu",
+ "date": "2026-10-13T01:25:32"
+}

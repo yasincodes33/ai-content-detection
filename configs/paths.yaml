@@ -1,6 +1,7 @@
 seed: 42
 
 paths:
+  cocoai: "D:/Bitirme Projesi/MSCOCO AI/Rajarshi-Roy-research___defactify_image_dataset/default/0.0.0"
   hf_cache: "D:/Bitirme Projesi/modeller/hf_hub"
   genimage_pool: "D:/Bitirme Projesi/GenImage"
   mini: "D:/Bitirme Projesi/GenImage_mini_v2"
