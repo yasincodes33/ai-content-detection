@@ -3,8 +3,19 @@
 - Bozulma doğal çözünürlükte, ön işlemeden ÖNCE ve bellekte uygulanır; ara sonuç diske JPEG olarak yazılmaz.
 - Gerçek ve sahteye aynı hat uygulanır. Şiddet görüntü başına deterministiktir: (seed, view, dosya yolu).
 - Parametre (a, b) bir aralıktır: tamsayılar için U{a..b}, ondalıklar için U[a, b]. Sabit şiddet için a = b.
+  JPEG'in subsampling parametresi tek değer ya da seçenek listesi olabilir (listeden eşit olasılıkla seçilir).
 - Görünüm = adım listesi [(işlem, parametreler, olasılık)]. Adımlar sırayla, her biri kendi olasılığıyla uygulanır.
-  "clean" boş listedir. Yeni görünümler (G6 koşulları, ağır zincir) H3'te VIEWS'e eklenecek.
+  "clean" boş listedir.
+
+Görünüm grupları (kod_oturumu_kararlari.md §8.1, §8.3):
+- Augmentation adayları: jpeg_only, cs_blur_jpeg, jpeg_mix.
+- G6 koşulları ("g6_" ile başlar, şiddet sabit, olasılık 1). G6 sözlüğü her koşulun grubunu verir:
+    seen    JPEG 4:2:0 ve Gauss blur (aday augmentation'ların herhangi birinde geçen işlemler)
+    unseen  WebP, küçültme, Gauss gürültüsü, parlaklık, kontrast, doygunluk
+    mixed   web zinciri ve bileşik zincir (görülen ve görülmeyen işlemleri karıştırır)
+  Augmentation seçimi yalnızca SELECTION koşullarıyla (dev'de) yapılır; unseen ve mixed H8'e kadar ölçülmez.
+- Bileşik zincir (chain): görüntü başına havuzdan n farklı işlem rastgele sırayla, her biri havuzdaki aralıktan
+  çekilen sabit şiddetle. Plan görüntüye bakmadan çekilir; chain_plan() aynı planı yeniden üretir (CSV kaydı için).
 """
 import hashlib
 import io
@@ -23,7 +34,9 @@ def _draw(rng, bounds):
 
 
 def jpeg(img, rng, q=(30, 100), subsampling="4:2:0"):
-    """PIL kodlayıcı; varsayılan kroma 4:2:0 (gerçek dünyadaki yeniden sıkıştırma)."""
+    """PIL kodlayıcı; varsayılan kroma 4:2:0 (gerçek dünyadaki yeniden sıkıştırma). subsampling liste ise rastgele."""
+    if not isinstance(subsampling, str):
+        subsampling = subsampling[int(rng.integers(len(subsampling)))]
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=_draw(rng, q), subsampling=subsampling)
     buf.seek(0)
@@ -70,7 +83,41 @@ def saturation(img, rng, c=(0.6, 1.5)):
     return ImageEnhance.Color(img).enhance(_draw(rng, c))
 
 
-OPS = {f.__name__: f for f in (jpeg, webp, blur, rescale, gaussian_noise, brightness, contrast, saturation)}
+# Bileşik zincir havuzu: işlem → parametre aralıkları (orta şiddet). Her görüntüde n tanesi, tekrarsız.
+CHAIN_POOL = {
+    "jpeg": {"q": (50, 95)},
+    "webp": {"q": (50, 90)},
+    "blur": {"sigma": (0.5, 2.0)},
+    "rescale": {"f": (0.5, 0.9)},
+    "gaussian_noise": {"var": (0.001, 0.005)},
+    "brightness": {"d": (-0.2, 0.2)},
+    "contrast": {"d": (-0.3, 0.3)},
+    "saturation": {"c": (0.6, 1.5)},
+}
+
+
+def _plan(rng, n):
+    names = list(CHAIN_POOL)
+    order = rng.permutation(len(names))[:n]
+    plan = []
+    for i in order:
+        name = names[i]
+        fixed = {}
+        for k, v in CHAIN_POOL[name].items():
+            x = _draw(rng, v)
+            fixed[k] = (x, x)
+        plan.append((name, fixed))
+    return plan
+
+
+def chain(img, rng, n=1):
+    """Havuzdan n farklı işlem, rastgele sırayla. Önce plan, sonra uygulama (plan görüntüden bağımsız)."""
+    for name, param in _plan(rng, n):
+        img = OPS[name](img, rng, **param)
+    return img
+
+
+OPS = {f.__name__: f for f in (jpeg, webp, blur, rescale, gaussian_noise, brightness, contrast, saturation, chain)}
 
 VIEWS = {
     "clean": [],
@@ -78,7 +125,41 @@ VIEWS = {
     "cs_blur_jpeg": [("blur", {"sigma": (0.0, 3.0)}, 0.5), ("jpeg", {"q": (30, 100)}, 0.5)],
     # [CS Tablo 2] en yüksek mAP veren koşul: yalnızca JPEG
     "jpeg_only": [("jpeg", {"q": (30, 100)}, 0.5)],
+    # §8.1: Q96 olmayan gerçeklerin profilini (düşük kalite, 4:2:0) iki sınıfa da taşır; "düşük kalite = gerçek" kuralını kırar
+    "jpeg_mix": [("jpeg", {"q": (60, 100), "subsampling": ("4:4:4", "4:2:0")}, 0.5)],
 }
+
+
+def _tag(x):
+    return f"{x:g}".replace(".", "p").replace("-", "m")
+
+
+# G6 koşulları (§8.3): ad → (grup, adımlar). Şiddet sabit, olasılık 1.
+G6 = {}
+for q in (95, 85, 75, 65, 50, 40):
+    G6[f"g6_jpeg{q}"] = ("seen", [("jpeg", {"q": (q, q)}, 1.0)])
+for s in (0.5, 1.0, 1.5, 2.0, 3.0, 5.0):
+    G6[f"g6_blur{_tag(s)}"] = ("seen", [("blur", {"sigma": (s, s)}, 1.0)])
+for q in (90, 75, 50):
+    G6[f"g6_webp{q}"] = ("unseen", [("webp", {"q": (q, q)}, 1.0)])
+for f in (0.75, 0.5, 0.25):
+    G6[f"g6_scale{_tag(f)}"] = ("unseen", [("rescale", {"f": (f, f)}, 1.0)])
+for v in (0.001, 0.005, 0.01):
+    G6[f"g6_noise{_tag(v)}"] = ("unseen", [("gaussian_noise", {"var": (v, v)}, 1.0)])
+for d in (-0.2, 0.2):
+    G6[f"g6_bright{_tag(d)}"] = ("unseen", [("brightness", {"d": (d, d)}, 1.0)])
+for d in (-0.3, 0.3):
+    G6[f"g6_contrast{_tag(d)}"] = ("unseen", [("contrast", {"d": (d, d)}, 1.0)])
+for c in (0.6, 1.5):
+    G6[f"g6_sat{_tag(c)}"] = ("unseen", [("saturation", {"c": (c, c)}, 1.0)])
+# Web zinciri: yükleme (küçültme + JPEG) ve yeniden paylaşım (ikinci JPEG)
+G6["g6_web"] = ("mixed", [("rescale", {"f": (0.5, 0.9)}, 1.0), ("jpeg", {"q": (70, 90)}, 1.0),
+                          ("jpeg", {"q": (60, 85)}, 1.0)])
+for n in range(1, 6):
+    G6[f"g6_chain{n}"] = ("mixed", [("chain", {"n": n}, 1.0)])
+
+VIEWS.update({name: steps for name, (_, steps) in G6.items()})
+SELECTION = ["g6_jpeg75", "g6_jpeg50", "g6_blur1", "g6_blur2"]   # augmentation seçimi: yalnızca görülen koşullar
 
 
 def rng_of(seed, view, key):
@@ -96,3 +177,13 @@ def apply_view(img, view, key, seed):
         if rng.random() < p:
             img = OPS[name](img, rng, **param)
     return img
+
+
+def chain_plan(view, key, seed):
+    """Zincir görünümünde bu görüntüye uygulanan [(işlem, {parametre: değer})] (CSV kaydı için)."""
+    (name, param, p), = VIEWS[view]
+    assert name == "chain"
+    rng = rng_of(seed, view, key)
+    if rng.random() >= p:
+        return []
+    return [(op, {k: v[0] for k, v in prm.items()}) for op, prm in _plan(rng, param["n"])]

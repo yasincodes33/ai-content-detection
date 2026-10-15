@@ -1,0 +1,64 @@
+{
+ "experiment": "learning curve (2.5)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "source": "sd14",
+ "ns": [
+  10,
+  30,
+  100,
+  300,
+  1000,
+  2000,
+  4000
+ ],
+ "reps": {
+  "10": 10,
+  "30": 10,
+  "100": 10,
+  "300": 10,
+  "1000": 10,
+  "2000": 3,
+  "4000": 1
+ },
+ "seed": 0,
+ "settings": {
+  "ood": "SD1.4 fit → 7 görülmemiş dev",
+  "id": "8 fit → 8 dev"
+ },
+ "sampling": "sınıfa göre tabakalı (round-robin), gerçekler aynı sınıflardan",
+ "mean": "jeneratörlere eşit ağırlık",
+ "threshold": "SD1.4 dev gerçeklerinin %95 / %99 yüzdeliği; 0 = varsayılan",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-15T13:04:46"
+}

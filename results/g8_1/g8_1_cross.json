@@ -1,0 +1,46 @@
+{
+ "experiment": "G8-1 ön işleme (1.4, §8.4)",
+ "backbone": "dinov3_l16",
+ "preps": [
+  "rc256",
+  "cc256",
+  "squish256",
+  "rc224"
+ ],
+ "combo": "L18_avg+L23_avg+L24_avg",
+ "data": "mini_v2 fit → mini dev",
+ "head": "StandardScaler + LR; C kaynağın dev'inde, aynı ön işlemeyle",
+ "decision_rule": "rc256 varsayılan; cc256/rc224 için (a) çapraz AUC > rc256, (b) SD1.4→7 AUC farkı GA > 0, (c) küçük gerçeklerde kalibre gerçek doğruluğu ≥ rc256 − 2 puan; squish256 seçilemez",
+ "protocol": "çapraz tek kaynak, birleşim anahtarı, fine=2",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-15T23:01:43"
+}

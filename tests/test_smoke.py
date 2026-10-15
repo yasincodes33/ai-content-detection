@@ -94,3 +94,13 @@ def test_degradations_deterministic():
         a = np.asarray(apply_view(img, view, "x.jpg", 0))
         b = np.asarray(apply_view(img, view, "x.jpg", 0))
         assert np.array_equal(a, b)
+        
+def test_g6_views():
+    from src.features.degradations import G6, SELECTION, VIEWS, apply_view, chain_plan
+    assert set(G6) <= set(VIEWS)
+    assert all(G6[v][0] == "seen" for v in SELECTION)
+    assert {g for g, _ in G6.values()} == {"seen", "unseen", "mixed"}
+    img = Image.fromarray(np.random.default_rng(1).integers(0, 256, (64, 80, 3), dtype=np.uint8))
+    plan = chain_plan("g6_chain3", "x.jpg", 0)
+    assert len(plan) == 3 and len({op for op, _ in plan}) == 3
+    assert apply_view(img, "g6_scale0p5", "x.jpg", 0).size == (40, 32)
