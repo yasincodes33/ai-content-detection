@@ -1,0 +1,55 @@
+{
+ "experiment": "S1 biçim yanlılığı (§8.2)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "data": "Tiny-GenImage train sahteleri (PNG ve havuz Q96 4:4:4, byte eşleşmeli) + mini_v2 gerçekleri",
+ "manifest": "configs/splits/s1_tiny.csv",
+ "threshold": "kaynak gerçeklerinin %95 yüzdeliği",
+ "bootstrap": 1000,
+ "s1a": {
+  "source": "sd15",
+  "fit_fakes": 1421,
+  "fit_reals": 1345,
+  "val_fakes": 401,
+  "C": {
+   "png": 0.31622776601683794,
+   "q96": 1.0
+  }
+ },
+ "s1b": {
+  "model": "SD1.4 mini fit, C SD1.4 dev",
+  "C": 0.4216965034285822
+ },
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-16T01:56:48"
+}

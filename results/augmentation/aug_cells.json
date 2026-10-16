@@ -1,0 +1,58 @@
+{
+ "experiment": "C augmentation seçimi (§8.1)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "source": "sd14",
+ "candidates": [
+  "jpeg_only",
+  "cs_blur_jpeg",
+  "jpeg_mix"
+ ],
+ "conditions": [
+  "clean",
+  "g6_jpeg75",
+  "g6_jpeg50",
+  "g6_blur1",
+  "g6_blur2"
+ ],
+ "train": "adayın görünümü (p = 0,5), SD1.4 mini fit 4k + 4k",
+ "C": "temiz SD1.4 dev",
+ "threshold": "temiz SD1.4 dev gerçeklerinin %95 yüzdeliği",
+ "composite": "0,7 · görülen AUC + 0,3 · temiz AUC",
+ "veto": "Q96 olmayan hedef gerçeklerinde > 1 puan düşüş",
+ "bootstrap": 1000,
+ "decision": "jpeg_only",
+ "decision_note": "kabul: birleşik fark GA > 0",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-16T11:58:22"
+}
