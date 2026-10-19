@@ -1,0 +1,54 @@
+{
+ "experiment": "G8-2 augmentation kaynaklar arası (betimleyici, §8.11)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "models": [
+  "clean",
+  "jpeg_only"
+ ],
+ "conditions": [
+  "clean",
+  "g6_jpeg75",
+  "g6_jpeg50",
+  "g6_blur1",
+  "g6_blur2"
+ ],
+ "train": "kaynağın mini fit'i 4k + 4k (jpeg_only: p = 0,5)",
+ "C": "kaynağın temiz dev'i",
+ "threshold": "kaynağın temiz dev gerçeklerinin %95 yüzdeliği",
+ "offdiag": "7 hedefin eşit ağırlıklı ortalaması",
+ "bootstrap": 1000,
+ "section10_gap_bacc0": 0.019000000000000017,
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-18T01:57:39"
+}
