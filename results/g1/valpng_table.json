@@ -1,0 +1,71 @@
+{
+ "experiment": "G1-C: ValPng (ham PNG sahteler) ile Q96 sahteler, aynı gerçekler ve modeller",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "models": {
+  "ana": "bütün gerçekler",
+  "q96": "yalnız Q96 4:4:4 gerçekler, sınıf eşleştirmeli"
+ },
+ "views": {
+  "temiz": "clean",
+  "jpeg": "jpeg_only (p = 0,5, kalite U[30, 100], 4:2:0, rc256'dan önce)"
+ },
+ "C_metric": "SD1.4 val AUC",
+ "threshold_rule": "val gerçeklerinin %95 yüzdeliği",
+ "C": {
+  "ana_temiz": 0.01333521432163324,
+  "ana_jpeg": 0.01333521432163324,
+  "q96_temiz": 0.01778279410038923,
+  "q96_jpeg": 0.01333521432163324
+ },
+ "threshold": {
+  "ana_temiz": -6.197162535168216,
+  "ana_jpeg": -5.831962753428159,
+  "q96_temiz": -6.810022886046778,
+  "q96_jpeg": -6.139045947005936
+ },
+ "n_fit": {
+  "ana_temiz": 282264,
+  "ana_jpeg": 282264,
+  "q96_temiz": 185118,
+  "q96_jpeg": 185118
+ },
+ "note": "K3-v2 öncesi",
+ "bootstrap": 1000,
+ "pairing": "aynı sahte görüntü iki biçimde; aynı gerçekler",
+ "literature": {
+  "SP DINOv3-Linear (ham GenImage, SD1.4 → 8, ort. doğr.)": 96.4
+ },
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-20T12:18:50"
+}

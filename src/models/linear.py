@@ -38,8 +38,11 @@ def _score(y, s, metric):
 def fit_head(X_fit, y_fit, X_dev, y_dev, metric="auc", coarse=COARSE_GRID, fine=8, max_iter=1000, seed=0) -> Head:
     X32 = np.asarray(X_fit, dtype=np.float32)
     scaler = StandardScaler().fit(X32)
-    # L-BFGS float64 ister; bir kez çevrilir, yoksa sklearn her fit'te yeni kopya ayırır
-    Xf = scaler.transform(X32).astype(np.float64)
+    # L-BFGS float64 ister; bir kez çevrilir, yoksa sklearn her fit'te yeni kopya ayırır.
+    # Parça parça çevrilir: tam boy float32 ara kopya oluşmaz (282k × 3072'de 3,5 GB); sonuç bit bit aynı.
+    Xf = np.empty(X32.shape, dtype=np.float64)
+    for i in range(0, len(X32), 16384):
+        Xf[i:i + 16384] = scaler.transform(X32[i:i + 16384])
     del X32
     Xd = scaler.transform(np.asarray(X_dev, dtype=np.float32)).astype(np.float64)
     lr = LogisticRegression(max_iter=max_iter, warm_start=True, random_state=seed)

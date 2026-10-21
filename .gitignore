@@ -17,3 +17,6 @@ __pycache__/
 .env
 .vscode/
 .idea/
+
+# GitHub 100 MB sınırını aşan manifestler; notebook hücresiyle deterministik yeniden üretilir
+configs/splits/v2_g1.csv
