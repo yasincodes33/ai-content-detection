@@ -1,0 +1,36 @@
+{
+ "experiment": "G2 / G3-E: S2-test gerçek alt grupları (resmî test)",
+ "bootstrap": 1000,
+ "seed": 0,
+ "metric": "gerçek doğruluğu",
+ "models": "G1 = ana_jpeg, G2 = LOGO (kendi katı), G3 = 8 model",
+ "groups": "parmak izi tablolarından (data/fingerprints_v1), G1-B (4) ile aynı tanım",
+ "note": "K3-v2 öncesi",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T16:46:08"
+}

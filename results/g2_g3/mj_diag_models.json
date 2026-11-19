@@ -1,0 +1,75 @@
+{
+ "experiment": "G2 / G3-H: MJ tanısı, yalnız val (§8.19)",
+ "measure": "MJ val (v2_val), eğitim ve C / eşik dışı",
+ "train": "train_v2 alt kümeleri, üretken model başına 16k + 16k",
+ "bootstrap": 1000,
+ "seed": 0,
+ "models": {
+  "SD14_16k": [
+   "sd14"
+  ],
+  "SD": [
+   "sd14",
+   "sd15",
+   "wukong"
+  ],
+  "SD+ADM": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "adm"
+  ],
+  "SD+GLIDE": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "glide"
+  ],
+  "SD+VQDM": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "vqdm"
+  ],
+  "SD+BigGAN": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "biggan"
+  ],
+  "DUSUK": [
+   "adm",
+   "glide",
+   "vqdm",
+   "biggan"
+  ]
+ },
+ "note": "G3 yalnız üst sınır (MJ val C seçimine giriyor)",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T17:24:14"
+}

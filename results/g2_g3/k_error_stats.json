@@ -1,0 +1,33 @@
+{
+ "experiment": "G2 / G3-K: hata örnekleri (resmî test, nitel)",
+ "model": "G2 (dışarıdaki katın modeli ve eşiği)",
+ "rule": "kalibre eşikte en emin 6 kaçırılan sahte ve 6 yanlış alarm, MJ ve ADM",
+ "view": "rc256",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T20:53:26"
+}

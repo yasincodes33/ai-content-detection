@@ -1,0 +1,82 @@
+{
+ "experiment": "G2 / G3-H-ek: MJ tanısı, sabit C duyarlılığı (sonradan; ön kayıtlı değil)",
+ "C_grid": [
+  0.01333521432163324,
+  0.023713737056616554,
+  0.042169650342858224
+ ],
+ "measure": "MJ val (v2_val)",
+ "bootstrap": 1000,
+ "seed": 0,
+ "models": {
+  "SD14_16k": [
+   "sd14"
+  ],
+  "SD": [
+   "sd14",
+   "sd15",
+   "wukong"
+  ],
+  "SD+ADM": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "adm"
+  ],
+  "SD+GLIDE": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "glide"
+  ],
+  "SD+VQDM": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "vqdm"
+  ],
+  "SD+BigGAN": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "biggan"
+  ],
+  "ALL7": [
+   "sd14",
+   "sd15",
+   "wukong",
+   "adm",
+   "glide",
+   "vqdm",
+   "biggan"
+  ]
+ },
+ "reason": "H'de SD modelinin C'si doymuş val'de 0,133 seçildi; karşılaştırmalar aynı C'de",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T18:44:38"
+}

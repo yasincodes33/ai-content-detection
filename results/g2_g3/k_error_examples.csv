@@ -1,0 +1,25 @@
+generator,label,imagenet_class,pool_path,width,height,k6_jpeg_profile_mismatch,rel_g2,rel_g3,mode,quality,subsampling,kind
+midjourney,1,461,Midjourney_jpeg96/val/ai/461_midjourney_169.jpg,1024,1024,False,-19.098955,-4.827019,,,,kaçırılan sahte
+midjourney,1,302,Midjourney_jpeg96/val/ai/302_midjourney_197.jpg,1024,1024,False,-18.679787,-4.651466,,,,kaçırılan sahte
+midjourney,1,608,Midjourney_jpeg96/val/ai/608_midjourney_100.jpg,1024,1024,False,-15.585138,-5.5354915,,,,kaçırılan sahte
+midjourney,1,729,Midjourney_jpeg96/val/ai/729_midjourney_34.jpg,1024,1024,False,-14.575449,-1.8347473,,,,kaçırılan sahte
+midjourney,1,519,Midjourney_jpeg96/val/ai/519_midjourney_169.jpg,1024,1024,False,-14.278065,-5.5119348,,,,kaçırılan sahte
+midjourney,1,828,Midjourney_jpeg96/val/ai/828_midjourney_198.jpg,1024,1024,False,-13.291264,-4.7152333,,,,kaçırılan sahte
+midjourney,0,1,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000236.jpg,500,500,False,16.776093,16.615648,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+midjourney,0,289,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00024910.jpg,600,446,True,13.862538,10.825954,RGB,75.0,4:2:0,yanlış alarm (gerçek)
+midjourney,0,770,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00023830.jpg,500,500,False,12.5515995,7.557646,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+midjourney,0,299,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00026404.jpg,396,332,True,11.5370865,10.754471,RGB,85.0,4:2:0,yanlış alarm (gerçek)
+midjourney,0,636,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00023713.jpg,1287,927,True,11.301593,9.484409,RGB,99.0,4:4:4,yanlış alarm (gerçek)
+midjourney,0,109,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00022983.jpg,500,375,False,10.6038685,11.308649,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+adm,1,305,ADM_jpeg96/val/ai/305_adm_85.jpg,256,256,False,-13.198154,-7.0776286,,,,kaçırılan sahte
+adm,1,565,ADM_jpeg96/val/ai/565_adm_85.jpg,256,256,False,-10.918362,-3.7909455,,,,kaçırılan sahte
+adm,1,646,ADM_jpeg96/val/ai/646_adm_7.jpg,256,256,False,-9.916649,-3.4776812,,,,kaçırılan sahte
+adm,1,76,ADM_jpeg96/val/ai/76_adm_85.jpg,256,256,False,-9.66542,-3.3852143,,,,kaçırılan sahte
+adm,1,904,ADM_jpeg96/val/ai/904_adm_34.jpg,256,256,False,-8.484765,-2.8215384,,,,kaçırılan sahte
+adm,1,500,ADM_jpeg96/val/ai/500_adm_174.jpg,256,256,False,-8.343403,-2.4899468,,,,kaçırılan sahte
+adm,0,904,ADM_jpeg96/val/nature/ILSVRC2012_val_00025525.jpg,411,500,False,11.24356,8.2395,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+adm,0,728,ADM_jpeg96/val/nature/ILSVRC2012_val_00032802.jpg,500,500,False,9.974909,10.85405,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+adm,0,111,ADM_jpeg96/val/nature/ILSVRC2012_val_00036635.jpg,500,394,False,9.822519,11.34469,RGB,96.0,4:4:4,yanlış alarm (gerçek)
+adm,0,326,ADM_jpeg96/val/nature/ILSVRC2012_val_00039360.jpg,999,664,True,9.620409,10.433851,RGB,100.0,4:4:4,yanlış alarm (gerçek)
+adm,0,299,ADM_jpeg96/val/nature/ILSVRC2012_val_00006356.jpg,3872,2960,True,9.288076,7.145891,RGB,75.0,4:2:0,yanlış alarm (gerçek)
+adm,0,95,ADM_jpeg96/val/nature/ILSVRC2012_val_00024916.jpg,500,500,False,8.556072,11.618711,RGB,96.0,4:4:4,yanlış alarm (gerçek)
