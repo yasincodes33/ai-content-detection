@@ -1,0 +1,5 @@
+﻿Vekil ölçüt,Spearman dinov3_l16,Pişmanlık dinov3_l16,Spearman dinov2_l14_reg,Pişmanlık dinov2_l14_reg,Spearman clip_l14,Pişmanlık clip_l14
+Çok kaynaklı dev (standart uygulama),-0.45,16.9,-0.19,13.7,0.65,2.1
+Jeneratör dışarıda bırakma (LOGO),0.56,4.8,0.71,4.6,0.58,1.0
+"Çapraz tek kaynak, dengeli doğrulukla",0.6,3.5,0.9,2.4,0.78,4.4
+"Çapraz tek kaynak, AUC ile (seçilen)",0.84,0.0,0.99,0.0,0.85,1.0

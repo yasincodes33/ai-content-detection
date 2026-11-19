@@ -1,0 +1,63 @@
+{
+ "experiment": "learning curve, full dev slice (§8.17)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "source": "sd14",
+ "train_pool": "v2 train_sd14 (141.132 + 141.132), 8.16 ile aynı alt örnekler",
+ "C": "val_sd14 AUC (fit_head)",
+ "threshold_cal": "val_sd14 gerçeklerinin %95 yüzdeliği",
+ "eval": "val_v2: 7 hedef, 216.736 (u < 1/9, sınıf eşleştirmeli)",
+ "ns": [
+  4000,
+  8000,
+  16000,
+  32000,
+  64000,
+  141132
+ ],
+ "reps": {
+  "4000": 5,
+  "8000": 5,
+  "16000": 5,
+  "32000": 5,
+  "64000": 3,
+  "141132": 1
+ },
+ "seed": 0,
+ "rule_main": "tam fark: 141k'ya göre ortalama kayıp AUC < 0,2 ve kalibre sahte < 1 puan, en küçük N ≤ 32k, yoksa 48k",
+ "rules_target": "A ortalama · B en kötü hedef · C A + kalibre sahte kaybı > 2 puan uyarısı (seçim sonuçlardan sonra)",
+ "quota_A": 16000,
+ "quota_B": 48000,
+ "quota_step": 16000,
+ "flag_C": [
+  "adm"
+ ],
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-22T14:49:43"
+}

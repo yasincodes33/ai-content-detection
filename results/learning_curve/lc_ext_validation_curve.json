@@ -1,0 +1,52 @@
+{
+ "experiment": "overfit: learning + validation curves (§8.16 eki)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "source": "sd14",
+ "seed": 0,
+ "C": "SD1.4 mini dev, AUC (fit_head)",
+ "levels": {
+  "train": "eğitim kümesinin kendisi",
+  "id": "SD1.4 mini dev (C seçimi)",
+  "val": "val_sd14 (15.563 + 15.563)",
+  "ood": "7 görülmemiş jeneratörün mini dev'i"
+ },
+ "loss": "ortalama çapraz entropi (logit)",
+ "lc_rep": 0,
+ "vc_n": [
+  4000,
+  141132
+ ],
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-22T00:32:49"
+}

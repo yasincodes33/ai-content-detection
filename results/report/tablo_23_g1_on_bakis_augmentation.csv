@@ -1,0 +1,17 @@
+﻿Koşul,Hedef,AUC yok,AUC JPEG,Sahte doğr. yok,Sahte doğr. JPEG,Gerçek doğr. yok,Gerçek doğr. JPEG
+Temiz dev,Midjourney,97.45,97.49,88.0,86.5,95.5,95.5
+Temiz dev,SD1.5,99.98,99.95,100.0,100.0,93.7,94.9
+Temiz dev,Wukong,99.9,99.92,99.8,99.7,95.0,95.9
+Temiz dev,VQDM,99.18,99.19,97.1,97.3,94.8,94.2
+Temiz dev,ADM,92.51,91.85,67.8,65.1,93.9,94.8
+Temiz dev,GLIDE,98.29,98.54,92.2,92.7,94.9,94.8
+Temiz dev,BigGAN,99.05,99.04,97.0,96.2,95.1,95.8
+Temiz dev,Ortalama (7),98.05,98.0,91.7,91.1,94.7,95.1
+JPEG 50 dev,Midjourney,95.96,96.34,78.5,85.0,94.8,93.9
+JPEG 50 dev,SD1.5,99.85,99.91,99.5,99.9,94.8,93.6
+JPEG 50 dev,Wukong,99.71,99.81,99.0,99.6,95.0,94.4
+JPEG 50 dev,VQDM,96.16,97.67,81.1,90.7,95.3,93.9
+JPEG 50 dev,ADM,85.43,87.07,36.8,51.9,94.7,94.2
+JPEG 50 dev,GLIDE,90.97,93.9,61.6,76.8,95.8,93.7
+JPEG 50 dev,BigGAN,91.1,94.2,61.3,75.7,95.7,94.4
+JPEG 50 dev,Ortalama (7),94.17,95.56,74.0,82.8,95.2,94.0

@@ -1,0 +1,48 @@
+{
+ "experiment": "multi-generator mini learning curve: LOGO + G4 (§8.17 eki)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "train": "mini fit, jeneratör başına N + N (pick_pair, tohum [0, N, rep, jeneratör sırası])",
+ "C": "mini dev (LOGO: eğitim jeneratörleri, AUC; G4: 9 sınıf dengeli doğruluk)",
+ "eval": "val_sd14 ∪ val_v2, mini dev satırları çıkarılmış",
+ "ns": [
+  1000,
+  2000,
+  4000
+ ],
+ "reps": {
+  "1000": 2,
+  "2000": 3,
+  "4000": 1
+ },
+ "seed": 0,
+ "rule": "2k → 4k: LOGO AUC < 0,2 ve kalibre sahte < 1 puan; G4 dengeli doğruluk < 1 puan → 16k güvenli",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-22T16:29:17"
+}

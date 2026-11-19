@@ -1,0 +1,5 @@
+﻿Model,Temiz AUC,Görülen AUC,Birleşik,Görülen sahte doğr.,Q96 dışı gerçek doğr.,Aile dışı sahte doğr.,Veto
+Augmentation yok,98.05,95.09,95.98,82.2,92.1,75.2,False
+jpeg_only,98.0,95.81,96.47,85.4,92.3,79.7,False
+cs_blur_jpeg,97.65,95.19,95.93,81.1,92.8,73.7,False
+jpeg_mix,98.04,95.2,96.05,80.8,93.3,73.4,False

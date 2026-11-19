@@ -1,0 +1,16 @@
+﻿Yöntem,Yaklaşım,Eğitim / test verisi,Ort.,Kaynak
+ResNet-50,Uçtan uca eğitim,Ham,"72,1",[1]
+Swin-T,Uçtan uca eğitim,Ham,"74,8",[1]
+UnivFD,Donuk CLIP + doğrusal,Ham,"73,3 / 81,7",[18] / [6]
+DINOv2-Linear,Donuk DINOv2 + doğrusal,Ham,"85,2",[6]
+"Swin-T, yanlılık giderilmiş",Uçtan uca eğitim,Biçim ve boyut kısıtlı,"86,8",[2]
+AIDE,CLIP + DCT yama uzmanı,Ham,"86,9 / 76,8",[18] / [6]
+Bu çalışma (G1),Donuk DINOv3-L + LR,Q96 hizalı,"87,6",—
+DDA,DINOv2 + LoRA,MSCOCO + VAE (SD1.4 değil),"89,0",[6]
+MetaCLIP2-Linear,Donuk + doğrusal,Ham,"89,2",[6]
+"Bu çalışma, ham PNG test",Aynı model,"Eğitim Q96, test ham","89,5",—
+SemAnti,CLIP ViT-B/32 + LoRA + Patch Shuffle,Ham,"91,3",[18]
+PE-CLIP-Linear,Donuk + doğrusal,Ham,"93,8",[6]
+SigLIP2-Linear,Donuk + doğrusal,Ham,"94,5",[6]
+OMAT,Manifold üzerinde düşmanca eğitim,Ham,"94,6",[6]
+DINOv3-Linear,Donuk DINOv3 (boyutu belirtilmemiş) + doğrusal,Ham,"96,4",[6]

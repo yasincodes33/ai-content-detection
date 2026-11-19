@@ -1,0 +1,5 @@
+rule,quota,note
+"A: tam fark, ortalama (ana)",16000,
+"B: tam fark, en kötü hedef",48000,doymayan (≤ 32k'nın en büyüğünde): adm
+C: A + uyarı (kalibre sahte kaybı > 2),16000,işaretli: adm
+"adım kuralı (8.6), ortalama",16000,yan tablo

@@ -1,0 +1,63 @@
+{
+ "experiment": "learning curve extension (§8.16)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "source": "sd14",
+ "train_pool": "v2 train_sd14 (141.132 + 141.132)",
+ "eval": "mini dev, 7 görülmemiş jeneratör",
+ "C": "SD1.4 mini dev, AUC",
+ "threshold_cal": "SD1.4 mini dev gerçeklerinin %95 yüzdeliği",
+ "ns": [
+  4000,
+  8000,
+  16000,
+  32000,
+  64000,
+  141132
+ ],
+ "reps": {
+  "4000": 5,
+  "8000": 5,
+  "16000": 5,
+  "32000": 5,
+  "64000": 3,
+  "141132": 1
+ },
+ "seed": 0,
+ "rule": "N → 2N: ood AUC kazancı < 0,2 puan ve kalibre sahte kazancı < 1 puan olan en küçük N (≤ 32k), yoksa 48k",
+ "rule_gap": "141k'ya göre kayıp AUC < 0,2 puan ve kalibre sahte < 1 puan olan en küçük N (≤ 32k), yoksa 48k",
+ "quota_step": 16000,
+ "quota_gap": 16000,
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "mkl",
+    8
+   ],
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-10-22T00:09:06"
+}
