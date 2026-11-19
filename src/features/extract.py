@@ -29,7 +29,7 @@ from numpy.lib.format import open_memmap
 from torch.utils.data import DataLoader, Subset
 
 from src.config import ROOT, load_config
-from src.features.degradations import VIEWS
+from src.features.degradations import POST, VIEWS
 from src.features.preprocess import ImageDataset, Preprocess
 from src.utils import Progress
 
@@ -111,7 +111,7 @@ def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, 
                     "proj": "CLIP görüntü gömmesi (yalnızca CLIP)"},
         "preprocess": asdict(prep), "preprocess_tag": prep.tag,
         "reading": "PIL, RGB; EXIF yönü ve ICC profili uygulanmaz",
-        "view": view, "view_steps": VIEWS[view], "seed": seed,
+        "view": view, "view_steps": VIEWS[view], "view_after_geometry": view in POST, "seed": seed,
         "split": m["split"].iloc[0], "n": n, "done": int(done.sum()),
         "errors": sorted(set(old.get("errors", [])) - set(np.flatnonzero(done).tolist()) | set(errors)),
         "duration_s": round(old.get("duration_s", 0) + duration, 1), "startup_s": round(t1 - t0, 1),

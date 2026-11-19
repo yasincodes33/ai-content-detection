@@ -129,6 +129,11 @@ VIEWS = {
     "jpeg_mix": [("jpeg", {"q": (60, 100), "subsampling": ("4:4:4", "4:2:0")}, 0.5)],
 }
 
+# Model girdisinde (geometriden SONRA) uygulanan görünümler → çekilişini paylaştığı ön-geometri görünümü (§8.18).
+# Aynı görüntüye aynı olasılık ve aynı kalite çekilir; iki görünüm yalnızca uygulama sırasıyla ayrılır (eşleştirilmiş).
+POST = {"jpeg_post": "jpeg_only"}
+VIEWS["jpeg_post"] = VIEWS["jpeg_only"]
+
 
 def _tag(x):
     return f"{x:g}".replace(".", "p").replace("-", "m")
@@ -172,7 +177,7 @@ def apply_view(img, view, key, seed):
     steps = VIEWS[view]
     if not steps:
         return img
-    rng = rng_of(seed, view, key)
+    rng = rng_of(seed, POST.get(view, view), key)
     for name, param, p in steps:
         if rng.random() < p:
             img = OPS[name](img, rng, **param)

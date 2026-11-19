@@ -8,7 +8,7 @@ mode:
   squish  Kırpmasız, en-boy oranı gözetilmeden res × res. YALNIZCA ablasyon: en-boy kısayolunu piksellere taşır.
 
 Ortak: PIL ile okunur ve RGB'ye çevrilir; EXIF yönü ve ICC profili uygulanmaz. Bozulma (görünüm) doğal çözünürlükte,
-geometriden önce uygulanır. Normalizasyon backbone'da yapılır (GPU'da); bu modül backbone'dan bağımsızdır.
+geometriden önce uygulanır; degradations.POST'taki görünümler (jpeg_post) geometriden sonra. Normalizasyon backbone'da yapılır (GPU'da); bu modül backbone'dan bağımsızdır.
 Veri kümesi sınıfı bu modülde durur: Windows'ta DataLoader işçileri transformers'ı yüklemeden açılır.
 """
 from dataclasses import dataclass
@@ -18,7 +18,7 @@ import torch
 from PIL import Image
 from torch.utils.data import Dataset
 
-from src.features.degradations import apply_view
+from src.features.degradations import POST, apply_view
 
 INTERP = {"bicubic": Image.Resampling.BICUBIC, "bilinear": Image.Resampling.BILINEAR}
 
@@ -94,8 +94,12 @@ class ImageDataset(Dataset):
 
     def __getitem__(self, i):
         try:
-            img = apply_view(read_rgb(self.paths[i]), self.view, self.keys[i], self.seed)
-            return to_tensor(self.prep.geometry(img)), i, True
+            img = read_rgb(self.paths[i])
+            if self.view in POST:                   # model girdisinde: önce geometri, sonra bozulma (§8.18)
+                img = apply_view(self.prep.geometry(img), self.view, self.keys[i], self.seed)
+            else:
+                img = self.prep.geometry(apply_view(img, self.view, self.keys[i], self.seed))
+            return to_tensor(img), i, True
         except Exception:
             r = self.prep.res
             return torch.zeros(3, r, r, dtype=torch.uint8), i, False

@@ -1,0 +1,65 @@
+{
+ "experiment": "G2 ön seçimi: ön işleme × augmentation, mini LOGO (§8.18)",
+ "backbone": "dinov3_l16",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "candidates": [
+  "rc256 · yok",
+  "rc256 · jpeg_only",
+  "rc256 · jpeg_post",
+  "cc256 · yok",
+  "cc256 · jpeg_only",
+  "cc256 · jpeg_post"
+ ],
+ "default": "rc256 · yok",
+ "conditions": [
+  "clean",
+  "g6_jpeg75",
+  "g6_jpeg50",
+  "g6_blur1",
+  "g6_blur2"
+ ],
+ "S": "0,7 × görülen 4 koşulun ortalama AUC'si + 0,3 × temiz AUC; 8 katın eşit ortalaması",
+ "C": "kalan 7 modelin temiz dev'i, AUC",
+ "threshold": "kalan 7 modelin temiz dev gerçeklerinin %95 yüzdeliği",
+ "indicators": {
+  "nonq96_real": "Q96 4:4:4 olmayan dev gerçeklerinde kalibre doğruluk farkı",
+  "cross_worst": "tek kaynaklı 8 × 8 matriste en çok düşen kaynağın köşegen dışı temiz AUC farkı",
+  "rc_input": "cc256: rc256 girdisinde kalibre sahte doğruluk farkı (kendi girdisine göre)"
+ },
+ "bootstrap": 1000,
+ "n_nonq96_real": 2759,
+ "decision_steps": [
+  "en yüksek S: rc256 · jpeg_only",
+  "ilk iki: rc256 · jpeg_only − rc256 · yok = +0.20 [+0.14, +0.26]",
+  "varsayılana göre: +0.20 [+0.14, +0.26]",
+  "SEÇİLEN: rc256 · jpeg_only"
+ ],
+ "pick": "rc256 · jpeg_only",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T12:21:19"
+}
