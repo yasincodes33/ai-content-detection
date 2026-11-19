@@ -21,3 +21,4 @@ __pycache__/
 # GitHub 100 MB sınırını aşan manifestler; notebook hücresiyle deterministik yeniden üretilir
 configs/splits/v2_g1.csv
 configs/splits/v2_val.csv
+configs/splits/v2_g2.csv

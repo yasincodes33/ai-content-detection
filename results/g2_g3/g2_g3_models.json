@@ -1,0 +1,76 @@
+{
+ "experiment": "G2 (LOGO, 8 kat) ve G3 (8 üretken model), resmî test (§8.19)",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "view": "jpeg_only (p = 0,5, kalite U[30, 100], 4:2:0, rc256'dan önce)",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "train": "train_v2 (configs/splits/v2_g2.csv), üretken model başına 16k + 16k",
+ "C_metric": "eğitimdeki üretken modellerin temiz val'inde (val_sd14 ∪ val_v2) AUC",
+ "threshold_rule": "aynı val gerçeklerinin %95 yüzdeliği",
+ "note": "K3-v2 öncesi",
+ "runs": {
+  "g3": {
+   "held_out": null,
+   "C": 0.023713737056616554,
+   "threshold": -2.737208843231201,
+   "n_fit": 256000,
+   "n_val": 247862
+  },
+  "g2_midjourney": {
+   "held_out": "midjourney",
+   "C": 0.042169650342858224,
+   "threshold": -4.448789596557617,
+   "n_fit": 224000,
+   "n_val": 216696
+  },
+  "g2_sd14": {
+   "held_out": "sd14",
+   "C": 0.03162277660168379,
+   "threshold": -2.7310702800750732,
+   "n_fit": 224000,
+   "n_val": 216736
+  },
+  "g2_sd15": {
+   "held_out": "sd15",
+   "C": 0.03162277660168379,
+   "threshold": -2.7502601146698,
+   "n_fit": 224000,
+   "n_val": 218354
+  },
+  "g2_wukong": {
+   "held_out": "wukong",
+   "C": 0.01778279410038923,
+   "threshold": -2.6504924297332764,
+   "n_fit": 224000,
+   "n_val": 216646
+  },
+  "g2_adm": {
+   "held_out": "adm",
+   "C": 0.01778279410038923,
+   "threshold": -3.024778366088867,
+   "n_fit": 224000,
+   "n_val": 217372
+  },
+  "g2_glide": {
+   "held_out": "glide",
+   "C": 0.023713737056616554,
+   "threshold": -2.739331007003784,
+   "n_fit": 224000,
+   "n_val": 216196
+  },
+  "g2_vqdm": {
+   "held_out": "vqdm",
+   "C": 0.01778279410038923,
+   "threshold": -2.5627498626708984,
+   "n_fit": 224000,
+   "n_val": 216668
+  },
+  "g2_biggan": {
+   "held_out": "biggan",
+   "C": 0.03162277660168379,
+   "threshold": -2.76354718208313,
+   "n_fit": 224000,
+   "n_val": 216366
+  }
+ }
+}
