@@ -1,0 +1,50 @@
+{
+ "experiment": "G2 / G3-LC: G3 öğrenme eğrisi (betimleyici; sonuçlardan önce yazıldı)",
+ "train": "train_v2 iç içe alt kümeler",
+ "ns": [
+  1000,
+  2000,
+  4000,
+  8000,
+  16000
+ ],
+ "C": "mini dev (AUC) · duyarlılık serisi sabit C = G3",
+ "eval": "val_sd14 ∪ val_v2, mini dev hariç",
+ "rule": "8k → 16k: ort. AUC < 0,2 ve kalibre sahte < 1 puan → doymuş",
+ "bootstrap": 1000,
+ "seed": 0,
+ "sanity_max_abs_diff": 1.33514404296875e-05,
+ "verdict": {
+  "d_auc_8k_16k": 0.012281143159897923,
+  "d_fake_cal_8k_16k": 0.04365217505259977,
+  "saturated": true,
+  "data_sensitive": []
+ },
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-19T21:39:16"
+}
