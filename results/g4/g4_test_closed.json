@@ -1,0 +1,36 @@
+{
+ "experiment": "G4 resmî test (§8.21)",
+ "model": "LR çok terimli, C = 0.01, train_v2 rc256 · jpeg_only",
+ "test": "test_official temiz",
+ "n": 99989,
+ "bootstrap": 1000,
+ "seed": 0,
+ "not": "MSP medyanları betimleyici; test kaynakları bilinen, açık küme ölçümü değil (§8.20)",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-25T00:59:16"
+}

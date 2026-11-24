@@ -1,0 +1,46 @@
+{
+ "experiment": "G4 tam ölçek LR / LDA, val (§8.21)",
+ "grid": [
+  0.0031622776601683794,
+  0.01,
+  0.03162277660168379,
+  0.1
+ ],
+ "bootstrap": 1000,
+ "seed": 0,
+ "fark_LDA_eksi_LR": -0.007126099748725578,
+ "fark_GA": [
+  -0.008440286960186805,
+  -0.005852568924875276
+ ],
+ "karar": "LR",
+ "C_final": 0.01,
+ "kural": "LDA yalnız fark ≥ 1 puan ve GA alt ucu > 0 ise; aksi hâlde LR",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-23T00:24:09"
+}

@@ -1,0 +1,61 @@
+{
+ "experiment": "G4 mini yöntem karşılaştırması (§8.20)",
+ "fit": "mini fit rc256 · jpeg_only (8 × 4k + 32k gerçek)",
+ "eval": "mini dev temiz, çapraz seçim (iki yarı)",
+ "Cs": [
+  0.00031622776601683794,
+  0.001,
+  0.0031622776601683794
+ ],
+ "ks": [
+  1,
+  5,
+  10,
+  20
+ ],
+ "ks_ood": [
+  1,
+  5,
+  10,
+  20,
+  50
+ ],
+ "tau": 0.07,
+ "C_open": 0.0031622776601683794,
+ "k_ood_secim": {
+  "0": 1,
+  "1": 1
+ },
+ "k_atama": 20,
+ "bootstrap": 1000,
+ "seed": 0,
+ "karar_kapali": "LDA",
+ "karar_acik": "MSP",
+ "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
+ "threads": {
+  "env": {
+   "OMP_NUM_THREADS": null,
+   "MKL_NUM_THREADS": null,
+   "OPENBLAS_NUM_THREADS": null
+  },
+  "blas": [
+   [
+    "openblas",
+    12
+   ],
+   [
+    "openmp",
+    1
+   ],
+   [
+    "openmp",
+    8
+   ],
+   [
+    "openmp",
+    12
+   ]
+  ]
+ },
+ "date": "2026-11-22T21:47:53"
+}
