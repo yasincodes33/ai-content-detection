@@ -43,9 +43,11 @@ def compute_metrics(y, s, threshold=0.0) -> dict:
 
 
 def _auc_rows(y, S):
-    """Her satır için AUC (Mann-Whitney, eşitliklerde ortalama sıra). y, S: [B, n]."""
+    """Her satır için AUC (Mann-Whitney, eşitliklerde ortalama sıra). y, S: [B, n].
+    Sayılar float64: Windows'ta numpy 1.x tamsayıları 32 bit; ~46k × 46k'dan büyük kümelerde (resmî test havuzu)
+    n1 · n0 taşıyor ve havuz satırının AUC GA'sı anlamsız çıkıyordu (26 Kasım düzeltmesi; raporlarda kullanılmamıştı)."""
     r = rankdata(S, axis=1)
-    n1 = y.sum(1)
+    n1 = y.sum(1).astype(np.float64)
     n0 = y.shape[1] - n1
     return ((r * y).sum(1) - n1 * (n1 + 1) / 2) / (n1 * n0)
 

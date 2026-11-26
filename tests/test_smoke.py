@@ -60,6 +60,15 @@ def test_auc_rows_matches_sklearn():
     assert np.allclose(_auc_rows(y, S), [roc_auc_score(y[i], S[i]) for i in range(3)])
 
 
+def test_auc_rows_large_no_overflow():
+    """Resmî test havuzu boyutunda (50k + 50k) int32 taşması olmamalı (Windows, numpy 1.x)."""
+    from src.eval.metrics import _auc_rows
+    rng = np.random.default_rng(0)
+    y = np.tile(np.r_[np.zeros(50_000), np.ones(50_000)].astype(np.int32), (2, 1))
+    S = rng.normal(size=(2, 100_000)) + y
+    assert np.allclose(_auc_rows(y, S), [roc_auc_score(y[i], S[i]) for i in range(2)])
+
+
 def test_build_table_rows():
     from src.eval.metrics import build_table
     rng = np.random.default_rng(0)
