@@ -5,7 +5,14 @@
   (onlukta 8 adım). Eşitlikte daha küçük C (daha güçlü düzenlileştirme) seçilir.
 - Dev hiçbir zaman fit'e katılmaz (G7 kalibrasyonu dev'i kullanacak). G1'de dev yalnızca eğitim jeneratörünün dev'i
   olmalı; bunu çağıran taraf belirler.
+- Çözücü toleransı (25 Kasım düzeltmesi, kod_oturumu_kararlari.md §8.22a): sklearn'ün L-BFGS'i ortalama kaybı
+  çözer; varsayılan tol = 1e-4'te komşu C'lerin gradyan farkı (~1e-5) eşiğin altında kalıyordu. Çözücü dibe varmadan
+  duruyor, warm start ile bazı C'ler hiç eğitilmeden (0 adım) bir önceki çözümün kopyası olarak değerlendiriliyordu.
+  Artık tol = TOL (G3'te 1e-6 ile 1e-8 aynı çözümü veriyor). Eski davranış: tol=1e-4, legacy=True.
+- Warm start yalnızca hız içindir: her C, çözülmüş en yakın C'nin (log ölçekte) çözümünden başlar; buna rağmen
+  0 adımda durursa sıfırdan yeniden eğitilir. Döndürülen model, taramada değerlendirilen modelin kendisidir.
 """
+import copy
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -15,6 +22,7 @@ from sklearn.metrics import log_loss, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 COARSE_GRID = np.logspace(-6, 2, 9)
+TOL = 1e-6
 
 
 @dataclass
@@ -35,7 +43,10 @@ def _score(y, s, metric):
     return -log_loss(y, 1 / (1 + np.exp(-s)))           # büyük = iyi
 
 
-def fit_head(X_fit, y_fit, X_dev, y_dev, metric="auc", coarse=COARSE_GRID, fine=8, max_iter=1000, seed=0) -> Head:
+def fit_head(X_fit, y_fit, X_dev, y_dev, metric="auc", coarse=COARSE_GRID, fine=8, max_iter=5000, seed=0,
+             tol=TOL, legacy=False) -> Head:
+    """legacy=True: 25 Kasım öncesi davranış (artan C, ardışık warm start, 0 adım denetimi yok, seçilen C'de
+    sıfırdan son fit; eski sonuçları yeniden üretmek için tol=1e-4, max_iter=1000 ile)."""
     X32 = np.asarray(X_fit, dtype=np.float32)
     scaler = StandardScaler().fit(X32)
     # L-BFGS float64 ister; bir kez çevrilir, yoksa sklearn her fit'te yeni kopya ayırır.
@@ -45,13 +56,22 @@ def fit_head(X_fit, y_fit, X_dev, y_dev, metric="auc", coarse=COARSE_GRID, fine=
         Xf[i:i + 16384] = scaler.transform(X32[i:i + 16384])
     del X32
     Xd = scaler.transform(np.asarray(X_dev, dtype=np.float32)).astype(np.float64)
-    lr = LogisticRegression(max_iter=max_iter, warm_start=True, random_state=seed)
-    results = {}
+    lr = LogisticRegression(max_iter=max_iter, tol=tol, warm_start=True, random_state=seed)
+    results, fitted = {}, {}
 
     def _try(Cs):
-        for C in sorted(set(Cs) - set(results)):         # artan C + warm start: her çözüm bir öncekinden başlar
+        for C in sorted(set(Cs) - set(results)):
+            if fitted and not legacy:                   # en yakın çözülmüş C'den başla
+                near = min(fitted, key=lambda c: abs(np.log(c / C)))
+                lr.coef_, lr.intercept_ = fitted[near].coef_.copy(), fitted[near].intercept_.copy()
             lr.set_params(C=C).fit(Xf, y_fit)
-            results[C] = (_score(y_dev, lr.decision_function(Xd), metric), int(lr.n_iter_[0]))
+            n = int(lr.n_iter_[0])
+            if n == 0 and not legacy:                   # başlangıç durma ölçütünü zaten sağladı: C fiilen denenmedi
+                del lr.coef_, lr.intercept_
+                lr.fit(Xf, y_fit)
+                n = -int(lr.n_iter_[0])                 # eksi = sıfırdan yeniden eğitildi (tabloda görünür)
+            results[C] = (_score(y_dev, lr.decision_function(Xd), metric), n)
+            fitted[C] = copy.deepcopy(lr)
 
     _try(list(coarse))
     best = max(results, key=lambda c: (round(results[c][0], 6), -c))
@@ -59,8 +79,12 @@ def fit_head(X_fit, y_fit, X_dev, y_dev, metric="auc", coarse=COARSE_GRID, fine=
         _try(list(10 ** np.arange(np.log10(best) - 1, np.log10(best) + 1 + 1e-9, 1 / fine)))
     best = max(results, key=lambda c: (round(results[c][0], 6), -c))
 
-    final = LogisticRegression(C=best, max_iter=max_iter, random_state=seed).fit(Xf, y_fit)
+    if legacy:
+        final = LogisticRegression(C=best, max_iter=max_iter, tol=tol, random_state=seed).fit(Xf, y_fit)
+    else:
+        final = fitted[best]
+        final.set_params(warm_start=False)
     sweep = pd.DataFrame([{"C": c, metric: p, "iter": i} for c, (p, i) in sorted(results.items())])
-    if (sweep["iter"] >= max_iter).any():
-        print(f"uyarı: {int((sweep['iter'] >= max_iter).sum())} C değerinde yakınsama sınırına ulaşıldı")
+    if (sweep["iter"].abs() >= max_iter).any():
+        print(f"uyarı: {int((sweep['iter'].abs() >= max_iter).sum())} C değerinde yakınsama sınırına ulaşıldı")
     return Head(scaler, final, best, sweep)
