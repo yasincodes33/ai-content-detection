@@ -1,0 +1,58 @@
+{
+ "experiment": "§8.25 T2",
+ "date": "2026-12-02T03:56:02",
+ "n_images": 1000,
+ "views": [
+  "R",
+  "F",
+  "F_kanal",
+  "F_b32",
+  "F_b16",
+  "F_b8",
+  "F_b4",
+  "F_b2",
+  "R_kanalF",
+  "R_b32F",
+  "R_b16F",
+  "R_b8F",
+  "R_b4F",
+  "R_b2F"
+ ],
+ "blocks": [
+  32,
+  16,
+  8,
+  4,
+  2
+ ],
+ "vae": {
+  "repo": "CompVis/stable-diffusion-v1-4",
+  "subfolder": "vae",
+  "revision": "133a221b8aa7292a167afc5127cb63fb5005638b",
+  "dtype": "float32",
+  "latent": "mode",
+  "pad": "reflect to multiple of 8"
+ },
+ "jpeg": "gerçeğin quantization tabloları ve alt örneklemesi",
+ "geometry": "rc256 (Preprocess('rc', 256))",
+ "fake_dir": "D:\\Bitirme Projesi\\T2_vae\\full",
+ "view_dir": "D:\\Bitirme Projesi\\T2_vae\\views",
+ "manifest": "configs\\splits\\t2_views.csv",
+ "pilot_vs_full_max_pixel_diff": 0,
+ "made": 1000,
+ "n_jobs": 11,
+ "duration_s": {
+  "vae": 1326.1,
+  "views": 6388.4,
+  "total": 7719.4
+ },
+ "versions": {
+  "torch": "2.6.0+cu124",
+  "diffusers": "0.39.0",
+  "huggingface_hub": "1.22.0",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "Pillow": "10.4.0",
+  "joblib": "1.4.2"
+ }
+}

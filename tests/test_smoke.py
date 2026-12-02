@@ -97,7 +97,7 @@ def test_concat_keys():
 
 def test_degradations_deterministic():
     from src.features.degradations import VIEWS, apply_view
-    img = Image.fromarray(np.random.default_rng(0).integers(0, 256, (96, 96, 3), dtype=np.uint8))
+    img = Image.fromarray(np.random.default_rng(0).integers(0, 256, (128, 128, 3), dtype=np.uint8))
     assert apply_view(img, "clean", "x.jpg", 0) is img
     for view in VIEWS:
         a = np.asarray(apply_view(img, view, "x.jpg", 0))
@@ -113,3 +113,57 @@ def test_g6_views():
     plan = chain_plan("g6_chain3", "x.jpg", 0)
     assert len(plan) == 3 and len({op for op, _ in plan}) == 3
     assert apply_view(img, "g6_scale0p5", "x.jpg", 0).size == (40, 32)
+
+
+def test_t1_patch_shuffle():
+    from src.features.degradations import POST, T1, VIEWS, apply_view
+
+    def tiles(a, p):
+        h, w, c = a.shape
+        return a.reshape(h // p, p, w // p, p, c).transpose(0, 2, 1, 3, 4).reshape(-1, p, p, c)
+
+    assert set(T1) <= set(VIEWS) and all(POST[v] == v for v in T1)
+    x = np.random.default_rng(2).integers(0, 256, (256, 256, 3), dtype=np.uint8)
+    img = Image.fromarray(x)
+    assert np.array_equal(np.asarray(apply_view(img, "t1_id", "x.jpg", 0)), x)          # boş karıştırma: birebir aynı
+    for p in (128, 64, 32, 16):
+        y = np.asarray(apply_view(img, f"t1_ps{p}", "x.jpg", 0))
+        a, b = tiles(x, p), tiles(y, p)
+        assert sorted(map(bytes, a)) == sorted(map(bytes, b))                              # aynı kare kümesi
+        assert not any(np.array_equal(a[i], b[i]) for i in range(len(a)))                  # hiçbiri yerinde değil
+        assert not np.array_equal(y, np.asarray(apply_view(img, f"t1_ps{p}", "y.jpg", 0)))  # görüntüye göre değişir
+    with pytest.raises(ValueError):
+        apply_view(Image.fromarray(x[:250]), "t1_ps16", "x.jpg", 0)                       # 16'ya bölünmeyen boyut
+
+
+def test_t1aug():
+    from src.features.degradations import POST, apply_view
+
+    def tiles(a, p):
+        return a.reshape(256 // p, p, 256 // p, p, 3).transpose(0, 2, 1, 3, 4).reshape(-1, p, p, 3)
+
+    assert POST["t1aug"] == "t1aug"
+    x = np.random.default_rng(3).integers(0, 256, (256, 256, 3), dtype=np.uint8)
+    img = Image.fromarray(x)
+    sizes = []
+    for i in range(40):
+        y = np.asarray(apply_view(img, "t1aug", f"k{i}.jpg", 0))
+        a, b = tiles(x, 32), tiles(y, 32)
+        assert sorted(map(bytes, a)) == sorted(map(bytes, b))                              # aynı kare kümesi
+        assert not any(np.array_equal(a[j], b[j]) for j in range(len(a)))                  # hiçbiri yerinde değil
+        same64 = sorted(map(bytes, tiles(x, 64))) == sorted(map(bytes, tiles(y, 64)))      # 64'lük bloklar bütün mü
+        sizes.append(64 if same64 else 32)
+    assert set(sizes) == {32, 64}                                                          # iki boy da çıkıyor
+
+
+def test_t2_color_match():
+    from src.features.color_match import block_assign, exact_hist, same_channels, same_colors
+    rng = np.random.default_rng(5)
+    r = rng.integers(0, 256, (64, 64, 3), dtype=np.uint8)
+    f = np.clip(r.astype(int) + rng.integers(-20, 21, r.shape), 0, 255).astype(np.uint8)
+    assert (exact_hist(r, r) == r).all() and (block_assign(r, r, 8) == r).all()    # kendine eşleme değiştirmez
+    assert not same_channels(f, r)
+    assert same_channels(exact_hist(f, r), r)                                       # kanal başına birebir
+    for b in (2, 4, 8, 16):
+        assert same_colors(block_assign(f, r, b), r, b)                             # her blokta tam renk kümesi aynı
+    assert (block_assign(f, r, 1) == r).all()                                       # blok 1 = gerçeğin kendisi

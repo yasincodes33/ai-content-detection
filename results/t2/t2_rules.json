@@ -1,0 +1,19 @@
+{
+ "threshold": -2.737208843231201,
+ "integrity_b": {
+  "median_abs": 1.586760198790671e-07,
+  "max_abs": 9.359046018175832e-07
+ },
+ "rule1_informative": true,
+ "rule2_channel_tone": "kanal tonu belirleyici değil",
+ "rule3_arrangement_over_color_b16": true,
+ "rule4_operation_alone_not_fake": true,
+ "descriptive_only": false,
+ "expectations": {
+  "1 F sahte oranı ≥ %50": false,
+  "2 |F_kanal − F| < 5 puan": true,
+  "3 b küçüldükçe azalır ve F − F_b2 ≥ 20 puan": false,
+  "4 R_kanalF ve R_b16F, R'den < 5 puan farklı": true,
+  "5 F_b16 − R_b16F ≥ 30 puan": false
+ }
+}

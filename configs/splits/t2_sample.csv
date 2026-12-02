@@ -1,0 +1,1001 @@
+generator,stem,pool_path,width,height,original_quality,k6_jpeg_profile_mismatch,k6_short_side_224,sampling,pilot
+midjourney,ILSVRC2012_val_00017908,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00017908.jpg,500,374,96,False,False,0,True
+midjourney,ILSVRC2012_val_00033733,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00033733.jpg,500,376,96,False,False,0,True
+midjourney,ILSVRC2012_val_00028385,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00028385.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00033603,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00033603.jpg,500,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00004529,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00004529.jpg,500,412,96,False,False,0,False
+midjourney,ILSVRC2012_val_00022902,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00022902.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00015654,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00015654.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00015195,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00015195.jpg,500,446,96,False,False,0,False
+midjourney,ILSVRC2012_val_00014332,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00014332.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00043518,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00043518.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00003056,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00003056.jpg,496,410,96,False,False,0,False
+midjourney,ILSVRC2012_val_00043158,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00043158.jpg,500,378,96,False,False,0,False
+midjourney,ILSVRC2012_val_00027456,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00027456.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00030277,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00030277.jpg,792,334,71,True,False,2,False
+midjourney,ILSVRC2012_val_00043193,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00043193.jpg,500,398,80,True,False,0,False
+midjourney,ILSVRC2012_val_00010237,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00010237.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00019664,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00019664.jpg,500,428,96,False,False,0,False
+midjourney,ILSVRC2012_val_00016310,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00016310.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00013071,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00013071.jpg,500,332,96,False,False,0,False
+midjourney,ILSVRC2012_val_00012724,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012724.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00008386,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00008386.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00046944,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00046944.jpg,430,640,99,True,False,0,False
+midjourney,ILSVRC2012_val_00000711,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000711.jpg,500,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00045986,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00045986.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00040495,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00040495.jpg,500,374,96,False,False,0,False
+midjourney,ILSVRC2012_val_00040757,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00040757.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00001865,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001865.jpg,500,448,96,False,False,0,False
+midjourney,ILSVRC2012_val_00028454,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00028454.jpg,640,480,93,True,False,1,False
+midjourney,ILSVRC2012_val_00001990,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001990.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00021585,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00021585.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00007506,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00007506.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00005319,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00005319.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00013214,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00013214.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00021202,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00021202.jpg,500,376,96,False,False,0,False
+midjourney,ILSVRC2012_val_00008807,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00008807.jpg,500,400,96,False,False,0,False
+midjourney,ILSVRC2012_val_00025923,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00025923.jpg,500,283,96,False,False,0,False
+midjourney,ILSVRC2012_val_00001894,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001894.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00004964,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00004964.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00026399,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00026399.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00045574,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00045574.jpg,567,320,92,True,False,0,False
+midjourney,ILSVRC2012_val_00038524,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00038524.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00018085,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00018085.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00042810,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00042810.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00021015,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00021015.jpg,400,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00005647,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00005647.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00009132,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00009132.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00015305,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00015305.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00032790,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032790.jpg,403,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00014255,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00014255.jpg,500,480,96,False,False,0,False
+midjourney,ILSVRC2012_val_00032854,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032854.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00019878,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00019878.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00028881,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00028881.jpg,859,878,91,True,False,0,False
+midjourney,ILSVRC2012_val_00018218,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00018218.jpg,800,600,85,True,False,2,False
+midjourney,ILSVRC2012_val_00006422,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00006422.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00022803,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00022803.jpg,500,332,96,False,False,0,False
+midjourney,ILSVRC2012_val_00034058,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034058.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00041583,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00041583.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00016004,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00016004.jpg,333,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00033917,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00033917.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00000533,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000533.jpg,300,273,91,True,False,2,False
+midjourney,ILSVRC2012_val_00036641,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00036641.jpg,500,357,96,False,False,0,False
+midjourney,ILSVRC2012_val_00041957,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00041957.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00041740,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00041740.jpg,500,410,96,False,False,0,False
+midjourney,ILSVRC2012_val_00033077,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00033077.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00023205,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00023205.jpg,500,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00029804,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00029804.jpg,350,286,100,True,False,2,False
+midjourney,ILSVRC2012_val_00044349,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00044349.jpg,135,134,85,True,True,0,False
+midjourney,ILSVRC2012_val_00000079,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000079.jpg,900,1000,100,True,False,1,False
+midjourney,ILSVRC2012_val_00012045,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012045.jpg,448,336,75,True,False,2,False
+midjourney,ILSVRC2012_val_00035408,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00035408.jpg,500,360,96,False,False,0,False
+midjourney,ILSVRC2012_val_00000529,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000529.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00017274,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00017274.jpg,640,480,75,True,False,2,False
+midjourney,ILSVRC2012_val_00034834,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034834.jpg,1024,577,75,True,False,2,False
+midjourney,ILSVRC2012_val_00047760,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00047760.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00034383,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034383.jpg,500,334,96,False,False,0,False
+midjourney,ILSVRC2012_val_00019926,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00019926.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00010424,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00010424.jpg,500,407,96,False,False,0,False
+midjourney,ILSVRC2012_val_00014469,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00014469.jpg,500,365,96,False,False,0,False
+midjourney,ILSVRC2012_val_00049780,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00049780.jpg,500,346,96,False,False,0,False
+midjourney,ILSVRC2012_val_00002157,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00002157.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00032363,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032363.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00007331,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00007331.jpg,350,228,100,True,False,0,False
+midjourney,ILSVRC2012_val_00015122,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00015122.jpg,500,334,96,False,False,0,False
+midjourney,ILSVRC2012_val_00018941,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00018941.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00004840,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00004840.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00035162,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00035162.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00012075,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012075.jpg,453,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00032175,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032175.jpg,297,360,86,True,False,0,False
+midjourney,ILSVRC2012_val_00013174,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00013174.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00032083,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032083.jpg,500,334,96,False,False,0,False
+midjourney,ILSVRC2012_val_00047270,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00047270.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00020959,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00020959.jpg,500,489,96,False,False,0,False
+midjourney,ILSVRC2012_val_00006528,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00006528.jpg,481,442,94,True,False,0,False
+midjourney,ILSVRC2012_val_00019729,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00019729.jpg,500,436,96,False,False,0,False
+midjourney,ILSVRC2012_val_00046638,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00046638.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00028045,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00028045.jpg,500,281,96,False,False,0,False
+midjourney,ILSVRC2012_val_00029801,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00029801.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00018260,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00018260.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00011561,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00011561.jpg,500,391,92,True,False,2,False
+midjourney,ILSVRC2012_val_00034576,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034576.jpg,500,400,96,False,False,0,False
+midjourney,ILSVRC2012_val_00024134,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00024134.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00012663,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012663.jpg,500,332,96,False,False,0,False
+midjourney,ILSVRC2012_val_00048575,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00048575.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00022244,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00022244.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00011198,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00011198.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00039867,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00039867.jpg,500,332,96,False,False,0,False
+midjourney,ILSVRC2012_val_00048291,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00048291.jpg,500,333,96,False,False,0,False
+midjourney,ILSVRC2012_val_00007844,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00007844.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00006069,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00006069.jpg,500,342,96,False,False,0,False
+midjourney,ILSVRC2012_val_00016749,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00016749.jpg,355,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00011723,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00011723.jpg,500,401,96,False,False,0,False
+midjourney,ILSVRC2012_val_00015790,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00015790.jpg,363,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00039677,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00039677.jpg,375,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00037500,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00037500.jpg,500,359,96,False,False,0,False
+midjourney,ILSVRC2012_val_00031865,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00031865.jpg,500,357,96,False,False,0,False
+midjourney,ILSVRC2012_val_00016500,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00016500.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00034071,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034071.jpg,500,400,96,False,False,0,False
+midjourney,ILSVRC2012_val_00000510,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00000510.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00027887,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00027887.jpg,500,357,96,False,False,0,False
+midjourney,ILSVRC2012_val_00012988,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012988.jpg,379,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00006711,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00006711.jpg,483,500,96,False,False,0,False
+midjourney,ILSVRC2012_val_00012070,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00012070.jpg,500,375,96,False,False,0,False
+midjourney,ILSVRC2012_val_00031309,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00031309.jpg,320,240,93,True,False,2,False
+midjourney,ILSVRC2012_val_00039207,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00039207.jpg,500,383,96,False,False,0,False
+midjourney,ILSVRC2012_val_00039212,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00039212.jpg,500,374,96,False,False,0,False
+sd14,ILSVRC2012_val_00035426,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00035426.jpg,500,458,96,False,False,0,True
+sd14,ILSVRC2012_val_00026731,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026731.jpg,640,480,78,True,False,1,True
+sd14,ILSVRC2012_val_00036104,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00036104.jpg,374,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00012540,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00012540.jpg,500,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00028876,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028876.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00012786,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00012786.jpg,500,336,96,False,False,0,False
+sd14,ILSVRC2012_val_00029843,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00029843.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00001914,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001914.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00023289,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00023289.jpg,500,335,96,False,False,0,False
+sd14,ILSVRC2012_val_00037671,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00037671.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00001853,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001853.jpg,500,345,96,False,False,0,False
+sd14,ILSVRC2012_val_00028207,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028207.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00004954,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00004954.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00034114,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00034114.jpg,333,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00026913,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026913.jpg,404,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00029872,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00029872.jpg,500,335,96,False,False,0,False
+sd14,ILSVRC2012_val_00034715,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00034715.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00030443,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00030443.jpg,500,383,96,False,False,0,False
+sd14,ILSVRC2012_val_00025732,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025732.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00033740,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00033740.jpg,400,266,100,True,False,2,False
+sd14,ILSVRC2012_val_00014127,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00014127.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00031919,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00031919.jpg,600,400,82,True,False,2,False
+sd14,ILSVRC2012_val_00006267,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00006267.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00015648,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00015648.jpg,400,533,86,True,False,0,False
+sd14,ILSVRC2012_val_00010101,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00010101.jpg,495,328,75,True,False,2,False
+sd14,ILSVRC2012_val_00001534,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001534.jpg,500,383,96,False,False,0,False
+sd14,ILSVRC2012_val_00039973,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00039973.jpg,500,375,80,True,False,0,False
+sd14,ILSVRC2012_val_00014464,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00014464.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00002015,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00002015.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00025693,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025693.jpg,500,314,96,False,False,0,False
+sd14,ILSVRC2012_val_00037720,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00037720.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00008893,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00008893.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00037031,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00037031.jpg,500,459,96,False,False,0,False
+sd14,ILSVRC2012_val_00024262,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00024262.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00003399,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00003399.jpg,500,431,96,False,False,0,False
+sd14,ILSVRC2012_val_00049885,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00049885.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00040734,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00040734.jpg,500,335,96,False,False,0,False
+sd14,ILSVRC2012_val_00013995,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00013995.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00019642,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00019642.jpg,500,454,96,False,False,0,False
+sd14,ILSVRC2012_val_00028128,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028128.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00040752,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00040752.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00032545,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032545.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00000628,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00000628.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00004181,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00004181.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00012972,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00012972.jpg,346,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00013151,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00013151.jpg,144,149,99,True,True,0,False
+sd14,ILSVRC2012_val_00006894,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00006894.jpg,375,500,80,True,False,0,False
+sd14,ILSVRC2012_val_00025561,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025561.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00017890,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00017890.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00045257,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00045257.jpg,520,520,94,True,False,0,False
+sd14,ILSVRC2012_val_00001442,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001442.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00011543,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00011543.jpg,860,573,62,True,False,1,False
+sd14,ILSVRC2012_val_00002017,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00002017.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00007096,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00007096.jpg,500,260,96,False,False,0,False
+sd14,ILSVRC2012_val_00045814,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00045814.jpg,500,343,96,False,False,0,False
+sd14,ILSVRC2012_val_00032322,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032322.jpg,500,377,96,False,False,0,False
+sd14,ILSVRC2012_val_00005271,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00005271.jpg,406,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00028066,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028066.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00047826,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00047826.jpg,500,374,96,False,False,0,False
+sd14,ILSVRC2012_val_00038428,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038428.jpg,400,300,97,True,False,1,False
+sd14,ILSVRC2012_val_00032978,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032978.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00035206,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00035206.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00049079,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00049079.jpg,400,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00006779,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00006779.jpg,500,413,96,False,False,0,False
+sd14,ILSVRC2012_val_00007947,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00007947.jpg,333,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00023052,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00023052.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00039911,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00039911.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00004080,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00004080.jpg,500,467,96,False,False,0,False
+sd14,ILSVRC2012_val_00043762,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00043762.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00047956,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00047956.jpg,325,225,72,True,False,2,False
+sd14,ILSVRC2012_val_00034501,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00034501.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00003520,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00003520.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00038143,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038143.jpg,500,375,80,True,False,0,False
+sd14,ILSVRC2012_val_00032568,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032568.jpg,400,600,91,True,False,0,False
+sd14,ILSVRC2012_val_00035644,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00035644.jpg,360,240,72,True,False,2,False
+sd14,ILSVRC2012_val_00022501,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00022501.jpg,500,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00045144,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00045144.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00020555,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00020555.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00018973,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00018973.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00022872,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00022872.jpg,594,390,80,True,False,2,False
+sd14,ILSVRC2012_val_00009180,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00009180.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00048537,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048537.jpg,398,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00028884,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028884.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00033690,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00033690.jpg,700,536,97,True,False,0,False
+sd14,ILSVRC2012_val_00003656,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00003656.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00008987,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00008987.jpg,710,476,100,True,False,2,False
+sd14,ILSVRC2012_val_00018351,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00018351.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00030890,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00030890.jpg,333,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00012755,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00012755.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00037496,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00037496.jpg,500,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00045893,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00045893.jpg,600,800,72,True,False,2,False
+sd14,ILSVRC2012_val_00018899,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00018899.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00011228,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00011228.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00043863,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00043863.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00049564,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00049564.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00016573,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00016573.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00018159,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00018159.jpg,464,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00015439,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00015439.jpg,369,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00030214,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00030214.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00028616,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028616.jpg,400,467,73,True,False,0,False
+sd14,ILSVRC2012_val_00026773,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026773.jpg,800,378,75,True,False,2,False
+sd14,ILSVRC2012_val_00027684,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00027684.jpg,397,277,88,True,False,0,False
+sd14,ILSVRC2012_val_00034693,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00034693.jpg,500,362,96,False,False,0,False
+sd14,ILSVRC2012_val_00021858,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00021858.jpg,500,408,96,False,False,0,False
+sd14,ILSVRC2012_val_00026996,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026996.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00000981,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00000981.jpg,371,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00039605,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00039605.jpg,451,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00006863,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00006863.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00014178,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00014178.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00033888,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00033888.jpg,500,383,96,False,False,0,False
+sd14,ILSVRC2012_val_00009062,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00009062.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00027853,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00027853.jpg,375,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00005694,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00005694.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00032049,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032049.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00048798,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048798.jpg,500,334,96,False,False,0,False
+sd14,ILSVRC2012_val_00022469,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00022469.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00002458,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00002458.jpg,500,333,96,False,False,0,False
+sd14,ILSVRC2012_val_00037949,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00037949.jpg,500,400,96,False,False,0,False
+sd14,ILSVRC2012_val_00038360,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038360.jpg,500,427,96,False,False,0,False
+sd14,ILSVRC2012_val_00011488,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00011488.jpg,500,373,96,False,False,0,False
+sd14,ILSVRC2012_val_00009584,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00009584.jpg,500,375,96,False,False,0,False
+sd14,ILSVRC2012_val_00033730,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00033730.jpg,484,500,96,False,False,0,False
+sd14,ILSVRC2012_val_00040605,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00040605.jpg,310,233,72,True,False,2,False
+sd14,ILSVRC2012_val_00001818,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001818.jpg,500,416,85,True,False,2,False
+sd14,ILSVRC2012_val_00019255,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00019255.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00019002,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00019002.jpg,500,388,96,False,False,0,True
+sd15,ILSVRC2012_val_00020123,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020123.jpg,500,333,96,False,False,0,True
+sd15,ILSVRC2012_val_00016237,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016237.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00004827,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00004827.jpg,333,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00026362,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00026362.jpg,417,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00038096,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00038096.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00017578,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00017578.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00036650,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036650.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00025998,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00025998.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00045432,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045432.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00018036,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00018036.jpg,500,478,96,False,False,0,False
+sd15,ILSVRC2012_val_00037914,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00037914.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00046341,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00046341.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00008782,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00008782.jpg,500,375,80,True,False,0,False
+sd15,ILSVRC2012_val_00024406,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00024406.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00033796,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00033796.jpg,510,273,85,True,False,2,False
+sd15,ILSVRC2012_val_00007665,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00007665.jpg,630,437,94,True,False,0,False
+sd15,ILSVRC2012_val_00043668,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00043668.jpg,500,405,96,False,False,0,False
+sd15,ILSVRC2012_val_00033080,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00033080.jpg,125,103,90,True,True,2,False
+sd15,ILSVRC2012_val_00004669,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00004669.jpg,500,388,96,False,False,0,False
+sd15,ILSVRC2012_val_00045166,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045166.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00016654,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016654.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00043974,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00043974.jpg,489,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00019232,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00019232.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00007101,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00007101.jpg,500,332,96,False,False,0,False
+sd15,ILSVRC2012_val_00049498,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00049498.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00020639,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020639.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00004182,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00004182.jpg,500,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00003044,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00003044.jpg,350,262,100,True,False,2,False
+sd15,ILSVRC2012_val_00015114,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00015114.jpg,432,269,94,True,False,0,False
+sd15,ILSVRC2012_val_00041836,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00041836.jpg,491,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00011694,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00011694.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00035354,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00035354.jpg,640,960,85,True,False,2,False
+sd15,ILSVRC2012_val_00031421,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00031421.jpg,473,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00035174,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00035174.jpg,333,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00030510,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030510.jpg,386,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00018121,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00018121.jpg,640,480,80,True,False,2,False
+sd15,ILSVRC2012_val_00019717,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00019717.jpg,500,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00024483,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00024483.jpg,500,400,96,False,False,0,False
+sd15,ILSVRC2012_val_00049155,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00049155.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00045981,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045981.jpg,500,469,96,False,False,0,False
+sd15,ILSVRC2012_val_00011711,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00011711.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00017690,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00017690.jpg,500,383,96,False,False,0,False
+sd15,ILSVRC2012_val_00043441,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00043441.jpg,488,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00016692,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016692.jpg,500,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00037651,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00037651.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00010542,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00010542.jpg,333,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00009039,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009039.jpg,462,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00027624,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00027624.jpg,500,378,96,False,False,0,False
+sd15,ILSVRC2012_val_00040522,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00040522.jpg,500,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00002166,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00002166.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00041266,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00041266.jpg,275,347,75,True,False,2,False
+sd15,ILSVRC2012_val_00006117,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00006117.jpg,469,625,75,True,False,2,False
+sd15,ILSVRC2012_val_00010680,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00010680.jpg,512,384,85,True,False,2,False
+sd15,ILSVRC2012_val_00027123,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00027123.jpg,500,334,96,False,False,0,False
+sd15,ILSVRC2012_val_00028173,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00028173.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00028899,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00028899.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00048462,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00048462.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00033272,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00033272.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00035937,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00035937.jpg,335,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00029178,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00029178.jpg,353,450,100,True,False,0,False
+sd15,ILSVRC2012_val_00013610,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00013610.jpg,500,450,96,False,False,0,False
+sd15,ILSVRC2012_val_00030519,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030519.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00034158,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00034158.jpg,450,600,100,True,False,2,False
+sd15,ILSVRC2012_val_00028197,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00028197.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00041577,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00041577.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00037391,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00037391.jpg,500,337,96,False,False,0,False
+sd15,ILSVRC2012_val_00042070,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00042070.jpg,500,473,96,False,False,0,False
+sd15,ILSVRC2012_val_00007366,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00007366.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00038284,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00038284.jpg,334,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00013801,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00013801.jpg,678,721,75,True,False,2,False
+sd15,ILSVRC2012_val_00027935,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00027935.jpg,401,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00005418,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00005418.jpg,640,480,93,True,False,1,False
+sd15,ILSVRC2012_val_00017458,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00017458.jpg,384,288,75,True,False,2,False
+sd15,ILSVRC2012_val_00001826,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00001826.jpg,333,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00024927,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00024927.jpg,393,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00044788,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00044788.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00047970,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00047970.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00032029,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00032029.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00016486,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016486.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00036790,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036790.jpg,625,927,73,True,False,0,False
+sd15,ILSVRC2012_val_00000513,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00000513.jpg,500,376,96,False,False,0,False
+sd15,ILSVRC2012_val_00034633,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00034633.jpg,446,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00003854,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00003854.jpg,500,333,96,False,False,0,False
+sd15,ILSVRC2012_val_00013544,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00013544.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00034534,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00034534.jpg,500,458,96,False,False,0,False
+sd15,ILSVRC2012_val_00047247,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00047247.jpg,500,363,96,False,False,0,False
+sd15,ILSVRC2012_val_00003676,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00003676.jpg,416,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00028362,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00028362.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00012787,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00012787.jpg,462,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00010910,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00010910.jpg,500,400,96,False,False,0,False
+sd15,ILSVRC2012_val_00020010,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020010.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00024159,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00024159.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00009479,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009479.jpg,380,380,80,True,False,2,False
+sd15,ILSVRC2012_val_00005294,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00005294.jpg,500,357,96,False,False,0,False
+sd15,ILSVRC2012_val_00047934,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00047934.jpg,615,461,86,True,False,0,False
+sd15,ILSVRC2012_val_00018509,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00018509.jpg,398,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00009924,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009924.jpg,426,640,85,True,False,2,False
+sd15,ILSVRC2012_val_00040444,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00040444.jpg,500,339,96,False,False,0,False
+sd15,ILSVRC2012_val_00016325,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016325.jpg,500,426,96,False,False,0,False
+sd15,ILSVRC2012_val_00009925,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009925.jpg,300,196,94,True,True,0,False
+sd15,ILSVRC2012_val_00009551,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009551.jpg,500,334,96,False,False,0,False
+sd15,ILSVRC2012_val_00016255,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00016255.jpg,335,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00041458,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00041458.jpg,500,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00038024,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00038024.jpg,337,253,95,True,False,2,False
+sd15,ILSVRC2012_val_00022529,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00022529.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00030585,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030585.jpg,500,327,75,True,False,2,False
+sd15,ILSVRC2012_val_00027905,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00027905.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00046171,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00046171.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00022112,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00022112.jpg,219,226,85,True,True,2,False
+sd15,ILSVRC2012_val_00011707,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00011707.jpg,686,492,60,True,False,0,False
+sd15,ILSVRC2012_val_00032249,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00032249.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00020985,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020985.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00045584,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045584.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00006692,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00006692.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00001659,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00001659.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00042847,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00042847.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00036840,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036840.jpg,375,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00045317,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045317.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00040455,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00040455.jpg,446,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00006264,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00006264.jpg,500,411,96,False,False,0,False
+sd15,ILSVRC2012_val_00036663,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036663.jpg,357,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00036268,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036268.jpg,500,375,96,False,False,0,False
+sd15,ILSVRC2012_val_00012094,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00012094.jpg,334,500,96,False,False,0,False
+sd15,ILSVRC2012_val_00009006,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009006.jpg,500,343,96,False,False,0,False
+wukong,ILSVRC2012_val_00039282,wukong_jpeg96/val/nature/ILSVRC2012_val_00039282.jpg,400,500,96,False,False,0,True
+wukong,ILSVRC2012_val_00022597,wukong_jpeg96/val/nature/ILSVRC2012_val_00022597.jpg,500,376,96,False,False,0,True
+wukong,ILSVRC2012_val_00013923,wukong_jpeg96/val/nature/ILSVRC2012_val_00013923.jpg,500,262,96,False,False,0,False
+wukong,ILSVRC2012_val_00028994,wukong_jpeg96/val/nature/ILSVRC2012_val_00028994.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00012148,wukong_jpeg96/val/nature/ILSVRC2012_val_00012148.jpg,500,375,80,True,False,0,False
+wukong,ILSVRC2012_val_00000171,wukong_jpeg96/val/nature/ILSVRC2012_val_00000171.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00024972,wukong_jpeg96/val/nature/ILSVRC2012_val_00024972.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00008007,wukong_jpeg96/val/nature/ILSVRC2012_val_00008007.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00044346,wukong_jpeg96/val/nature/ILSVRC2012_val_00044346.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00021440,wukong_jpeg96/val/nature/ILSVRC2012_val_00021440.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00011890,wukong_jpeg96/val/nature/ILSVRC2012_val_00011890.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00041858,wukong_jpeg96/val/nature/ILSVRC2012_val_00041858.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00022141,wukong_jpeg96/val/nature/ILSVRC2012_val_00022141.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00016610,wukong_jpeg96/val/nature/ILSVRC2012_val_00016610.jpg,500,376,96,False,False,0,False
+wukong,ILSVRC2012_val_00038075,wukong_jpeg96/val/nature/ILSVRC2012_val_00038075.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00047254,wukong_jpeg96/val/nature/ILSVRC2012_val_00047254.jpg,500,345,96,False,False,0,False
+wukong,ILSVRC2012_val_00038489,wukong_jpeg96/val/nature/ILSVRC2012_val_00038489.jpg,500,379,96,False,False,0,False
+wukong,ILSVRC2012_val_00044123,wukong_jpeg96/val/nature/ILSVRC2012_val_00044123.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00013039,wukong_jpeg96/val/nature/ILSVRC2012_val_00013039.jpg,500,445,96,False,False,0,False
+wukong,ILSVRC2012_val_00004122,wukong_jpeg96/val/nature/ILSVRC2012_val_00004122.jpg,500,415,96,False,False,0,False
+wukong,ILSVRC2012_val_00039946,wukong_jpeg96/val/nature/ILSVRC2012_val_00039946.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00011745,wukong_jpeg96/val/nature/ILSVRC2012_val_00011745.jpg,500,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00025223,wukong_jpeg96/val/nature/ILSVRC2012_val_00025223.jpg,500,363,96,False,False,0,False
+wukong,ILSVRC2012_val_00034141,wukong_jpeg96/val/nature/ILSVRC2012_val_00034141.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00017633,wukong_jpeg96/val/nature/ILSVRC2012_val_00017633.jpg,500,375,80,True,False,0,False
+wukong,ILSVRC2012_val_00040582,wukong_jpeg96/val/nature/ILSVRC2012_val_00040582.jpg,269,330,86,True,False,0,False
+wukong,ILSVRC2012_val_00014409,wukong_jpeg96/val/nature/ILSVRC2012_val_00014409.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00032454,wukong_jpeg96/val/nature/ILSVRC2012_val_00032454.jpg,530,421,80,True,False,1,False
+wukong,ILSVRC2012_val_00017140,wukong_jpeg96/val/nature/ILSVRC2012_val_00017140.jpg,500,342,96,False,False,0,False
+wukong,ILSVRC2012_val_00031536,wukong_jpeg96/val/nature/ILSVRC2012_val_00031536.jpg,500,381,96,False,False,0,False
+wukong,ILSVRC2012_val_00005103,wukong_jpeg96/val/nature/ILSVRC2012_val_00005103.jpg,500,415,96,False,False,0,False
+wukong,ILSVRC2012_val_00024899,wukong_jpeg96/val/nature/ILSVRC2012_val_00024899.jpg,500,377,96,False,False,0,False
+wukong,ILSVRC2012_val_00007216,wukong_jpeg96/val/nature/ILSVRC2012_val_00007216.jpg,500,377,96,False,False,0,False
+wukong,ILSVRC2012_val_00029551,wukong_jpeg96/val/nature/ILSVRC2012_val_00029551.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00022253,wukong_jpeg96/val/nature/ILSVRC2012_val_00022253.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00034172,wukong_jpeg96/val/nature/ILSVRC2012_val_00034172.jpg,415,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00025949,wukong_jpeg96/val/nature/ILSVRC2012_val_00025949.jpg,418,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00000019,wukong_jpeg96/val/nature/ILSVRC2012_val_00000019.jpg,500,375,80,True,False,0,False
+wukong,ILSVRC2012_val_00028044,wukong_jpeg96/val/nature/ILSVRC2012_val_00028044.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00045772,wukong_jpeg96/val/nature/ILSVRC2012_val_00045772.jpg,432,418,61,True,False,2,False
+wukong,ILSVRC2012_val_00026892,wukong_jpeg96/val/nature/ILSVRC2012_val_00026892.jpg,420,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00009314,wukong_jpeg96/val/nature/ILSVRC2012_val_00009314.jpg,500,358,96,False,False,0,False
+wukong,ILSVRC2012_val_00010865,wukong_jpeg96/val/nature/ILSVRC2012_val_00010865.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00002568,wukong_jpeg96/val/nature/ILSVRC2012_val_00002568.jpg,780,525,82,True,False,2,False
+wukong,ILSVRC2012_val_00026290,wukong_jpeg96/val/nature/ILSVRC2012_val_00026290.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00049128,wukong_jpeg96/val/nature/ILSVRC2012_val_00049128.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00021426,wukong_jpeg96/val/nature/ILSVRC2012_val_00021426.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00005045,wukong_jpeg96/val/nature/ILSVRC2012_val_00005045.jpg,500,342,96,False,False,0,False
+wukong,ILSVRC2012_val_00017960,wukong_jpeg96/val/nature/ILSVRC2012_val_00017960.jpg,500,423,96,False,False,0,False
+wukong,ILSVRC2012_val_00002180,wukong_jpeg96/val/nature/ILSVRC2012_val_00002180.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00021748,wukong_jpeg96/val/nature/ILSVRC2012_val_00021748.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00005720,wukong_jpeg96/val/nature/ILSVRC2012_val_00005720.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00034701,wukong_jpeg96/val/nature/ILSVRC2012_val_00034701.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00021645,wukong_jpeg96/val/nature/ILSVRC2012_val_00021645.jpg,280,210,79,True,True,2,False
+wukong,ILSVRC2012_val_00037461,wukong_jpeg96/val/nature/ILSVRC2012_val_00037461.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00040979,wukong_jpeg96/val/nature/ILSVRC2012_val_00040979.jpg,150,112,90,True,True,2,False
+wukong,ILSVRC2012_val_00034255,wukong_jpeg96/val/nature/ILSVRC2012_val_00034255.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00047217,wukong_jpeg96/val/nature/ILSVRC2012_val_00047217.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00048940,wukong_jpeg96/val/nature/ILSVRC2012_val_00048940.jpg,204,133,85,True,True,2,False
+wukong,ILSVRC2012_val_00044396,wukong_jpeg96/val/nature/ILSVRC2012_val_00044396.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00013611,wukong_jpeg96/val/nature/ILSVRC2012_val_00013611.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00040525,wukong_jpeg96/val/nature/ILSVRC2012_val_00040525.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00028166,wukong_jpeg96/val/nature/ILSVRC2012_val_00028166.jpg,500,224,96,False,False,0,False
+wukong,ILSVRC2012_val_00039010,wukong_jpeg96/val/nature/ILSVRC2012_val_00039010.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00039170,wukong_jpeg96/val/nature/ILSVRC2012_val_00039170.jpg,500,411,96,False,False,0,False
+wukong,ILSVRC2012_val_00005749,wukong_jpeg96/val/nature/ILSVRC2012_val_00005749.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00006480,wukong_jpeg96/val/nature/ILSVRC2012_val_00006480.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00014617,wukong_jpeg96/val/nature/ILSVRC2012_val_00014617.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00013541,wukong_jpeg96/val/nature/ILSVRC2012_val_00013541.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00013211,wukong_jpeg96/val/nature/ILSVRC2012_val_00013211.jpg,401,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00049791,wukong_jpeg96/val/nature/ILSVRC2012_val_00049791.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00009209,wukong_jpeg96/val/nature/ILSVRC2012_val_00009209.jpg,1024,768,75,True,False,2,False
+wukong,ILSVRC2012_val_00014784,wukong_jpeg96/val/nature/ILSVRC2012_val_00014784.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00030997,wukong_jpeg96/val/nature/ILSVRC2012_val_00030997.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00030391,wukong_jpeg96/val/nature/ILSVRC2012_val_00030391.jpg,500,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00044664,wukong_jpeg96/val/nature/ILSVRC2012_val_00044664.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00033734,wukong_jpeg96/val/nature/ILSVRC2012_val_00033734.jpg,500,364,96,False,False,0,False
+wukong,ILSVRC2012_val_00024847,wukong_jpeg96/val/nature/ILSVRC2012_val_00024847.jpg,500,429,96,False,False,0,False
+wukong,ILSVRC2012_val_00021804,wukong_jpeg96/val/nature/ILSVRC2012_val_00021804.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00025824,wukong_jpeg96/val/nature/ILSVRC2012_val_00025824.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00004317,wukong_jpeg96/val/nature/ILSVRC2012_val_00004317.jpg,500,400,96,False,False,0,False
+wukong,ILSVRC2012_val_00046699,wukong_jpeg96/val/nature/ILSVRC2012_val_00046699.jpg,500,400,96,False,False,0,False
+wukong,ILSVRC2012_val_00010107,wukong_jpeg96/val/nature/ILSVRC2012_val_00010107.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00015487,wukong_jpeg96/val/nature/ILSVRC2012_val_00015487.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00003582,wukong_jpeg96/val/nature/ILSVRC2012_val_00003582.jpg,500,362,96,False,False,0,False
+wukong,ILSVRC2012_val_00017395,wukong_jpeg96/val/nature/ILSVRC2012_val_00017395.jpg,500,443,96,False,False,0,False
+wukong,ILSVRC2012_val_00000870,wukong_jpeg96/val/nature/ILSVRC2012_val_00000870.jpg,344,443,99,True,False,2,False
+wukong,ILSVRC2012_val_00006596,wukong_jpeg96/val/nature/ILSVRC2012_val_00006596.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00038309,wukong_jpeg96/val/nature/ILSVRC2012_val_00038309.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00049246,wukong_jpeg96/val/nature/ILSVRC2012_val_00049246.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00044126,wukong_jpeg96/val/nature/ILSVRC2012_val_00044126.jpg,344,236,85,True,False,2,False
+wukong,ILSVRC2012_val_00007954,wukong_jpeg96/val/nature/ILSVRC2012_val_00007954.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00041455,wukong_jpeg96/val/nature/ILSVRC2012_val_00041455.jpg,333,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00049855,wukong_jpeg96/val/nature/ILSVRC2012_val_00049855.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00029854,wukong_jpeg96/val/nature/ILSVRC2012_val_00029854.jpg,640,480,96,True,False,1,False
+wukong,ILSVRC2012_val_00025930,wukong_jpeg96/val/nature/ILSVRC2012_val_00025930.jpg,500,484,96,False,False,0,False
+wukong,ILSVRC2012_val_00048620,wukong_jpeg96/val/nature/ILSVRC2012_val_00048620.jpg,800,640,93,True,False,2,False
+wukong,ILSVRC2012_val_00000499,wukong_jpeg96/val/nature/ILSVRC2012_val_00000499.jpg,1024,768,75,True,False,2,False
+wukong,ILSVRC2012_val_00046510,wukong_jpeg96/val/nature/ILSVRC2012_val_00046510.jpg,500,333,96,False,False,0,False
+wukong,ILSVRC2012_val_00031680,wukong_jpeg96/val/nature/ILSVRC2012_val_00031680.jpg,1024,768,75,True,False,2,False
+wukong,ILSVRC2012_val_00025321,wukong_jpeg96/val/nature/ILSVRC2012_val_00025321.jpg,393,419,99,True,False,0,False
+wukong,ILSVRC2012_val_00024649,wukong_jpeg96/val/nature/ILSVRC2012_val_00024649.jpg,500,334,96,False,False,0,False
+wukong,ILSVRC2012_val_00030868,wukong_jpeg96/val/nature/ILSVRC2012_val_00030868.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00012819,wukong_jpeg96/val/nature/ILSVRC2012_val_00012819.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00023548,wukong_jpeg96/val/nature/ILSVRC2012_val_00023548.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00025637,wukong_jpeg96/val/nature/ILSVRC2012_val_00025637.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00012286,wukong_jpeg96/val/nature/ILSVRC2012_val_00012286.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00018874,wukong_jpeg96/val/nature/ILSVRC2012_val_00018874.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00006304,wukong_jpeg96/val/nature/ILSVRC2012_val_00006304.jpg,500,338,96,False,False,0,False
+wukong,ILSVRC2012_val_00028278,wukong_jpeg96/val/nature/ILSVRC2012_val_00028278.jpg,448,336,75,True,False,2,False
+wukong,ILSVRC2012_val_00025316,wukong_jpeg96/val/nature/ILSVRC2012_val_00025316.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00007687,wukong_jpeg96/val/nature/ILSVRC2012_val_00007687.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00010752,wukong_jpeg96/val/nature/ILSVRC2012_val_00010752.jpg,375,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00031034,wukong_jpeg96/val/nature/ILSVRC2012_val_00031034.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00011657,wukong_jpeg96/val/nature/ILSVRC2012_val_00011657.jpg,500,374,96,False,False,0,False
+wukong,ILSVRC2012_val_00024168,wukong_jpeg96/val/nature/ILSVRC2012_val_00024168.jpg,500,387,96,False,False,0,False
+wukong,ILSVRC2012_val_00034191,wukong_jpeg96/val/nature/ILSVRC2012_val_00034191.jpg,450,338,94,True,False,0,False
+wukong,ILSVRC2012_val_00003085,wukong_jpeg96/val/nature/ILSVRC2012_val_00003085.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00015731,wukong_jpeg96/val/nature/ILSVRC2012_val_00015731.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00015160,wukong_jpeg96/val/nature/ILSVRC2012_val_00015160.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00048956,wukong_jpeg96/val/nature/ILSVRC2012_val_00048956.jpg,500,375,96,False,False,0,False
+wukong,ILSVRC2012_val_00016121,wukong_jpeg96/val/nature/ILSVRC2012_val_00016121.jpg,500,385,96,False,False,0,False
+wukong,ILSVRC2012_val_00033396,wukong_jpeg96/val/nature/ILSVRC2012_val_00033396.jpg,500,334,96,False,False,0,False
+wukong,ILSVRC2012_val_00049112,wukong_jpeg96/val/nature/ILSVRC2012_val_00049112.jpg,332,500,96,False,False,0,False
+wukong,ILSVRC2012_val_00033649,wukong_jpeg96/val/nature/ILSVRC2012_val_00033649.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00033059,ADM_jpeg96/val/nature/ILSVRC2012_val_00033059.jpg,500,375,96,False,False,0,True
+adm,ILSVRC2012_val_00019706,ADM_jpeg96/val/nature/ILSVRC2012_val_00019706.jpg,448,500,96,False,False,0,True
+adm,ILSVRC2012_val_00022356,ADM_jpeg96/val/nature/ILSVRC2012_val_00022356.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00016248,ADM_jpeg96/val/nature/ILSVRC2012_val_00016248.jpg,379,500,96,False,False,0,False
+adm,ILSVRC2012_val_00039903,ADM_jpeg96/val/nature/ILSVRC2012_val_00039903.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00031346,ADM_jpeg96/val/nature/ILSVRC2012_val_00031346.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00044153,ADM_jpeg96/val/nature/ILSVRC2012_val_00044153.jpg,800,684,80,True,False,2,False
+adm,ILSVRC2012_val_00020303,ADM_jpeg96/val/nature/ILSVRC2012_val_00020303.jpg,500,459,96,False,False,0,False
+adm,ILSVRC2012_val_00017275,ADM_jpeg96/val/nature/ILSVRC2012_val_00017275.jpg,500,376,96,False,False,0,False
+adm,ILSVRC2012_val_00049854,ADM_jpeg96/val/nature/ILSVRC2012_val_00049854.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00030763,ADM_jpeg96/val/nature/ILSVRC2012_val_00030763.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00032078,ADM_jpeg96/val/nature/ILSVRC2012_val_00032078.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00021507,ADM_jpeg96/val/nature/ILSVRC2012_val_00021507.jpg,500,362,79,True,False,0,False
+adm,ILSVRC2012_val_00035958,ADM_jpeg96/val/nature/ILSVRC2012_val_00035958.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00008894,ADM_jpeg96/val/nature/ILSVRC2012_val_00008894.jpg,500,368,96,False,False,0,False
+adm,ILSVRC2012_val_00027625,ADM_jpeg96/val/nature/ILSVRC2012_val_00027625.jpg,500,400,96,False,False,0,False
+adm,ILSVRC2012_val_00043792,ADM_jpeg96/val/nature/ILSVRC2012_val_00043792.jpg,333,500,96,False,False,0,False
+adm,ILSVRC2012_val_00002213,ADM_jpeg96/val/nature/ILSVRC2012_val_00002213.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00049431,ADM_jpeg96/val/nature/ILSVRC2012_val_00049431.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00021491,ADM_jpeg96/val/nature/ILSVRC2012_val_00021491.jpg,500,506,91,True,False,2,False
+adm,ILSVRC2012_val_00031341,ADM_jpeg96/val/nature/ILSVRC2012_val_00031341.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00015274,ADM_jpeg96/val/nature/ILSVRC2012_val_00015274.jpg,600,400,82,True,False,2,False
+adm,ILSVRC2012_val_00001508,ADM_jpeg96/val/nature/ILSVRC2012_val_00001508.jpg,437,500,96,False,False,0,False
+adm,ILSVRC2012_val_00009593,ADM_jpeg96/val/nature/ILSVRC2012_val_00009593.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00032813,ADM_jpeg96/val/nature/ILSVRC2012_val_00032813.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00004525,ADM_jpeg96/val/nature/ILSVRC2012_val_00004525.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00043501,ADM_jpeg96/val/nature/ILSVRC2012_val_00043501.jpg,499,500,96,False,False,0,False
+adm,ILSVRC2012_val_00010806,ADM_jpeg96/val/nature/ILSVRC2012_val_00010806.jpg,740,493,99,True,False,0,False
+adm,ILSVRC2012_val_00042255,ADM_jpeg96/val/nature/ILSVRC2012_val_00042255.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00010149,ADM_jpeg96/val/nature/ILSVRC2012_val_00010149.jpg,500,375,85,True,False,2,False
+adm,ILSVRC2012_val_00034319,ADM_jpeg96/val/nature/ILSVRC2012_val_00034319.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00001413,ADM_jpeg96/val/nature/ILSVRC2012_val_00001413.jpg,429,378,59,True,False,0,False
+adm,ILSVRC2012_val_00041867,ADM_jpeg96/val/nature/ILSVRC2012_val_00041867.jpg,425,500,96,False,False,0,False
+adm,ILSVRC2012_val_00035936,ADM_jpeg96/val/nature/ILSVRC2012_val_00035936.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00022862,ADM_jpeg96/val/nature/ILSVRC2012_val_00022862.jpg,400,500,96,False,False,0,False
+adm,ILSVRC2012_val_00017232,ADM_jpeg96/val/nature/ILSVRC2012_val_00017232.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00020974,ADM_jpeg96/val/nature/ILSVRC2012_val_00020974.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00043553,ADM_jpeg96/val/nature/ILSVRC2012_val_00043553.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00008071,ADM_jpeg96/val/nature/ILSVRC2012_val_00008071.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00049518,ADM_jpeg96/val/nature/ILSVRC2012_val_00049518.jpg,500,338,96,False,False,0,False
+adm,ILSVRC2012_val_00008878,ADM_jpeg96/val/nature/ILSVRC2012_val_00008878.jpg,500,353,96,False,False,0,False
+adm,ILSVRC2012_val_00038756,ADM_jpeg96/val/nature/ILSVRC2012_val_00038756.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00042480,ADM_jpeg96/val/nature/ILSVRC2012_val_00042480.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00019687,ADM_jpeg96/val/nature/ILSVRC2012_val_00019687.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00004160,ADM_jpeg96/val/nature/ILSVRC2012_val_00004160.jpg,430,573,90,True,False,2,False
+adm,ILSVRC2012_val_00018962,ADM_jpeg96/val/nature/ILSVRC2012_val_00018962.jpg,139,208,86,True,True,0,False
+adm,ILSVRC2012_val_00021959,ADM_jpeg96/val/nature/ILSVRC2012_val_00021959.jpg,375,500,80,True,False,0,False
+adm,ILSVRC2012_val_00004069,ADM_jpeg96/val/nature/ILSVRC2012_val_00004069.jpg,500,331,96,False,False,0,False
+adm,ILSVRC2012_val_00021849,ADM_jpeg96/val/nature/ILSVRC2012_val_00021849.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00042569,ADM_jpeg96/val/nature/ILSVRC2012_val_00042569.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00020579,ADM_jpeg96/val/nature/ILSVRC2012_val_00020579.jpg,500,353,96,False,False,0,False
+adm,ILSVRC2012_val_00029684,ADM_jpeg96/val/nature/ILSVRC2012_val_00029684.jpg,450,321,93,True,False,0,False
+adm,ILSVRC2012_val_00046862,ADM_jpeg96/val/nature/ILSVRC2012_val_00046862.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00045072,ADM_jpeg96/val/nature/ILSVRC2012_val_00045072.jpg,376,500,96,False,False,0,False
+adm,ILSVRC2012_val_00040025,ADM_jpeg96/val/nature/ILSVRC2012_val_00040025.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00020380,ADM_jpeg96/val/nature/ILSVRC2012_val_00020380.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00022582,ADM_jpeg96/val/nature/ILSVRC2012_val_00022582.jpg,480,640,97,True,False,1,False
+adm,ILSVRC2012_val_00025892,ADM_jpeg96/val/nature/ILSVRC2012_val_00025892.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00010750,ADM_jpeg96/val/nature/ILSVRC2012_val_00010750.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00019611,ADM_jpeg96/val/nature/ILSVRC2012_val_00019611.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00031435,ADM_jpeg96/val/nature/ILSVRC2012_val_00031435.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00005699,ADM_jpeg96/val/nature/ILSVRC2012_val_00005699.jpg,333,500,96,False,False,0,False
+adm,ILSVRC2012_val_00005823,ADM_jpeg96/val/nature/ILSVRC2012_val_00005823.jpg,500,429,96,False,False,0,False
+adm,ILSVRC2012_val_00008537,ADM_jpeg96/val/nature/ILSVRC2012_val_00008537.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00048933,ADM_jpeg96/val/nature/ILSVRC2012_val_00048933.jpg,500,473,96,False,False,0,False
+adm,ILSVRC2012_val_00008054,ADM_jpeg96/val/nature/ILSVRC2012_val_00008054.jpg,150,93,90,True,True,2,False
+adm,ILSVRC2012_val_00025419,ADM_jpeg96/val/nature/ILSVRC2012_val_00025419.jpg,333,500,96,False,False,0,False
+adm,ILSVRC2012_val_00020336,ADM_jpeg96/val/nature/ILSVRC2012_val_00020336.jpg,500,488,96,False,False,0,False
+adm,ILSVRC2012_val_00023728,ADM_jpeg96/val/nature/ILSVRC2012_val_00023728.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00046624,ADM_jpeg96/val/nature/ILSVRC2012_val_00046624.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00035236,ADM_jpeg96/val/nature/ILSVRC2012_val_00035236.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00001425,ADM_jpeg96/val/nature/ILSVRC2012_val_00001425.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00016319,ADM_jpeg96/val/nature/ILSVRC2012_val_00016319.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00007083,ADM_jpeg96/val/nature/ILSVRC2012_val_00007083.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00048914,ADM_jpeg96/val/nature/ILSVRC2012_val_00048914.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00027286,ADM_jpeg96/val/nature/ILSVRC2012_val_00027286.jpg,1024,768,74,True,False,2,False
+adm,ILSVRC2012_val_00048339,ADM_jpeg96/val/nature/ILSVRC2012_val_00048339.jpg,288,198,96,False,True,0,False
+adm,ILSVRC2012_val_00020311,ADM_jpeg96/val/nature/ILSVRC2012_val_00020311.jpg,500,393,96,False,False,0,False
+adm,ILSVRC2012_val_00037951,ADM_jpeg96/val/nature/ILSVRC2012_val_00037951.jpg,500,333,96,False,False,0,False
+adm,ILSVRC2012_val_00010978,ADM_jpeg96/val/nature/ILSVRC2012_val_00010978.jpg,500,332,96,False,False,0,False
+adm,ILSVRC2012_val_00035640,ADM_jpeg96/val/nature/ILSVRC2012_val_00035640.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00022142,ADM_jpeg96/val/nature/ILSVRC2012_val_00022142.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00031133,ADM_jpeg96/val/nature/ILSVRC2012_val_00031133.jpg,250,218,85,True,True,2,False
+adm,ILSVRC2012_val_00002127,ADM_jpeg96/val/nature/ILSVRC2012_val_00002127.jpg,431,500,84,True,False,0,False
+adm,ILSVRC2012_val_00015789,ADM_jpeg96/val/nature/ILSVRC2012_val_00015789.jpg,500,334,96,False,False,0,False
+adm,ILSVRC2012_val_00017179,ADM_jpeg96/val/nature/ILSVRC2012_val_00017179.jpg,380,253,95,True,False,0,False
+adm,ILSVRC2012_val_00016574,ADM_jpeg96/val/nature/ILSVRC2012_val_00016574.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00028136,ADM_jpeg96/val/nature/ILSVRC2012_val_00028136.jpg,500,472,96,False,False,0,False
+adm,ILSVRC2012_val_00021731,ADM_jpeg96/val/nature/ILSVRC2012_val_00021731.jpg,375,500,96,False,False,0,False
+adm,ILSVRC2012_val_00039786,ADM_jpeg96/val/nature/ILSVRC2012_val_00039786.jpg,200,166,65,True,True,2,False
+adm,ILSVRC2012_val_00033595,ADM_jpeg96/val/nature/ILSVRC2012_val_00033595.jpg,174,118,74,True,True,2,False
+adm,ILSVRC2012_val_00034528,ADM_jpeg96/val/nature/ILSVRC2012_val_00034528.jpg,640,480,75,True,False,2,False
+adm,ILSVRC2012_val_00010621,ADM_jpeg96/val/nature/ILSVRC2012_val_00010621.jpg,500,374,96,False,False,0,False
+adm,ILSVRC2012_val_00005235,ADM_jpeg96/val/nature/ILSVRC2012_val_00005235.jpg,376,500,96,False,False,0,False
+adm,ILSVRC2012_val_00049299,ADM_jpeg96/val/nature/ILSVRC2012_val_00049299.jpg,336,500,96,False,False,0,False
+adm,ILSVRC2012_val_00045575,ADM_jpeg96/val/nature/ILSVRC2012_val_00045575.jpg,500,436,96,False,False,0,False
+adm,ILSVRC2012_val_00041994,ADM_jpeg96/val/nature/ILSVRC2012_val_00041994.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00029383,ADM_jpeg96/val/nature/ILSVRC2012_val_00029383.jpg,500,479,96,False,False,0,False
+adm,ILSVRC2012_val_00020651,ADM_jpeg96/val/nature/ILSVRC2012_val_00020651.jpg,500,385,96,False,False,0,False
+adm,ILSVRC2012_val_00007257,ADM_jpeg96/val/nature/ILSVRC2012_val_00007257.jpg,676,441,95,True,False,2,False
+adm,ILSVRC2012_val_00015620,ADM_jpeg96/val/nature/ILSVRC2012_val_00015620.jpg,327,401,90,True,False,2,False
+adm,ILSVRC2012_val_00030873,ADM_jpeg96/val/nature/ILSVRC2012_val_00030873.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00041850,ADM_jpeg96/val/nature/ILSVRC2012_val_00041850.jpg,500,351,96,False,False,0,False
+adm,ILSVRC2012_val_00049893,ADM_jpeg96/val/nature/ILSVRC2012_val_00049893.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00040218,ADM_jpeg96/val/nature/ILSVRC2012_val_00040218.jpg,143,215,98,True,True,2,False
+adm,ILSVRC2012_val_00027570,ADM_jpeg96/val/nature/ILSVRC2012_val_00027570.jpg,500,414,96,False,False,0,False
+adm,ILSVRC2012_val_00031312,ADM_jpeg96/val/nature/ILSVRC2012_val_00031312.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00016116,ADM_jpeg96/val/nature/ILSVRC2012_val_00016116.jpg,500,377,96,False,False,0,False
+adm,ILSVRC2012_val_00043415,ADM_jpeg96/val/nature/ILSVRC2012_val_00043415.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00039076,ADM_jpeg96/val/nature/ILSVRC2012_val_00039076.jpg,500,362,96,False,False,0,False
+adm,ILSVRC2012_val_00028272,ADM_jpeg96/val/nature/ILSVRC2012_val_00028272.jpg,320,540,80,True,False,2,False
+adm,ILSVRC2012_val_00012966,ADM_jpeg96/val/nature/ILSVRC2012_val_00012966.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00029652,ADM_jpeg96/val/nature/ILSVRC2012_val_00029652.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00013146,ADM_jpeg96/val/nature/ILSVRC2012_val_00013146.jpg,409,491,85,True,False,0,False
+adm,ILSVRC2012_val_00036202,ADM_jpeg96/val/nature/ILSVRC2012_val_00036202.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00018033,ADM_jpeg96/val/nature/ILSVRC2012_val_00018033.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00006431,ADM_jpeg96/val/nature/ILSVRC2012_val_00006431.jpg,600,480,93,True,False,0,False
+adm,ILSVRC2012_val_00011105,ADM_jpeg96/val/nature/ILSVRC2012_val_00011105.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00022364,ADM_jpeg96/val/nature/ILSVRC2012_val_00022364.jpg,400,500,96,False,False,0,False
+adm,ILSVRC2012_val_00038908,ADM_jpeg96/val/nature/ILSVRC2012_val_00038908.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00035364,ADM_jpeg96/val/nature/ILSVRC2012_val_00035364.jpg,500,500,96,False,False,0,False
+adm,ILSVRC2012_val_00022043,ADM_jpeg96/val/nature/ILSVRC2012_val_00022043.jpg,408,500,96,False,False,0,False
+adm,ILSVRC2012_val_00036520,ADM_jpeg96/val/nature/ILSVRC2012_val_00036520.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00000426,ADM_jpeg96/val/nature/ILSVRC2012_val_00000426.jpg,500,375,96,False,False,0,False
+adm,ILSVRC2012_val_00006883,ADM_jpeg96/val/nature/ILSVRC2012_val_00006883.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00006998,Glide_jpeg96/val/nature/ILSVRC2012_val_00006998.jpg,500,375,96,False,False,0,True
+glide,ILSVRC2012_val_00023458,Glide_jpeg96/val/nature/ILSVRC2012_val_00023458.jpg,386,500,96,False,False,0,True
+glide,ILSVRC2012_val_00009270,Glide_jpeg96/val/nature/ILSVRC2012_val_00009270.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00011000,Glide_jpeg96/val/nature/ILSVRC2012_val_00011000.jpg,281,257,73,True,False,0,False
+glide,ILSVRC2012_val_00031420,Glide_jpeg96/val/nature/ILSVRC2012_val_00031420.jpg,500,332,96,False,False,0,False
+glide,ILSVRC2012_val_00040869,Glide_jpeg96/val/nature/ILSVRC2012_val_00040869.jpg,500,500,96,False,False,0,False
+glide,ILSVRC2012_val_00005836,Glide_jpeg96/val/nature/ILSVRC2012_val_00005836.jpg,550,413,95,True,False,0,False
+glide,ILSVRC2012_val_00000054,Glide_jpeg96/val/nature/ILSVRC2012_val_00000054.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00011664,Glide_jpeg96/val/nature/ILSVRC2012_val_00011664.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00001657,Glide_jpeg96/val/nature/ILSVRC2012_val_00001657.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00004848,Glide_jpeg96/val/nature/ILSVRC2012_val_00004848.jpg,336,500,96,False,False,0,False
+glide,ILSVRC2012_val_00006137,Glide_jpeg96/val/nature/ILSVRC2012_val_00006137.jpg,500,368,96,False,False,0,False
+glide,ILSVRC2012_val_00048128,Glide_jpeg96/val/nature/ILSVRC2012_val_00048128.jpg,500,389,96,False,False,0,False
+glide,ILSVRC2012_val_00011906,Glide_jpeg96/val/nature/ILSVRC2012_val_00011906.jpg,500,488,96,False,False,0,False
+glide,ILSVRC2012_val_00026551,Glide_jpeg96/val/nature/ILSVRC2012_val_00026551.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00023303,Glide_jpeg96/val/nature/ILSVRC2012_val_00023303.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00003496,Glide_jpeg96/val/nature/ILSVRC2012_val_00003496.jpg,500,375,80,True,False,0,False
+glide,ILSVRC2012_val_00011245,Glide_jpeg96/val/nature/ILSVRC2012_val_00011245.jpg,800,600,92,True,False,2,False
+glide,ILSVRC2012_val_00019810,Glide_jpeg96/val/nature/ILSVRC2012_val_00019810.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00006455,Glide_jpeg96/val/nature/ILSVRC2012_val_00006455.jpg,500,354,96,False,False,0,False
+glide,ILSVRC2012_val_00012941,Glide_jpeg96/val/nature/ILSVRC2012_val_00012941.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00027598,Glide_jpeg96/val/nature/ILSVRC2012_val_00027598.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00008379,Glide_jpeg96/val/nature/ILSVRC2012_val_00008379.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00013246,Glide_jpeg96/val/nature/ILSVRC2012_val_00013246.jpg,374,500,96,False,False,0,False
+glide,ILSVRC2012_val_00038837,Glide_jpeg96/val/nature/ILSVRC2012_val_00038837.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00023069,Glide_jpeg96/val/nature/ILSVRC2012_val_00023069.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00048173,Glide_jpeg96/val/nature/ILSVRC2012_val_00048173.jpg,427,640,90,True,False,2,False
+glide,ILSVRC2012_val_00001129,Glide_jpeg96/val/nature/ILSVRC2012_val_00001129.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00044026,Glide_jpeg96/val/nature/ILSVRC2012_val_00044026.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00004803,Glide_jpeg96/val/nature/ILSVRC2012_val_00004803.jpg,458,388,50,True,False,2,False
+glide,ILSVRC2012_val_00005033,Glide_jpeg96/val/nature/ILSVRC2012_val_00005033.jpg,700,497,75,True,False,2,False
+glide,ILSVRC2012_val_00038917,Glide_jpeg96/val/nature/ILSVRC2012_val_00038917.jpg,500,413,96,False,False,0,False
+glide,ILSVRC2012_val_00011138,Glide_jpeg96/val/nature/ILSVRC2012_val_00011138.jpg,397,500,96,False,False,0,False
+glide,ILSVRC2012_val_00035933,Glide_jpeg96/val/nature/ILSVRC2012_val_00035933.jpg,233,350,82,True,False,0,False
+glide,ILSVRC2012_val_00033245,Glide_jpeg96/val/nature/ILSVRC2012_val_00033245.jpg,500,334,96,False,False,0,False
+glide,ILSVRC2012_val_00017656,Glide_jpeg96/val/nature/ILSVRC2012_val_00017656.jpg,500,375,80,True,False,0,False
+glide,ILSVRC2012_val_00047085,Glide_jpeg96/val/nature/ILSVRC2012_val_00047085.jpg,900,600,85,True,False,2,False
+glide,ILSVRC2012_val_00003734,Glide_jpeg96/val/nature/ILSVRC2012_val_00003734.jpg,500,445,96,False,False,0,False
+glide,ILSVRC2012_val_00033519,Glide_jpeg96/val/nature/ILSVRC2012_val_00033519.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00048299,Glide_jpeg96/val/nature/ILSVRC2012_val_00048299.jpg,500,335,96,False,False,0,False
+glide,ILSVRC2012_val_00045871,Glide_jpeg96/val/nature/ILSVRC2012_val_00045871.jpg,625,808,85,True,False,2,False
+glide,ILSVRC2012_val_00015025,Glide_jpeg96/val/nature/ILSVRC2012_val_00015025.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00042006,Glide_jpeg96/val/nature/ILSVRC2012_val_00042006.jpg,800,600,80,True,False,2,False
+glide,ILSVRC2012_val_00021235,Glide_jpeg96/val/nature/ILSVRC2012_val_00021235.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00001327,Glide_jpeg96/val/nature/ILSVRC2012_val_00001327.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00022424,Glide_jpeg96/val/nature/ILSVRC2012_val_00022424.jpg,469,625,75,True,False,2,False
+glide,ILSVRC2012_val_00013250,Glide_jpeg96/val/nature/ILSVRC2012_val_00013250.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00033300,Glide_jpeg96/val/nature/ILSVRC2012_val_00033300.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00008416,Glide_jpeg96/val/nature/ILSVRC2012_val_00008416.jpg,500,500,85,True,False,2,False
+glide,ILSVRC2012_val_00038233,Glide_jpeg96/val/nature/ILSVRC2012_val_00038233.jpg,285,189,96,False,True,0,False
+glide,ILSVRC2012_val_00030249,Glide_jpeg96/val/nature/ILSVRC2012_val_00030249.jpg,500,333,96,False,False,0,False
+glide,ILSVRC2012_val_00020705,Glide_jpeg96/val/nature/ILSVRC2012_val_00020705.jpg,500,400,96,False,False,0,False
+glide,ILSVRC2012_val_00018782,Glide_jpeg96/val/nature/ILSVRC2012_val_00018782.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00006482,Glide_jpeg96/val/nature/ILSVRC2012_val_00006482.jpg,467,500,96,False,False,0,False
+glide,ILSVRC2012_val_00005006,Glide_jpeg96/val/nature/ILSVRC2012_val_00005006.jpg,1003,710,90,True,False,2,False
+glide,ILSVRC2012_val_00007006,Glide_jpeg96/val/nature/ILSVRC2012_val_00007006.jpg,300,298,92,True,False,0,False
+glide,ILSVRC2012_val_00043983,Glide_jpeg96/val/nature/ILSVRC2012_val_00043983.jpg,333,500,96,False,False,0,False
+glide,ILSVRC2012_val_00030210,Glide_jpeg96/val/nature/ILSVRC2012_val_00030210.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00014156,Glide_jpeg96/val/nature/ILSVRC2012_val_00014156.jpg,500,369,96,False,False,0,False
+glide,ILSVRC2012_val_00000553,Glide_jpeg96/val/nature/ILSVRC2012_val_00000553.jpg,350,235,80,True,False,0,False
+glide,ILSVRC2012_val_00033115,Glide_jpeg96/val/nature/ILSVRC2012_val_00033115.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00033559,Glide_jpeg96/val/nature/ILSVRC2012_val_00033559.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00024189,Glide_jpeg96/val/nature/ILSVRC2012_val_00024189.jpg,500,329,96,False,False,0,False
+glide,ILSVRC2012_val_00020126,Glide_jpeg96/val/nature/ILSVRC2012_val_00020126.jpg,500,400,80,True,False,0,False
+glide,ILSVRC2012_val_00000024,Glide_jpeg96/val/nature/ILSVRC2012_val_00000024.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00024291,Glide_jpeg96/val/nature/ILSVRC2012_val_00024291.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00039492,Glide_jpeg96/val/nature/ILSVRC2012_val_00039492.jpg,500,404,96,False,False,0,False
+glide,ILSVRC2012_val_00025208,Glide_jpeg96/val/nature/ILSVRC2012_val_00025208.jpg,466,500,80,True,False,0,False
+glide,ILSVRC2012_val_00033451,Glide_jpeg96/val/nature/ILSVRC2012_val_00033451.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00019768,Glide_jpeg96/val/nature/ILSVRC2012_val_00019768.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00039703,Glide_jpeg96/val/nature/ILSVRC2012_val_00039703.jpg,472,500,96,False,False,0,False
+glide,ILSVRC2012_val_00004344,Glide_jpeg96/val/nature/ILSVRC2012_val_00004344.jpg,500,500,96,False,False,0,False
+glide,ILSVRC2012_val_00021606,Glide_jpeg96/val/nature/ILSVRC2012_val_00021606.jpg,299,500,96,False,False,0,False
+glide,ILSVRC2012_val_00010888,Glide_jpeg96/val/nature/ILSVRC2012_val_00010888.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00048046,Glide_jpeg96/val/nature/ILSVRC2012_val_00048046.jpg,786,518,59,True,False,0,False
+glide,ILSVRC2012_val_00045333,Glide_jpeg96/val/nature/ILSVRC2012_val_00045333.jpg,500,453,96,False,False,0,False
+glide,ILSVRC2012_val_00021017,Glide_jpeg96/val/nature/ILSVRC2012_val_00021017.jpg,800,468,80,True,False,1,False
+glide,ILSVRC2012_val_00005160,Glide_jpeg96/val/nature/ILSVRC2012_val_00005160.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00011010,Glide_jpeg96/val/nature/ILSVRC2012_val_00011010.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00037906,Glide_jpeg96/val/nature/ILSVRC2012_val_00037906.jpg,160,213,99,True,True,0,False
+glide,ILSVRC2012_val_00040109,Glide_jpeg96/val/nature/ILSVRC2012_val_00040109.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00045807,Glide_jpeg96/val/nature/ILSVRC2012_val_00045807.jpg,500,333,96,False,False,0,False
+glide,ILSVRC2012_val_00001149,Glide_jpeg96/val/nature/ILSVRC2012_val_00001149.jpg,375,500,80,True,False,0,False
+glide,ILSVRC2012_val_00041420,Glide_jpeg96/val/nature/ILSVRC2012_val_00041420.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00017719,Glide_jpeg96/val/nature/ILSVRC2012_val_00017719.jpg,333,500,96,False,False,0,False
+glide,ILSVRC2012_val_00018608,Glide_jpeg96/val/nature/ILSVRC2012_val_00018608.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00007710,Glide_jpeg96/val/nature/ILSVRC2012_val_00007710.jpg,500,333,96,False,False,0,False
+glide,ILSVRC2012_val_00004908,Glide_jpeg96/val/nature/ILSVRC2012_val_00004908.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00014671,Glide_jpeg96/val/nature/ILSVRC2012_val_00014671.jpg,640,480,85,True,False,2,False
+glide,ILSVRC2012_val_00037795,Glide_jpeg96/val/nature/ILSVRC2012_val_00037795.jpg,392,500,96,False,False,0,False
+glide,ILSVRC2012_val_00029990,Glide_jpeg96/val/nature/ILSVRC2012_val_00029990.jpg,500,399,96,False,False,0,False
+glide,ILSVRC2012_val_00027311,Glide_jpeg96/val/nature/ILSVRC2012_val_00027311.jpg,500,500,96,False,False,0,False
+glide,ILSVRC2012_val_00022475,Glide_jpeg96/val/nature/ILSVRC2012_val_00022475.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00002375,Glide_jpeg96/val/nature/ILSVRC2012_val_00002375.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00030576,Glide_jpeg96/val/nature/ILSVRC2012_val_00030576.jpg,500,214,96,False,True,0,False
+glide,ILSVRC2012_val_00001715,Glide_jpeg96/val/nature/ILSVRC2012_val_00001715.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00045024,Glide_jpeg96/val/nature/ILSVRC2012_val_00045024.jpg,1023,491,76,True,False,2,False
+glide,ILSVRC2012_val_00021724,Glide_jpeg96/val/nature/ILSVRC2012_val_00021724.jpg,500,333,96,False,False,0,False
+glide,ILSVRC2012_val_00026650,Glide_jpeg96/val/nature/ILSVRC2012_val_00026650.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00008951,Glide_jpeg96/val/nature/ILSVRC2012_val_00008951.jpg,397,500,96,False,False,0,False
+glide,ILSVRC2012_val_00030269,Glide_jpeg96/val/nature/ILSVRC2012_val_00030269.jpg,564,423,75,True,False,2,False
+glide,ILSVRC2012_val_00003097,Glide_jpeg96/val/nature/ILSVRC2012_val_00003097.jpg,500,357,96,False,False,0,False
+glide,ILSVRC2012_val_00027345,Glide_jpeg96/val/nature/ILSVRC2012_val_00027345.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00033257,Glide_jpeg96/val/nature/ILSVRC2012_val_00033257.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00009227,Glide_jpeg96/val/nature/ILSVRC2012_val_00009227.jpg,375,500,96,False,False,0,False
+glide,ILSVRC2012_val_00000251,Glide_jpeg96/val/nature/ILSVRC2012_val_00000251.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00025435,Glide_jpeg96/val/nature/ILSVRC2012_val_00025435.jpg,500,400,96,False,False,0,False
+glide,ILSVRC2012_val_00024060,Glide_jpeg96/val/nature/ILSVRC2012_val_00024060.jpg,1024,768,100,True,False,2,False
+glide,ILSVRC2012_val_00018505,Glide_jpeg96/val/nature/ILSVRC2012_val_00018505.jpg,500,334,96,False,False,0,False
+glide,ILSVRC2012_val_00020383,Glide_jpeg96/val/nature/ILSVRC2012_val_00020383.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00013517,Glide_jpeg96/val/nature/ILSVRC2012_val_00013517.jpg,500,450,96,False,False,0,False
+glide,ILSVRC2012_val_00045079,Glide_jpeg96/val/nature/ILSVRC2012_val_00045079.jpg,540,315,85,True,False,0,False
+glide,ILSVRC2012_val_00018633,Glide_jpeg96/val/nature/ILSVRC2012_val_00018633.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00010935,Glide_jpeg96/val/nature/ILSVRC2012_val_00010935.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00036642,Glide_jpeg96/val/nature/ILSVRC2012_val_00036642.jpg,414,414,80,True,False,2,False
+glide,ILSVRC2012_val_00041955,Glide_jpeg96/val/nature/ILSVRC2012_val_00041955.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00033964,Glide_jpeg96/val/nature/ILSVRC2012_val_00033964.jpg,600,400,86,True,False,0,False
+glide,ILSVRC2012_val_00001834,Glide_jpeg96/val/nature/ILSVRC2012_val_00001834.jpg,640,480,75,True,False,2,False
+glide,ILSVRC2012_val_00036432,Glide_jpeg96/val/nature/ILSVRC2012_val_00036432.jpg,600,450,100,True,False,0,False
+glide,ILSVRC2012_val_00007408,Glide_jpeg96/val/nature/ILSVRC2012_val_00007408.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00016641,Glide_jpeg96/val/nature/ILSVRC2012_val_00016641.jpg,400,500,96,False,False,0,False
+glide,ILSVRC2012_val_00035829,Glide_jpeg96/val/nature/ILSVRC2012_val_00035829.jpg,500,375,96,False,False,0,False
+glide,ILSVRC2012_val_00007835,Glide_jpeg96/val/nature/ILSVRC2012_val_00007835.jpg,500,500,96,False,False,0,False
+glide,ILSVRC2012_val_00033442,Glide_jpeg96/val/nature/ILSVRC2012_val_00033442.jpg,500,333,96,False,False,0,False
+glide,ILSVRC2012_val_00008842,Glide_jpeg96/val/nature/ILSVRC2012_val_00008842.jpg,500,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00036068,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036068.jpg,375,500,96,False,False,0,True
+vqdm,ILSVRC2012_val_00038802,VQDM_jpeg96/val/nature/ILSVRC2012_val_00038802.jpg,500,333,96,False,False,0,True
+vqdm,ILSVRC2012_val_00020526,VQDM_jpeg96/val/nature/ILSVRC2012_val_00020526.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00018234,VQDM_jpeg96/val/nature/ILSVRC2012_val_00018234.jpg,807,592,91,True,False,2,False
+vqdm,ILSVRC2012_val_00029732,VQDM_jpeg96/val/nature/ILSVRC2012_val_00029732.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00001463,VQDM_jpeg96/val/nature/ILSVRC2012_val_00001463.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00003001,VQDM_jpeg96/val/nature/ILSVRC2012_val_00003001.jpg,423,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00047021,VQDM_jpeg96/val/nature/ILSVRC2012_val_00047021.jpg,167,250,91,True,True,2,False
+vqdm,ILSVRC2012_val_00025461,VQDM_jpeg96/val/nature/ILSVRC2012_val_00025461.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00010005,VQDM_jpeg96/val/nature/ILSVRC2012_val_00010005.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00049731,VQDM_jpeg96/val/nature/ILSVRC2012_val_00049731.jpg,500,333,96,False,False,0,False
+vqdm,ILSVRC2012_val_00008110,VQDM_jpeg96/val/nature/ILSVRC2012_val_00008110.jpg,500,369,96,False,False,0,False
+vqdm,ILSVRC2012_val_00034093,VQDM_jpeg96/val/nature/ILSVRC2012_val_00034093.jpg,750,983,99,True,False,0,False
+vqdm,ILSVRC2012_val_00017009,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017009.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00039119,VQDM_jpeg96/val/nature/ILSVRC2012_val_00039119.jpg,500,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00006937,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006937.jpg,426,396,96,False,False,0,False
+vqdm,ILSVRC2012_val_00021676,VQDM_jpeg96/val/nature/ILSVRC2012_val_00021676.jpg,504,338,86,True,False,0,False
+vqdm,ILSVRC2012_val_00047904,VQDM_jpeg96/val/nature/ILSVRC2012_val_00047904.jpg,334,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00022177,VQDM_jpeg96/val/nature/ILSVRC2012_val_00022177.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00020393,VQDM_jpeg96/val/nature/ILSVRC2012_val_00020393.jpg,478,720,97,True,False,0,False
+vqdm,ILSVRC2012_val_00024234,VQDM_jpeg96/val/nature/ILSVRC2012_val_00024234.jpg,250,384,92,True,False,0,False
+vqdm,ILSVRC2012_val_00045747,VQDM_jpeg96/val/nature/ILSVRC2012_val_00045747.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00045684,VQDM_jpeg96/val/nature/ILSVRC2012_val_00045684.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00004129,VQDM_jpeg96/val/nature/ILSVRC2012_val_00004129.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00036332,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036332.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00010007,VQDM_jpeg96/val/nature/ILSVRC2012_val_00010007.jpg,500,473,96,False,False,0,False
+vqdm,ILSVRC2012_val_00040318,VQDM_jpeg96/val/nature/ILSVRC2012_val_00040318.jpg,333,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00028672,VQDM_jpeg96/val/nature/ILSVRC2012_val_00028672.jpg,401,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00042822,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042822.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00042339,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042339.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00037278,VQDM_jpeg96/val/nature/ILSVRC2012_val_00037278.jpg,300,304,75,True,False,2,False
+vqdm,ILSVRC2012_val_00048118,VQDM_jpeg96/val/nature/ILSVRC2012_val_00048118.jpg,432,288,99,True,False,0,False
+vqdm,ILSVRC2012_val_00032606,VQDM_jpeg96/val/nature/ILSVRC2012_val_00032606.jpg,500,307,96,False,False,0,False
+vqdm,ILSVRC2012_val_00041572,VQDM_jpeg96/val/nature/ILSVRC2012_val_00041572.jpg,500,386,96,False,False,0,False
+vqdm,ILSVRC2012_val_00041916,VQDM_jpeg96/val/nature/ILSVRC2012_val_00041916.jpg,500,369,96,False,False,0,False
+vqdm,ILSVRC2012_val_00024276,VQDM_jpeg96/val/nature/ILSVRC2012_val_00024276.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00028648,VQDM_jpeg96/val/nature/ILSVRC2012_val_00028648.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00030875,VQDM_jpeg96/val/nature/ILSVRC2012_val_00030875.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00007393,VQDM_jpeg96/val/nature/ILSVRC2012_val_00007393.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00030737,VQDM_jpeg96/val/nature/ILSVRC2012_val_00030737.jpg,400,295,70,True,False,2,False
+vqdm,ILSVRC2012_val_00046576,VQDM_jpeg96/val/nature/ILSVRC2012_val_00046576.jpg,333,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00030255,VQDM_jpeg96/val/nature/ILSVRC2012_val_00030255.jpg,500,359,96,False,False,0,False
+vqdm,ILSVRC2012_val_00009432,VQDM_jpeg96/val/nature/ILSVRC2012_val_00009432.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00011970,VQDM_jpeg96/val/nature/ILSVRC2012_val_00011970.jpg,500,337,96,False,False,0,False
+vqdm,ILSVRC2012_val_00017101,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017101.jpg,500,327,96,False,False,0,False
+vqdm,ILSVRC2012_val_00017109,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017109.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00048638,VQDM_jpeg96/val/nature/ILSVRC2012_val_00048638.jpg,360,480,95,True,False,2,False
+vqdm,ILSVRC2012_val_00005859,VQDM_jpeg96/val/nature/ILSVRC2012_val_00005859.jpg,409,500,80,True,False,0,False
+vqdm,ILSVRC2012_val_00015699,VQDM_jpeg96/val/nature/ILSVRC2012_val_00015699.jpg,500,334,96,False,False,0,False
+vqdm,ILSVRC2012_val_00036346,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036346.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00047867,VQDM_jpeg96/val/nature/ILSVRC2012_val_00047867.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00039234,VQDM_jpeg96/val/nature/ILSVRC2012_val_00039234.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00017075,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017075.jpg,377,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00036516,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036516.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00031090,VQDM_jpeg96/val/nature/ILSVRC2012_val_00031090.jpg,250,329,90,True,False,2,False
+vqdm,ILSVRC2012_val_00015633,VQDM_jpeg96/val/nature/ILSVRC2012_val_00015633.jpg,500,333,96,False,False,0,False
+vqdm,ILSVRC2012_val_00022468,VQDM_jpeg96/val/nature/ILSVRC2012_val_00022468.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00038478,VQDM_jpeg96/val/nature/ILSVRC2012_val_00038478.jpg,500,335,96,False,False,0,False
+vqdm,ILSVRC2012_val_00023510,VQDM_jpeg96/val/nature/ILSVRC2012_val_00023510.jpg,550,367,99,True,False,0,False
+vqdm,ILSVRC2012_val_00024062,VQDM_jpeg96/val/nature/ILSVRC2012_val_00024062.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00038839,VQDM_jpeg96/val/nature/ILSVRC2012_val_00038839.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00008853,VQDM_jpeg96/val/nature/ILSVRC2012_val_00008853.jpg,500,405,80,True,False,0,False
+vqdm,ILSVRC2012_val_00015976,VQDM_jpeg96/val/nature/ILSVRC2012_val_00015976.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00044695,VQDM_jpeg96/val/nature/ILSVRC2012_val_00044695.jpg,500,721,91,True,False,0,False
+vqdm,ILSVRC2012_val_00044067,VQDM_jpeg96/val/nature/ILSVRC2012_val_00044067.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00003524,VQDM_jpeg96/val/nature/ILSVRC2012_val_00003524.jpg,565,580,75,True,False,1,False
+vqdm,ILSVRC2012_val_00019141,VQDM_jpeg96/val/nature/ILSVRC2012_val_00019141.jpg,568,758,72,True,False,2,False
+vqdm,ILSVRC2012_val_00033091,VQDM_jpeg96/val/nature/ILSVRC2012_val_00033091.jpg,429,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00002237,VQDM_jpeg96/val/nature/ILSVRC2012_val_00002237.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00003877,VQDM_jpeg96/val/nature/ILSVRC2012_val_00003877.jpg,500,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00000331,VQDM_jpeg96/val/nature/ILSVRC2012_val_00000331.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00006045,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006045.jpg,440,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00036045,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036045.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00025981,VQDM_jpeg96/val/nature/ILSVRC2012_val_00025981.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00007565,VQDM_jpeg96/val/nature/ILSVRC2012_val_00007565.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00014292,VQDM_jpeg96/val/nature/ILSVRC2012_val_00014292.jpg,500,379,96,False,False,0,False
+vqdm,ILSVRC2012_val_00043088,VQDM_jpeg96/val/nature/ILSVRC2012_val_00043088.jpg,500,458,96,False,False,0,False
+vqdm,ILSVRC2012_val_00048190,VQDM_jpeg96/val/nature/ILSVRC2012_val_00048190.jpg,500,396,96,False,False,0,False
+vqdm,ILSVRC2012_val_00037373,VQDM_jpeg96/val/nature/ILSVRC2012_val_00037373.jpg,500,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00035795,VQDM_jpeg96/val/nature/ILSVRC2012_val_00035795.jpg,500,423,96,False,False,0,False
+vqdm,ILSVRC2012_val_00006463,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006463.jpg,500,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00004597,VQDM_jpeg96/val/nature/ILSVRC2012_val_00004597.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00032055,VQDM_jpeg96/val/nature/ILSVRC2012_val_00032055.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00002581,VQDM_jpeg96/val/nature/ILSVRC2012_val_00002581.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00031396,VQDM_jpeg96/val/nature/ILSVRC2012_val_00031396.jpg,500,400,96,False,False,0,False
+vqdm,ILSVRC2012_val_00020599,VQDM_jpeg96/val/nature/ILSVRC2012_val_00020599.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00040008,VQDM_jpeg96/val/nature/ILSVRC2012_val_00040008.jpg,500,327,86,True,False,0,False
+vqdm,ILSVRC2012_val_00036107,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036107.jpg,467,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00000032,VQDM_jpeg96/val/nature/ILSVRC2012_val_00000032.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00018752,VQDM_jpeg96/val/nature/ILSVRC2012_val_00018752.jpg,360,444,69,True,False,2,False
+vqdm,ILSVRC2012_val_00004398,VQDM_jpeg96/val/nature/ILSVRC2012_val_00004398.jpg,500,333,96,False,False,0,False
+vqdm,ILSVRC2012_val_00032246,VQDM_jpeg96/val/nature/ILSVRC2012_val_00032246.jpg,333,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00042698,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042698.jpg,500,401,96,False,False,0,False
+vqdm,ILSVRC2012_val_00010147,VQDM_jpeg96/val/nature/ILSVRC2012_val_00010147.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00043567,VQDM_jpeg96/val/nature/ILSVRC2012_val_00043567.jpg,333,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00010499,VQDM_jpeg96/val/nature/ILSVRC2012_val_00010499.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00028120,VQDM_jpeg96/val/nature/ILSVRC2012_val_00028120.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00024231,VQDM_jpeg96/val/nature/ILSVRC2012_val_00024231.jpg,500,334,96,False,False,0,False
+vqdm,ILSVRC2012_val_00049465,VQDM_jpeg96/val/nature/ILSVRC2012_val_00049465.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00016895,VQDM_jpeg96/val/nature/ILSVRC2012_val_00016895.jpg,333,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00039654,VQDM_jpeg96/val/nature/ILSVRC2012_val_00039654.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00038657,VQDM_jpeg96/val/nature/ILSVRC2012_val_00038657.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00018882,VQDM_jpeg96/val/nature/ILSVRC2012_val_00018882.jpg,500,341,96,False,False,0,False
+vqdm,ILSVRC2012_val_00033189,VQDM_jpeg96/val/nature/ILSVRC2012_val_00033189.jpg,500,400,96,False,False,0,False
+vqdm,ILSVRC2012_val_00013117,VQDM_jpeg96/val/nature/ILSVRC2012_val_00013117.jpg,640,480,78,True,False,1,False
+vqdm,ILSVRC2012_val_00027079,VQDM_jpeg96/val/nature/ILSVRC2012_val_00027079.jpg,500,473,96,False,False,0,False
+vqdm,ILSVRC2012_val_00000813,VQDM_jpeg96/val/nature/ILSVRC2012_val_00000813.jpg,500,494,96,False,False,0,False
+vqdm,ILSVRC2012_val_00020416,VQDM_jpeg96/val/nature/ILSVRC2012_val_00020416.jpg,375,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00041761,VQDM_jpeg96/val/nature/ILSVRC2012_val_00041761.jpg,432,346,91,True,False,2,False
+vqdm,ILSVRC2012_val_00036973,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036973.jpg,500,334,96,False,False,0,False
+vqdm,ILSVRC2012_val_00014423,VQDM_jpeg96/val/nature/ILSVRC2012_val_00014423.jpg,400,261,54,True,False,0,False
+vqdm,ILSVRC2012_val_00004430,VQDM_jpeg96/val/nature/ILSVRC2012_val_00004430.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00016664,VQDM_jpeg96/val/nature/ILSVRC2012_val_00016664.jpg,500,485,96,False,False,0,False
+vqdm,ILSVRC2012_val_00029337,VQDM_jpeg96/val/nature/ILSVRC2012_val_00029337.jpg,500,450,93,True,False,0,False
+vqdm,ILSVRC2012_val_00049490,VQDM_jpeg96/val/nature/ILSVRC2012_val_00049490.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00000336,VQDM_jpeg96/val/nature/ILSVRC2012_val_00000336.jpg,339,530,68,True,False,2,False
+vqdm,ILSVRC2012_val_00015901,VQDM_jpeg96/val/nature/ILSVRC2012_val_00015901.jpg,436,500,96,False,False,0,False
+vqdm,ILSVRC2012_val_00021397,VQDM_jpeg96/val/nature/ILSVRC2012_val_00021397.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00027505,VQDM_jpeg96/val/nature/ILSVRC2012_val_00027505.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00012143,VQDM_jpeg96/val/nature/ILSVRC2012_val_00012143.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00027728,VQDM_jpeg96/val/nature/ILSVRC2012_val_00027728.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00043022,VQDM_jpeg96/val/nature/ILSVRC2012_val_00043022.jpg,500,375,96,False,False,0,False
+vqdm,ILSVRC2012_val_00047365,VQDM_jpeg96/val/nature/ILSVRC2012_val_00047365.jpg,500,341,96,False,False,0,False
+vqdm,ILSVRC2012_val_00033317,VQDM_jpeg96/val/nature/ILSVRC2012_val_00033317.jpg,450,600,89,True,False,1,False
+vqdm,ILSVRC2012_val_00036336,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036336.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00046089,BigGan_jpeg96/val/nature/ILSVRC2012_val_00046089.jpg,500,497,96,False,False,0,True
+biggan,ILSVRC2012_val_00003576,BigGan_jpeg96/val/nature/ILSVRC2012_val_00003576.jpg,333,500,96,False,False,0,True
+biggan,ILSVRC2012_val_00039183,BigGan_jpeg96/val/nature/ILSVRC2012_val_00039183.jpg,500,490,96,False,False,0,False
+biggan,ILSVRC2012_val_00039869,BigGan_jpeg96/val/nature/ILSVRC2012_val_00039869.jpg,900,675,91,True,False,2,False
+biggan,ILSVRC2012_val_00042300,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042300.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00025689,BigGan_jpeg96/val/nature/ILSVRC2012_val_00025689.jpg,500,328,96,False,False,0,False
+biggan,ILSVRC2012_val_00011013,BigGan_jpeg96/val/nature/ILSVRC2012_val_00011013.jpg,800,532,75,True,False,2,False
+biggan,ILSVRC2012_val_00009298,BigGan_jpeg96/val/nature/ILSVRC2012_val_00009298.jpg,225,303,86,True,False,0,False
+biggan,ILSVRC2012_val_00030239,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030239.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00025415,BigGan_jpeg96/val/nature/ILSVRC2012_val_00025415.jpg,500,384,96,False,False,0,False
+biggan,ILSVRC2012_val_00034801,BigGan_jpeg96/val/nature/ILSVRC2012_val_00034801.jpg,500,439,96,False,False,0,False
+biggan,ILSVRC2012_val_00035196,BigGan_jpeg96/val/nature/ILSVRC2012_val_00035196.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00033975,BigGan_jpeg96/val/nature/ILSVRC2012_val_00033975.jpg,333,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00042275,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042275.jpg,500,375,75,True,False,1,False
+biggan,ILSVRC2012_val_00034197,BigGan_jpeg96/val/nature/ILSVRC2012_val_00034197.jpg,500,375,80,True,False,0,False
+biggan,ILSVRC2012_val_00044567,BigGan_jpeg96/val/nature/ILSVRC2012_val_00044567.jpg,500,396,96,False,False,0,False
+biggan,ILSVRC2012_val_00032190,BigGan_jpeg96/val/nature/ILSVRC2012_val_00032190.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00020809,BigGan_jpeg96/val/nature/ILSVRC2012_val_00020809.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00003120,BigGan_jpeg96/val/nature/ILSVRC2012_val_00003120.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00030181,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030181.jpg,800,600,75,True,False,2,False
+biggan,ILSVRC2012_val_00009029,BigGan_jpeg96/val/nature/ILSVRC2012_val_00009029.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00000276,BigGan_jpeg96/val/nature/ILSVRC2012_val_00000276.jpg,500,416,96,False,False,0,False
+biggan,ILSVRC2012_val_00020905,BigGan_jpeg96/val/nature/ILSVRC2012_val_00020905.jpg,478,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00013185,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013185.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00015661,BigGan_jpeg96/val/nature/ILSVRC2012_val_00015661.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00045196,BigGan_jpeg96/val/nature/ILSVRC2012_val_00045196.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00044151,BigGan_jpeg96/val/nature/ILSVRC2012_val_00044151.jpg,398,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00005809,BigGan_jpeg96/val/nature/ILSVRC2012_val_00005809.jpg,500,334,96,False,False,0,False
+biggan,ILSVRC2012_val_00023495,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023495.jpg,500,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00009259,BigGan_jpeg96/val/nature/ILSVRC2012_val_00009259.jpg,500,335,96,False,False,0,False
+biggan,ILSVRC2012_val_00034941,BigGan_jpeg96/val/nature/ILSVRC2012_val_00034941.jpg,381,500,80,True,False,0,False
+biggan,ILSVRC2012_val_00027367,BigGan_jpeg96/val/nature/ILSVRC2012_val_00027367.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00007664,BigGan_jpeg96/val/nature/ILSVRC2012_val_00007664.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00049103,BigGan_jpeg96/val/nature/ILSVRC2012_val_00049103.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00021135,BigGan_jpeg96/val/nature/ILSVRC2012_val_00021135.jpg,500,400,96,False,False,0,False
+biggan,ILSVRC2012_val_00016155,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016155.jpg,374,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00036877,BigGan_jpeg96/val/nature/ILSVRC2012_val_00036877.jpg,418,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00049583,BigGan_jpeg96/val/nature/ILSVRC2012_val_00049583.jpg,500,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00046951,BigGan_jpeg96/val/nature/ILSVRC2012_val_00046951.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00027702,BigGan_jpeg96/val/nature/ILSVRC2012_val_00027702.jpg,250,250,86,True,False,0,False
+biggan,ILSVRC2012_val_00040269,BigGan_jpeg96/val/nature/ILSVRC2012_val_00040269.jpg,500,436,96,False,False,0,False
+biggan,ILSVRC2012_val_00033212,BigGan_jpeg96/val/nature/ILSVRC2012_val_00033212.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00015560,BigGan_jpeg96/val/nature/ILSVRC2012_val_00015560.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00027049,BigGan_jpeg96/val/nature/ILSVRC2012_val_00027049.jpg,500,334,96,False,False,0,False
+biggan,ILSVRC2012_val_00007602,BigGan_jpeg96/val/nature/ILSVRC2012_val_00007602.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00029097,BigGan_jpeg96/val/nature/ILSVRC2012_val_00029097.jpg,800,655,85,True,False,2,False
+biggan,ILSVRC2012_val_00037061,BigGan_jpeg96/val/nature/ILSVRC2012_val_00037061.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00014908,BigGan_jpeg96/val/nature/ILSVRC2012_val_00014908.jpg,500,412,96,False,False,0,False
+biggan,ILSVRC2012_val_00012061,BigGan_jpeg96/val/nature/ILSVRC2012_val_00012061.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00024771,BigGan_jpeg96/val/nature/ILSVRC2012_val_00024771.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00044424,BigGan_jpeg96/val/nature/ILSVRC2012_val_00044424.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00006345,BigGan_jpeg96/val/nature/ILSVRC2012_val_00006345.jpg,380,253,90,True,False,0,False
+biggan,ILSVRC2012_val_00018249,BigGan_jpeg96/val/nature/ILSVRC2012_val_00018249.jpg,640,480,86,True,False,0,False
+biggan,ILSVRC2012_val_00024783,BigGan_jpeg96/val/nature/ILSVRC2012_val_00024783.jpg,380,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00011128,BigGan_jpeg96/val/nature/ILSVRC2012_val_00011128.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00042144,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042144.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00045856,BigGan_jpeg96/val/nature/ILSVRC2012_val_00045856.jpg,500,200,96,False,True,0,False
+biggan,ILSVRC2012_val_00016433,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016433.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00033141,BigGan_jpeg96/val/nature/ILSVRC2012_val_00033141.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00012917,BigGan_jpeg96/val/nature/ILSVRC2012_val_00012917.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00001933,BigGan_jpeg96/val/nature/ILSVRC2012_val_00001933.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00039794,BigGan_jpeg96/val/nature/ILSVRC2012_val_00039794.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00012309,BigGan_jpeg96/val/nature/ILSVRC2012_val_00012309.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00030142,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030142.jpg,600,450,57,True,False,2,False
+biggan,ILSVRC2012_val_00022295,BigGan_jpeg96/val/nature/ILSVRC2012_val_00022295.jpg,500,442,96,False,False,0,False
+biggan,ILSVRC2012_val_00042932,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042932.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00011047,BigGan_jpeg96/val/nature/ILSVRC2012_val_00011047.jpg,350,350,86,True,False,0,False
+biggan,ILSVRC2012_val_00014760,BigGan_jpeg96/val/nature/ILSVRC2012_val_00014760.jpg,500,500,94,True,False,0,False
+biggan,ILSVRC2012_val_00022733,BigGan_jpeg96/val/nature/ILSVRC2012_val_00022733.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00016173,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016173.jpg,640,497,70,True,False,2,False
+biggan,ILSVRC2012_val_00003701,BigGan_jpeg96/val/nature/ILSVRC2012_val_00003701.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00045707,BigGan_jpeg96/val/nature/ILSVRC2012_val_00045707.jpg,423,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00042745,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042745.jpg,500,358,96,False,False,0,False
+biggan,ILSVRC2012_val_00028264,BigGan_jpeg96/val/nature/ILSVRC2012_val_00028264.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00019300,BigGan_jpeg96/val/nature/ILSVRC2012_val_00019300.jpg,530,464,90,True,False,2,False
+biggan,ILSVRC2012_val_00013127,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013127.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00016704,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016704.jpg,515,480,67,True,False,1,False
+biggan,ILSVRC2012_val_00040080,BigGan_jpeg96/val/nature/ILSVRC2012_val_00040080.jpg,500,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00015164,BigGan_jpeg96/val/nature/ILSVRC2012_val_00015164.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00023589,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023589.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00031500,BigGan_jpeg96/val/nature/ILSVRC2012_val_00031500.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00010693,BigGan_jpeg96/val/nature/ILSVRC2012_val_00010693.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00046761,BigGan_jpeg96/val/nature/ILSVRC2012_val_00046761.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00048383,BigGan_jpeg96/val/nature/ILSVRC2012_val_00048383.jpg,408,657,99,True,False,2,False
+biggan,ILSVRC2012_val_00001763,BigGan_jpeg96/val/nature/ILSVRC2012_val_00001763.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00028730,BigGan_jpeg96/val/nature/ILSVRC2012_val_00028730.jpg,280,168,96,False,True,0,False
+biggan,ILSVRC2012_val_00021725,BigGan_jpeg96/val/nature/ILSVRC2012_val_00021725.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00000378,BigGan_jpeg96/val/nature/ILSVRC2012_val_00000378.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00030531,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030531.jpg,500,345,96,False,False,0,False
+biggan,ILSVRC2012_val_00015354,BigGan_jpeg96/val/nature/ILSVRC2012_val_00015354.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00040167,BigGan_jpeg96/val/nature/ILSVRC2012_val_00040167.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00004449,BigGan_jpeg96/val/nature/ILSVRC2012_val_00004449.jpg,500,444,96,False,False,0,False
+biggan,ILSVRC2012_val_00029463,BigGan_jpeg96/val/nature/ILSVRC2012_val_00029463.jpg,396,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00023993,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023993.jpg,376,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00012947,BigGan_jpeg96/val/nature/ILSVRC2012_val_00012947.jpg,500,332,96,False,False,0,False
+biggan,ILSVRC2012_val_00005552,BigGan_jpeg96/val/nature/ILSVRC2012_val_00005552.jpg,438,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00020933,BigGan_jpeg96/val/nature/ILSVRC2012_val_00020933.jpg,500,383,96,False,False,0,False
+biggan,ILSVRC2012_val_00040047,BigGan_jpeg96/val/nature/ILSVRC2012_val_00040047.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00032252,BigGan_jpeg96/val/nature/ILSVRC2012_val_00032252.jpg,349,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00008639,BigGan_jpeg96/val/nature/ILSVRC2012_val_00008639.jpg,332,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00043049,BigGan_jpeg96/val/nature/ILSVRC2012_val_00043049.jpg,803,540,95,True,False,2,False
+biggan,ILSVRC2012_val_00009761,BigGan_jpeg96/val/nature/ILSVRC2012_val_00009761.jpg,1024,768,75,True,False,2,False
+biggan,ILSVRC2012_val_00032640,BigGan_jpeg96/val/nature/ILSVRC2012_val_00032640.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00006049,BigGan_jpeg96/val/nature/ILSVRC2012_val_00006049.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00035437,BigGan_jpeg96/val/nature/ILSVRC2012_val_00035437.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00018640,BigGan_jpeg96/val/nature/ILSVRC2012_val_00018640.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00014192,BigGan_jpeg96/val/nature/ILSVRC2012_val_00014192.jpg,496,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00016769,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016769.jpg,500,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00010130,BigGan_jpeg96/val/nature/ILSVRC2012_val_00010130.jpg,394,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00000051,BigGan_jpeg96/val/nature/ILSVRC2012_val_00000051.jpg,398,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00000133,BigGan_jpeg96/val/nature/ILSVRC2012_val_00000133.jpg,900,545,90,True,False,2,False
+biggan,ILSVRC2012_val_00042879,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042879.jpg,333,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00048413,BigGan_jpeg96/val/nature/ILSVRC2012_val_00048413.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00041118,BigGan_jpeg96/val/nature/ILSVRC2012_val_00041118.jpg,500,357,96,False,False,0,False
+biggan,ILSVRC2012_val_00043005,BigGan_jpeg96/val/nature/ILSVRC2012_val_00043005.jpg,500,333,96,False,False,0,False
+biggan,ILSVRC2012_val_00000938,BigGan_jpeg96/val/nature/ILSVRC2012_val_00000938.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00026175,BigGan_jpeg96/val/nature/ILSVRC2012_val_00026175.jpg,500,415,96,False,False,0,False
+biggan,ILSVRC2012_val_00029308,BigGan_jpeg96/val/nature/ILSVRC2012_val_00029308.jpg,1024,768,96,False,False,0,False
+biggan,ILSVRC2012_val_00013021,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013021.jpg,363,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00034749,BigGan_jpeg96/val/nature/ILSVRC2012_val_00034749.jpg,500,357,96,False,False,0,False
+biggan,ILSVRC2012_val_00010263,BigGan_jpeg96/val/nature/ILSVRC2012_val_00010263.jpg,687,1000,89,True,False,0,False
+biggan,ILSVRC2012_val_00036020,BigGan_jpeg96/val/nature/ILSVRC2012_val_00036020.jpg,375,500,96,False,False,0,False
+biggan,ILSVRC2012_val_00044411,BigGan_jpeg96/val/nature/ILSVRC2012_val_00044411.jpg,500,375,96,False,False,0,False
+biggan,ILSVRC2012_val_00025056,BigGan_jpeg96/val/nature/ILSVRC2012_val_00025056.jpg,500,334,96,False,False,0,False
+biggan,ILSVRC2012_val_00018418,BigGan_jpeg96/val/nature/ILSVRC2012_val_00018418.jpg,375,500,96,False,False,0,False
