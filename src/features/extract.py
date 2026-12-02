@@ -2,13 +2,15 @@
 
 Klasör içeriği:
   <key>.npy   [N, D] float16; satır sırası = rows.csv = manifestteki sıra. Anahtarlar: L{katman}_{cls|avg},
-              CLIP'te ayrıca proj.
+              CLIP'te ayrıca proj. keys verilirse yalnız o anahtarlar yazılır (disk için; §8.23).
   done.npy    [N] bool; yarıda kalan çıkarım kaldığı yerden devam eder (aynı klasöre yeniden çalıştırmak yeterli).
   rows.csv    split, generator, family, cls, label, imagenet_class, stem, path
   card.json   deney kartı: model ve revizyon, hassasiyet, ön işleme, görünüm, kütüphane sürümleri, süre, hatalar.
 
 Komut satırı (gece işleri için, depo kökünden):
   python -m src.features.extract --backbone dinov3_l16 --split fit dev --view clean
+  python -m src.features.extract --backbone dinov3_l16 --split test_official --view g6_jpeg95
+      --manifest configs/splits/v2_g1.csv --image-root "D:/Bitirme Projesi/GenImage" --keys L18_avg L23_avg L24_avg
 
 backbones (dolayısıyla transformers) yalnızca fonksiyonların içinde içe aktarılır: Windows'ta DataLoader işçileri
 ana modülü yeniden içe aktardığından üst düzey içe aktarma her işçinin açılışını onlarca saniye uzatır.
@@ -55,9 +57,26 @@ def _flush(mm, done, path):
     np.save(path, done)
 
 
+def _key_dims(bb, keys):
+    dims = bb.dims()
+    if keys is None:
+        return dims
+    bad = [k for k in keys if k not in dims]
+    if bad:
+        raise ValueError(f"bilinmeyen anahtar(lar): {bad}; {bb.name} anahtarları: {list(dims)}")
+    return {k: dims[k] for k in dims if k in keys}     # backbone sırası korunur
+
+
 def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, image_root: Path,
-                  target: Path, batch=32, workers=8, seed=42):
-    """Tek bölümün özelliklerini çıkarır. m: o bölümün manifest satırları (sıra korunur)."""
+                  target: Path, batch=32, workers=8, seed=42, keys=None):
+    """Tek bölümün özelliklerini çıkarır. m: o bölümün manifest satırları (sıra korunur).
+    keys: yazılacak anahtarlar (None = hepsi). Yarıda kalan klasör aynı anahtarlarla sürdürülmeli."""
+    dims = _key_dims(bb, keys)
+    card_path = target / "card.json"
+    if card_path.exists():
+        old_keys = json.loads(card_path.read_text(encoding="utf-8")).get("keys")
+        if old_keys is not None and old_keys != list(dims):
+            raise ValueError(f"{target}: klasördeki anahtarlar {old_keys}, istenen {list(dims)}")
     target.mkdir(parents=True, exist_ok=True)
     m = m.reset_index(drop=True)
     n, sp = len(m), target / "rows.csv"
@@ -68,7 +87,7 @@ def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, 
         m[ROW_COLS].to_csv(sp, index=False)
 
     mm = {}
-    for k, d in bb.dims().items():
+    for k, d in dims.items():
         p = target / f"{k}.npy"
         mm[k] = open_memmap(p, mode="r+") if p.exists() else open_memmap(p, mode="w+", dtype=np.float16, shape=(n, d))
     tp = target / "done.npy"
@@ -89,8 +108,8 @@ def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, 
             t1, n1 = time.time(), len(idx)
         out = bb.safe_call(x)
         idx, ok = idx.numpy(), ok.numpy()
-        for k, v in out.items():
-            mm[k][idx] = v.cpu().numpy()
+        for k in mm:
+            mm[k][idx] = out[k].cpu().numpy()
         done[idx[ok]] = True
         errors += idx[~ok].tolist()
         pr.update(len(idx))
@@ -100,12 +119,11 @@ def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, 
     t2 = time.time()
     duration, steady = t2 - t0, (len(remaining) - n1) / (t2 - t1) if len(remaining) > n1 else None
 
-    card_path = target / "card.json"
     old = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else {}
     card = {
         "backbone": bb.name, "repo": bb.spec.repo, "revision": bb.revision, "precision": str(bb.spec.dtype),
         "normalization": {"mean": bb.spec.norm[0], "std": bb.spec.norm[1]},
-        "keys": list(bb.dims()), "layers": list(bb.spec.layers),
+        "keys": list(dims), "layers": list(bb.spec.layers),
         "layer_rule": "son katman final LN sonrası; ara katmanlar ham (LN yok)",
         "pooling": {"cls": "CLS token", "avg": f"patch ortalaması (CLS ve {bb.n_reg} register hariç)",
                     "proj": "CLIP görüntü gömmesi (yalnızca CLIP)"},
@@ -125,7 +143,8 @@ def extract_split(m: pd.DataFrame, bb: "Backbone", prep: Preprocess, view: str, 
 
 
 def extract_features(backbone, splits=("fit", "dev", "test"), views=("clean",), prep: Preprocess | None = None,
-                     manifest=MINI, image_root=None, out_root=None, batch=32, workers=None, seed=None):
+                     manifest=MINI, image_root=None, out_root=None, batch=32, workers=None, seed=None,
+                     keys=None):
     """Manifestteki bölümler × görünümler için özellik çıkarır; model bir kez yüklenir."""
     from src.features.backbones import Backbone
     cfg = load_config()
@@ -138,7 +157,7 @@ def extract_features(backbone, splits=("fit", "dev", "test"), views=("clean",), 
     for g in views:
         for b in splits:
             target = feature_dir(bb.name, prep.tag, g, b, out_root)
-            extract_split(man[man["split"] == b], bb, prep, g, image_root, target, batch, workers, seed)
+            extract_split(man[man["split"] == b], bb, prep, g, image_root, target, batch, workers, seed, keys)
     return bb
 
 
@@ -167,11 +186,13 @@ if __name__ == "__main__":
     ap.add_argument("--out-root", default=None)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--keys", nargs="+", default=None, help="yalnız bu anahtarları yaz (varsayılan: hepsi)")
     a = ap.parse_args()
     from src.features.backbones import Backbone
     for name in a.backbone:
         bb = Backbone(name)
         oi = Preprocess(a.mode, a.res or bb.spec.res, a.interp, a.mid)
-        extract_features(bb, a.split, a.view, oi, a.manifest, a.image_root, a.out_root, a.batch, a.workers)
+        extract_features(bb, a.split, a.view, oi, a.manifest, a.image_root, a.out_root, a.batch, a.workers,
+                         keys=a.keys)
         del bb
         torch.cuda.empty_cache()

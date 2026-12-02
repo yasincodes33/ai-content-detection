@@ -1,0 +1,45 @@
+{
+ "experiment": "§8.24 karıştırma augmentation'ı, mini",
+ "backbone": "dinov3_l16",
+ "prep": "rc256",
+ "key": "L18_avg+L23_avg+L24_avg",
+ "fit": "mini_v2 fit (64k; 8 üretken model × 4k + 4k)",
+ "dev": "mini_v2 dev (16k), C ve eşik temiz dev'de",
+ "t1aug": "patch_shuffle, kare boyu görüntü başına 32 ya da 64 px, model girdisinde (geometriden sonra)",
+ "threshold_rule": "temiz dev gerçeklerinin %95 yüzdeliği",
+ "views": [
+  "clean",
+  "t1_ps128",
+  "t1_ps64",
+  "t1_ps32",
+  "t1_ps16",
+  "t1_id",
+  "g6_jpeg75",
+  "g6_jpeg50",
+  "g6_blur1",
+  "g6_blur2",
+  "g6_scale0p75",
+  "g6_scale0p5",
+  "g6_scale0p25",
+  "g6_web"
+ ],
+ "runs": {
+  "m0": {
+   "fit_views": [
+    "jpeg_only"
+   ],
+   "C": 0.01333521432163324,
+   "threshold": -1.9405622979757626,
+   "n_fit": 64000
+  },
+  "m1": {
+   "fit_views": [
+    "jpeg_only",
+    "t1aug"
+   ],
+   "C": 0.01333521432163324,
+   "threshold": -1.6895964159329837,
+   "n_fit": 128000
+  }
+ }
+}

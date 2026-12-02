@@ -1,0 +1,24 @@
+{
+ "thresholds": {
+  "m0": -1.9405622979757626,
+  "m1": -1.6895964159329837
+ },
+ "rule1_fixes": true,
+ "rule2_cost": false,
+ "rule3": "B lehine",
+ "rule4_side_effects": [
+  "g6_jpeg50",
+  "g6_blur2",
+  "g6_scale0p25",
+  "g6_web"
+ ],
+ "rule5_full_scale": false,
+ "expectations": {
+  "1 M0, 16 px: gerçek < %20 ve sahte ≥ %95": true,
+  "2 M1, 16 px: gerçek ≥ %50": true,
+  "3 Temiz ort8 ΔAUC > −0,05 puan": true,
+  "4 ADM / VQDM / BigGAN temiz ΔAUC nokta tahmini < 0": true,
+  "5 128 px |ΔAUC| < 0,1 puan": false,
+  "6 G6'nın 8 görünümünde yan etki yok": false
+ }
+}

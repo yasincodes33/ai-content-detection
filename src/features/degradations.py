@@ -192,3 +192,40 @@ def chain_plan(view, key, seed):
     if rng.random() >= p:
         return []
     return [(op, {k: v[0] for k, v in prm.items()}) for op, prm in _plan(rng, param["n"])]
+
+
+def patch_shuffle(img, rng, p=16, identity=False):
+    """Yama karıştırma (jüri T1, §8.23): görüntü p × p karelere bölünür, kareler görüntü başına sabit tohumlu
+    permütasyonla yer değiştirir; hiçbir kare yerinde kalmaz (derangement, reddetme örneklemesi).
+    Kenarlar p'ye bölünmeli; 256 × 256'da 16'nın katları ViT'nin 16'lık ızgarasına hizalı.
+    identity=True: aynı yol, özdeş permütasyon (boş karıştırma kontrolü).
+    p liste ise kare boyu görüntü başına listeden eşit olasılıkla seçilir (§8.24, t1aug)."""
+    if isinstance(p, list):
+        p = p[int(rng.integers(len(p)))]
+    x = np.asarray(img)
+    h, w, c = x.shape
+    if h % p or w % p:
+        raise ValueError(f"{w}×{h} görüntü {p} px karelere bölünmüyor")
+    gh, gw = h // p, w // p
+    n = gh * gw
+    perm = np.arange(n)
+    while not identity and n > 1:
+        perm = rng.permutation(n)
+        if (perm != np.arange(n)).all():
+            break
+    tiles = x.reshape(gh, p, gw, p, c).transpose(0, 2, 1, 3, 4).reshape(n, p, p, c)
+    y = tiles[perm].reshape(gh, gw, p, p, c).transpose(0, 2, 1, 3, 4).reshape(h, w, c)
+    return Image.fromarray(np.ascontiguousarray(y))
+
+
+OPS["patch_shuffle"] = patch_shuffle
+
+# Jüri T1 (§8.23): model girdisinde (256 × 256, geometriden sonra). Her görünüm kendi adıyla çeker (POST[v] = v).
+T1 = {f"t1_ps{p}": [("patch_shuffle", {"p": p}, 1.0)] for p in (128, 64, 32, 16)}
+T1["t1_id"] = [("patch_shuffle", {"p": 16, "identity": True}, 1.0)]     # boş karıştırma (kontrol)
+VIEWS.update(T1)
+POST.update({v: v for v in T1})
+
+# §8.24 ek deney: eğitim augmentation'ı. Kare boyu görüntü başına 32 ya da 64 px; 16 ve 128 eğitimde görülmez.
+VIEWS["t1aug"] = [("patch_shuffle", {"p": [32, 64]}, 1.0)]
+POST["t1aug"] = "t1aug"
