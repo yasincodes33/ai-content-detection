@@ -1,5 +1,5 @@
 beklenti,tuttu
-"1 [§7.3 i] COCO gerçek doğruluğu < GenImage (G3: kalibre < 93,93 ve 0'da < 98,46)",False
+"1 [§7.3 i] COCO gerçek doğruluğu < GenImage (G3: kalibre < 93,81 ve 0'da < 98,47)",False
 2 [§7.3 ii] (a)'da G3'ün en düşük iki AUC'si SDXL ve SD3,False
 3 [§7.3 iii] DALL·E 3 ADM benzeri (G1 AUC ≥ 90 ve G1 sahte@0 < %50),False
 "4 G3 ort5 AUC (a) < 97,0",True

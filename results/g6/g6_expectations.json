@@ -1,0 +1,179 @@
+[
+ {
+  "no": 1,
+  "tuttu": true,
+  "ozet": "en büyük düşüş g6_blur5 (5.67); g6_blur5 1. sırada",
+  "sira": [
+   [
+    "g6_blur5",
+    5.6691
+   ],
+   [
+    "g6_blur3",
+    1.956
+   ],
+   [
+    "g6_blur2",
+    0.5056
+   ],
+   [
+    "g6_blur1p5",
+    0.251
+   ],
+   [
+    "g6_jpeg40",
+    0.0922
+   ],
+   [
+    "g6_blur1",
+    0.0647
+   ],
+   [
+    "g6_jpeg50",
+    0.0573
+   ],
+   [
+    "g6_jpeg65",
+    0.0328
+   ],
+   [
+    "g6_blur0p5",
+    0.0205
+   ],
+   [
+    "g6_jpeg75",
+    0.0203
+   ],
+   [
+    "g6_jpeg95",
+    0.0162
+   ],
+   [
+    "g6_jpeg85",
+    0.013
+   ]
+  ]
+ },
+ {
+  "no": 2,
+  "tuttu": false,
+  "ozet": "en büyük düşüş g6_noise0p01 (0.86); g6_scale0p25 2. sırada",
+  "sira": [
+   [
+    "g6_noise0p01",
+    0.8646
+   ],
+   [
+    "g6_scale0p25",
+    0.7872
+   ],
+   [
+    "g6_noise0p005",
+    0.5638
+   ],
+   [
+    "g6_webp50",
+    0.248
+   ],
+   [
+    "g6_noise0p001",
+    0.2025
+   ],
+   [
+    "g6_webp75",
+    0.1397
+   ],
+   [
+    "g6_webp90",
+    0.0674
+   ],
+   [
+    "g6_contrast0p3",
+    0.031
+   ],
+   [
+    "g6_scale0p75",
+    0.0282
+   ],
+   [
+    "g6_scale0p5",
+    0.0219
+   ],
+   [
+    "g6_bright0p2",
+    0.021
+   ],
+   [
+    "g6_sat1p5",
+    0.0138
+   ],
+   [
+    "g6_contrastm0p3",
+    0.0054
+   ],
+   [
+    "g6_sat0p6",
+    0.0047
+   ],
+   [
+    "g6_brightm0p2",
+    0.0042
+   ]
+  ]
+ },
+ {
+  "no": 3,
+  "tuttu": true,
+  "ozet": "6 / 6 görünüm < 0,5",
+  "en_buyuk": 0.031020368663037257
+ },
+ {
+  "no": 4,
+  "tuttu": true,
+  "ozet": "5 / 5 görünümde beklenen yön",
+  "gorunum": {
+   "g6_blur2": true,
+   "g6_blur3": true,
+   "g6_blur5": true,
+   "g6_jpeg50": true,
+   "g6_jpeg40": true
+  }
+ },
+ {
+  "no": 5,
+  "tuttu": true,
+  "ozet": "ortalama +0.401; WebP [0.532, 1.175, 1.52]",
+  "ortalama": 0.40129337303075846,
+  "webp": {
+   "g6_webp90": 0.532404519440675,
+   "g6_webp75": 1.1746659257517251,
+   "g6_webp50": 1.519775318700269
+  }
+ },
+ {
+  "no": 6,
+  "tuttu": true,
+  "ozet": "3 / 3 grupta G3 daha az düşüyor",
+  "grup": {
+   "seen": true,
+   "unseen": true,
+   "mixed": true
+  }
+ },
+ {
+  "no": 7,
+  "tuttu": true,
+  "ozet": "4 / 4 adımda düşüş",
+  "adim": [
+   0.4794,
+   0.6067,
+   0.717,
+   0.6544
+  ]
+ },
+ {
+  "no": 8,
+  "tuttu": false,
+  "ozet": "256'lık 3'ün ortalaması 0.437, MJ 0.801"
+ }
+]

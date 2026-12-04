@@ -13,10 +13,10 @@
  "rule": "8k → 16k: ort. AUC < 0,2 ve kalibre sahte < 1 puan → doymuş",
  "bootstrap": 1000,
  "seed": 0,
- "sanity_max_abs_diff": 1.33514404296875e-05,
+ "sanity_max_abs_diff": 0.015929222106933594,
  "verdict": {
-  "d_auc_8k_16k": 0.012281143159897923,
-  "d_fake_cal_8k_16k": 0.04365217505259977,
+  "d_auc_8k_16k": 0.012438493591504507,
+  "d_fake_cal_8k_16k": 0.020192497611781768,
   "saturated": true,
   "data_sensitive": []
  },
@@ -46,5 +46,5 @@
    ]
   ]
  },
- "date": "2026-11-19T21:39:16"
+ "date": "2026-12-04T09:26:30"
 }

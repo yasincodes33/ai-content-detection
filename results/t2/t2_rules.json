@@ -1,8 +1,8 @@
 {
- "threshold": -2.737208843231201,
+ "threshold": -2.7583694458007812,
  "integrity_b": {
-  "median_abs": 1.586760198790671e-07,
-  "max_abs": 9.359046018175832e-07
+  "median_abs": 1.6006291936321304e-07,
+  "max_abs": 9.454645422124486e-07
  },
  "rule1_informative": true,
  "rule2_channel_tone": "kanal tonu belirleyici değil",

@@ -1,5 +1,5 @@
 {
- "experiment": "G4 tam ölçek LR / LDA, val (§8.21)",
+ "experiment": "G4 tam ölçek LR / LDA, val_sel (§8.21; val düzeltmesi §8.26)",
  "grid": [
   0.0031622776601683794,
   0.01,
@@ -8,10 +8,16 @@
  ],
  "bootstrap": 1000,
  "seed": 0,
- "fark_LDA_eksi_LR": -0.007126099748725578,
+ "val": "val_sel (configs/splits/v2_val_sel.csv, 64.000; 32k gerçek + 8 × 4k sahte)",
+ "secimler_yari0_yari1_tum": [
+  0.01,
+  0.03162277660168379,
+  0.01
+ ],
+ "fark_LDA_eksi_LR": -0.007288194444444285,
  "fark_GA": [
-  -0.008440286960186805,
-  -0.005852568924875276
+  -0.009802604166666767,
+  -0.004967100694444628
  ],
  "karar": "LR",
  "C_final": 0.01,
@@ -30,17 +36,9 @@
    ],
    [
     "openmp",
-    1
-   ],
-   [
-    "openmp",
-    8
-   ],
-   [
-    "openmp",
     12
    ]
   ]
  },
- "date": "2026-11-23T00:24:09"
+ "date": "2026-12-03T22:50:15"
 }

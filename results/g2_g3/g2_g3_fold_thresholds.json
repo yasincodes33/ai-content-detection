@@ -5,76 +5,80 @@
  "view": "jpeg_only (p = 0,5, kalite U[30, 100], 4:2:0, rc256'dan önce)",
  "key": "L18_avg+L23_avg+L24_avg",
  "train": "train_v2 (configs/splits/v2_g2.csv), üretken model başına 16k + 16k",
- "C_metric": "eğitimdeki üretken modellerin temiz val'inde (val_sd14 ∪ val_v2) AUC",
- "threshold_rule": "aynı val gerçeklerinin %95 yüzdeliği",
- "note": "K3-v2 öncesi",
+ "C_metric": "eğitimdeki üretken modellerin temiz val_sel'inde (configs/splits/v2_val_sel.csv, §8.26) AUC",
+ "threshold_rule": "aynı val_sel gerçeklerinin %95 yüzdeliği",
+ "val_sel_md5": "748b3d53e215177c54b7af98699b29db",
+ "tol": 1e-06,
+ "scores": "bütün val (val_sd14 ∪ val_v2, 247.862) ve resmî test",
+ "note": "K3-v2 öncesi; val düzeltmesi (§8.26) sonrası",
  "runs": {
   "g3": {
    "held_out": null,
    "C": 0.023713737056616554,
-   "threshold": -2.737208843231201,
+   "threshold": -2.7583694458007812,
    "n_fit": 256000,
-   "n_val": 247862
+   "n_val": 64000
   },
   "g2_midjourney": {
    "held_out": "midjourney",
-   "C": 0.042169650342858224,
-   "threshold": -4.448789596557617,
+   "C": 0.023713737056616554,
+   "threshold": -3.9744303226470947,
    "n_fit": 224000,
-   "n_val": 216696
+   "n_val": 56000
   },
   "g2_sd14": {
    "held_out": "sd14",
-   "C": 0.03162277660168379,
-   "threshold": -2.7310702800750732,
+   "C": 0.01778279410038923,
+   "threshold": -2.6071598529815674,
    "n_fit": 224000,
-   "n_val": 216736
+   "n_val": 56000
   },
   "g2_sd15": {
    "held_out": "sd15",
-   "C": 0.03162277660168379,
-   "threshold": -2.7502601146698,
+   "C": 0.023713737056616554,
+   "threshold": -2.6703908443450928,
    "n_fit": 224000,
-   "n_val": 218354
+   "n_val": 56000
   },
   "g2_wukong": {
    "held_out": "wukong",
-   "C": 0.01778279410038923,
-   "threshold": -2.6504924297332764,
+   "C": 0.023713737056616554,
+   "threshold": -2.731391668319702,
    "n_fit": 224000,
-   "n_val": 216646
+   "n_val": 56000
   },
   "g2_adm": {
    "held_out": "adm",
-   "C": 0.01778279410038923,
-   "threshold": -3.024778366088867,
+   "C": 0.01,
+   "threshold": -2.830597400665283,
    "n_fit": 224000,
-   "n_val": 217372
+   "n_val": 56000
   },
   "g2_glide": {
    "held_out": "glide",
    "C": 0.023713737056616554,
-   "threshold": -2.739331007003784,
+   "threshold": -2.767150640487671,
    "n_fit": 224000,
-   "n_val": 216196
+   "n_val": 56000
   },
   "g2_vqdm": {
    "held_out": "vqdm",
    "C": 0.01778279410038923,
-   "threshold": -2.5627498626708984,
+   "threshold": -2.581174850463867,
    "n_fit": 224000,
-   "n_val": 216668
+   "n_val": 56000
   },
   "g2_biggan": {
    "held_out": "biggan",
-   "C": 0.03162277660168379,
-   "threshold": -2.76354718208313,
+   "C": 0.023713737056616554,
+   "threshold": -2.663800001144409,
    "n_fit": 224000,
-   "n_val": 216366
+   "n_val": 56000
   }
  },
  "axis": "skor − kalibre eşik (G2'de dışarıdaki modelin katı)",
  "whiskers": "%5–95",
+ "val_note": "eşik val_sel'den (§8.26); kat eşiği tablosundaki medyanlar bütün val'den",
  "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
  "threads": {
   "env": {
@@ -89,17 +93,9 @@
    ],
    [
     "openmp",
-    1
-   ],
-   [
-    "openmp",
-    8
-   ],
-   [
-    "openmp",
     12
    ]
   ]
  },
- "date": "2026-11-19T16:31:34"
+ "date": "2026-12-04T10:17:35"
 }

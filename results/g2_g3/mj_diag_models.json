@@ -44,7 +44,8 @@
    "biggan"
   ]
  },
- "note": "G3 yalnız üst sınır (MJ val C seçimine giriyor)",
+ "note": "G3 yalnız üst sınır (MJ val_sel C seçimine giriyor)",
+ "C_threshold_set": "eğitimdeki modellerin val_sel'i (configs/splits/v2_val_sel.csv, §8.26)",
  "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
  "threads": {
   "env": {
@@ -71,5 +72,5 @@
    ]
   ]
  },
- "date": "2026-11-19T17:24:14"
+ "date": "2026-12-04T06:44:57"
 }

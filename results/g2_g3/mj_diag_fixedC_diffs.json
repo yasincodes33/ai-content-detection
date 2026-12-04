@@ -52,6 +52,7 @@
   ]
  },
  "reason": "H'de SD modelinin C'si doymuş val'de 0,133 seçildi; karşılaştırmalar aynı C'de",
+ "threshold_set": "eğitimdeki modellerin val_sel gerçekleri (§8.26)",
  "metric_note": "skor = logit, eşik 0; GA = tabakalı bootstrap %95",
  "threads": {
   "env": {
@@ -78,5 +79,5 @@
    ]
   ]
  },
- "date": "2026-11-19T18:44:38"
+ "date": "2026-12-04T07:28:39"
 }
