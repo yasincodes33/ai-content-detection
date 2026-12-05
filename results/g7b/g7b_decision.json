@@ -1,0 +1,93 @@
+{
+ "beklentiler": [
+  {
+   "no": "1",
+   "metin": "(G) DALL·E 3'te kurtarma farkı (G3+G4 − G3-gen.) anlamlı > 0 (GA alt > 0)",
+   "tuttu": true,
+   "deger": "fark 25.31 [23.73, 27.00]"
+  },
+  {
+   "no": "2",
+   "metin": "(G) MJ v6'daki fark DALL·E 3'tekinden küçük",
+   "tuttu": true,
+   "deger": "MJ v6 12.81, DALL·E 3 25.31"
+  },
+  {
+   "no": "3",
+   "metin": "(G) Resmî test gerçeklerinde götürü %5 ± 1",
+   "tuttu": true,
+   "deger": "5.85"
+  },
+  {
+   "no": "4",
+   "metin": "(G) COCO gerçeklerinde götürü > %5 ve ≤ %10",
+   "tuttu": true,
+   "deger": "8.93"
+  },
+  {
+   "no": "5",
+   "metin": "(G) Bulanıklık σ2 ve WebP 50 gerçeklerinde götürü ≥ %10 (ikisi de)",
+   "tuttu": false,
+   "deger": "bulanıklık 6.78, WebP 50 19.62"
+  },
+  {
+   "no": "6",
+   "metin": "(S) G6 havuzunda kurtarma farkı anlamlı yüksek değil (GA alt ≤ 0)",
+   "tuttu": false,
+   "deger": "fark 13.97 [13.19, 14.77]"
+  },
+  {
+   "no": "7",
+   "metin": "(S) G3-genişletme G6 havuzundaki yanlış alarmların ≥ %50'sini kurtarır",
+   "tuttu": true,
+   "deger": "83.04"
+  },
+  {
+   "no": "8",
+   "metin": "(S) COCOAI 5 havuzunda sahtelerin götürüsü (G3+G4) > %5",
+   "tuttu": true,
+   "deger": "25.52"
+  }
+ ],
+ "karar_kurallari": [
+  {
+   "kural": "KB1",
+   "metin": "G4 bilgi katıyor: DALL·E 3 + MJ v6 ortalama fark ≥ 5 puan, GA alt > 0; ikisinde de fark GA üst ≥ 0",
+   "tuttu": true,
+   "deger": "ortalama 19.06 [17.95, 20.17]; GA üst DALL·E 3 27.00, MJ v6 14.18"
+  },
+  {
+   "kural": "KB2",
+   "metin": "Getiri yeterli: G3+G4 kurtarması (DALL·E 3 + MJ v6 ortalaması) ≥ %25",
+   "tuttu": true,
+   "deger": "67.53"
+  },
+  {
+   "kural": "KB3",
+   "metin": "Götürü taşınıyor: Gerçeklerin belirsiz oranı resmî testte ve COCO'da ≤ %10",
+   "tuttu": true,
+   "deger": "test 5.87, COCO 8.95"
+  },
+  {
+   "kural": "KS1",
+   "metin": "G4 bilgi katıyor: G6 havuzunda fark ≥ 5 puan, GA alt > 0",
+   "tuttu": true,
+   "deger": "fark 13.97 [13.19, 14.77]"
+  },
+  {
+   "kural": "KS2",
+   "metin": "Getiri yeterli: G3+G4'ün G6 havuzundaki kurtarması ≥ %25",
+   "tuttu": true,
+   "deger": "97.00"
+  },
+  {
+   "kural": "KS3",
+   "metin": "Götürü taşınıyor: Sahtelerin belirsiz oranı resmî testte ve COCOAI 5 havuzunda ≤ %10",
+   "tuttu": false,
+   "deger": "test 4.85, COCOAI 5 25.71"
+  }
+ ],
+ "gercek_tarafi_eklenir": true,
+ "sahte_tarafi_eklenir": false,
+ "ana_butce": 0.05
+}
