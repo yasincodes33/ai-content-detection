@@ -1,0 +1,113 @@
+{
+ "bolum": "§8.31 G7-D",
+ "veri": "OpenFake reddit/test parça 0 rev d55c35d7425ae688a161c5026000352e0e91d331; kendi fotoğraflar (betimleyici)",
+ "n": {
+  "of_gercek": 600,
+  "of_yz": 600,
+  "kendi": 58
+ },
+ "beklentiler": [
+  {
+   "no": "1",
+   "beklenti": "Gerçek: Δ1 = K0 − J384 > 0, GA alt sınırı > 0",
+   "degerler": {
+    "d1": {
+     "est": 0.8616879768677617,
+     "lo": 0.7957900702927697,
+     "hi": 0.9276557944034982
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "no": "2",
+   "beklenti": "Gerçek: J1024 − J384 > 0, GA alt sınırı > 0, ve görüntü içi ρ medyanı > 0",
+   "degerler": {
+    "j1024_j384": {
+     "est": 0.747777060288908,
+     "lo": 0.6829659877138745,
+     "hi": 0.8132493649012341
+    },
+    "rho_medyan": {
+     "est": 0.8,
+     "lo": 0.8,
+     "hi": 0.8
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "no": "3",
+   "beklenti": "Gerçek: |K0 − K1| < |Δ1| / 4 (nokta tahminleri)",
+   "degerler": {
+    "k0_k1": {
+     "est": 0.1313301675347154,
+     "lo": 0.09570469355554195,
+     "hi": 0.16633596618734928
+    },
+    "d1": {
+     "est": 0.8616879768677617,
+     "lo": 0.7957900702927697,
+     "hi": 0.9276557944034982
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "no": "4",
+   "beklenti": "Gerçek: K0'da yanlış alarm (sahte bölgesi) > %10",
+   "degerler": {
+    "fa_k0": {
+     "est": 0.32666666666666666,
+     "lo": 0.2866666666666667,
+     "hi": 0.36333333333333334
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "no": "5",
+   "beklenti": "Gerçek: J384'te yanlış alarm ≤ K0'dakinin yarısı",
+   "degerler": {
+    "fa_j384": {
+     "est": 0.2633333333333333,
+     "lo": 0.22833333333333333,
+     "hi": 0.2967083333333333
+    },
+    "fa_k0": {
+     "est": 0.32666666666666666,
+     "lo": 0.2866666666666667,
+     "hi": 0.36333333333333334
+    }
+   },
+   "tuttu": false
+  },
+  {
+   "no": "6",
+   "beklenti": "YZ: Δ1 = K0 − J384 > 0, GA alt sınırı > 0",
+   "degerler": {
+    "d1_yz": {
+     "est": 0.4205482061145383,
+     "lo": 0.3798492942006814,
+     "hi": 0.4662255998750712
+    }
+   },
+   "tuttu": true
+  },
+  {
+   "no": "7",
+   "beklenti": "Gerçek: K0 − C > 0, GA alt sınırı > 0",
+   "degerler": {
+    "k0_c": {
+     "est": -1.6229925149116278,
+     "lo": -2.188374906380978,
+     "hi": -1.0840270538934584
+    }
+   },
+   "tuttu": false
+  }
+ ],
+ "tutan": 5,
+ "yorum_N2": "destekleniyor",
+ "atlatma_riski": true
+}
