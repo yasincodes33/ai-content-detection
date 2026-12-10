@@ -1,6 +1,6 @@
 """Kanıt kartı, şablon açıklama metni ve puan göstergesi (§8.32). torch gerekmez.
 
-Karar (dondurulmuş; §8.27 K1 ve §8.29 KARAR): G3 skoru s, G4 puanı s4 = log P(sahte) − log P(gerçek).
+Karar (§8.27 K1, §8.29 KARAR; t4 bütçesi 10 Aralık'ta %5'ten %2'ye alındı, §8.32): G3 skoru s, G4 puanı s4 = log P(sahte) − log P(gerçek).
   s ≥ b → sahte; a < s < b → emin değilim (sınırda); s ≤ a → gerçek, ama s4 ≥ t4 ise emin değilim (ikinci model şüpheli).
 Olasılık σ(s / T). Kart yalnız piksellerden gelen skorları ve görüntünün boyutunu taşır; metin yalnız karttan kurulur,
 bölge adı ve görsel ayrıntı (el, yüz, gölge …) hiç söylenmez: Katkı haritası geçerlilik testlerini geçemedi (§8.28 KX1–2).
@@ -17,6 +17,7 @@ from src.config import ROOT
 SINIF = ["gerçek", "midjourney", "sd14", "sd15", "wukong", "adm", "glide", "vqdm", "biggan"]     # G4 sınıf sırası
 AILE = {"Midjourney": [1], "Stable Diffusion": [2, 3, 4], "ADM": [5], "GLIDE": [6], "VQDM": [7], "BigGAN": [8]}
 BUYUK_KISA = 1024          # §8.31'in uygunluk şartı: OpenFake gerçekleri kısa kenar ≥ 1.024
+G4_BUTCE = "0.02"          # ikinci model: val_sel gerçeklerinin %2'si (t4 −1,1401, P(sahte) ≥ 0,242; §8.32 KARAR)
 YAKIN = (0.10, 0.90)       # yalnız metnin tonunu değiştirir, kararı değiştirmez
 GOSTERGE = ROOT / "results" / "kart" / "gosterge.json"
 
@@ -24,10 +25,10 @@ UYARI = {
     "K2": "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
     "BUYUK": "Büyük fotoğraflarda sık yanılıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık üçte birine yanlışlıkla "
              "\"sahte\" dedim.",
-    "BUYUK_KARARSIZ": "Büyük fotoğraflarda sık kararsız kalıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık üçte birinde "
-                      "emin olamadım.",
+    "BUYUK_KARARSIZ": "Büyük fotoğraflarda sık kararsız kalıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık dörtte "
+                      "birinde emin olamadım.",
     "SUCLAMA_DEGIL": "Bu bir suçlama değildir.",
-    "SUPHE_ORANI": "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık yirmide birinde).",
+    "SUPHE_ORANI": "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık ellide birinde).",
     "KAPSAM": "Yeni üretken modellerin görüntülerini kaçırabilirim; kısmi düzenleme hakkında bir şey söylemem.",
     "KIRPMA": "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %{pay}) görmedim.",
     "OLASILIK": "Bu bir olasılık tahminidir, kanıt değildir.",
@@ -48,7 +49,7 @@ def esik_yukle(root: Path = ROOT) -> Esik:
     a, b = g["zones"]["0.01"]["a"], g["zones"]["0.01"]["b"]
     if (z["a"], z["b"]) != (a, b):
         raise ValueError("G7 ve G7-B bölge sınırları farklı")
-    return Esik(T=g["T"], a=a, b=b, t4=z["G"]["0.05"]["t4"])
+    return Esik(T=g["T"], a=a, b=b, t4=z["G"][G4_BUTCE]["t4"])
 
 
 def s4_of(L):

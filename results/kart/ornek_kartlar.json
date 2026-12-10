@@ -93,26 +93,26 @@
  },
  {
   "durum": "Gerçek",
-  "path": "VQDM_jpeg96/train/nature/n04596742_18281.jpg",
+  "path": "VQDM_jpeg96/train/nature/n04596742_682.jpg",
   "dogrusu": "gerçek",
   "uretken_model": null,
-  "havuz": 86444,
+  "havuz": 89273,
   "kart": {
    "surum": 1,
    "karar": "gerçek",
    "neden": "g3",
-   "skor": -7.1954,
-   "p_sahte": 0.000845,
+   "skor": -13.5892,
+   "p_sahte": 2e-06,
    "p_metin": "%1'in altında",
    "sinira_yakin": false,
    "g4": {
-    "s4": -6.3481
+    "s4": -12.0286
    },
    "aile": null,
    "goruntu": {
-    "genislik": 500,
-    "yukseklik": 375,
-    "gorulmeyen_pay": 0.25,
+    "genislik": 395,
+    "yukseklik": 500,
+    "gorulmeyen_pay": 0.21,
     "buyuk": false
    },
    "uyarilar": [
@@ -131,32 +131,32 @@
    "uyarilar": [
     "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
     "Yeni üretken modellerin görüntülerini kaçırabilirim; kısmi düzenleme hakkında bir şey söylemem.",
-    "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %25) görmedim.",
+    "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %21) görmedim.",
     "Bu bir olasılık tahminidir, kanıt değildir."
    ]
   }
  },
  {
   "durum": "Emin değilim, ikinci model",
-  "path": "Stable Diffusion V1.4_jpeg96/train/nature/n02088466_377.jpg",
+  "path": "Stable Diffusion V1.4_jpeg96/train/nature/n02074367_346.jpg",
   "dogrusu": "gerçek",
   "uretken_model": null,
-  "havuz": 4626,
+  "havuz": 1797,
   "kart": {
    "surum": 1,
    "karar": "emin değilim",
    "neden": "g4",
-   "skor": -1.6901,
-   "p_sahte": 0.159515,
-   "p_metin": "%16",
-   "sinira_yakin": true,
+   "skor": -3.0681,
+   "p_sahte": 0.046672,
+   "p_metin": "%5",
+   "sinira_yakin": false,
    "g4": {
-    "s4": -0.8946
+    "s4": 1.3083
    },
    "aile": null,
    "goruntu": {
-    "genislik": 500,
-    "yukseklik": 375,
+    "genislik": 100,
+    "yukseklik": 75,
     "gorulmeyen_pay": 0.25,
     "buyuk": false
    },
@@ -172,12 +172,12 @@
    "baslik": "Emin değilim",
    "govde": [
     "Ana model gerçek diyor ama ikinci model şüpheli bir iz buldu.",
-    "Ana modele göre sahte olasılığı %16."
+    "Ana modele göre sahte olasılığı %5."
    ],
    "uyarilar": [
     "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
     "Bu bir suçlama değildir.",
-    "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık yirmide birinde).",
+    "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık ellide birinde).",
     "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %25) görmedim.",
     "Bu bir olasılık tahminidir, kanıt değildir."
    ]

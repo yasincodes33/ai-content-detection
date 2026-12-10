@@ -193,6 +193,7 @@ def test_kanit_karti():
     import xml.etree.ElementTree as ET
     from src.explain.card import UYARI, esik_yukle, gosterge_svg, karar_ver, kart_yap, metin, s4_of, yogunluk, yuzde
     e = esik_yukle()
+    assert abs(e.t4 + 1.1401) < 1e-4 and abs(1 / (1 + np.exp(-e.t4)) - 0.242) < 1e-3      # §8.32 KARAR: %2 bütçe
     assert karar_ver(e.b, -9, e) == ("sahte", "g3") and karar_ver((e.a + e.b) / 2, -9, e) == ("emin değilim", "sinir")
     assert karar_ver(e.a, e.t4 - 1e-6, e) == ("gerçek", "g3") and karar_ver(e.a, e.t4, e) == ("emin değilim", "g4")
     assert karar_ver(5, 50, e) == ("sahte", "g3")                                # ikinci model yalnız gerçek tarafında
