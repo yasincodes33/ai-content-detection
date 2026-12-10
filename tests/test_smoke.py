@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score
 
 MODULES = ["src.config", "src.utils", "src.data.jpeg_info", "src.data.listing", "src.data.fingerprint",
            "src.data.noise", "src.data.splits", "src.eval.metrics", "src.eval.protocols", "src.models.linear",
-           "src.features.degradations", "src.explain.patches"]
+           "src.features.degradations", "src.explain.patches", "src.explain.card"]
 
 
 @pytest.mark.parametrize("name", MODULES)
@@ -186,3 +186,39 @@ def test_xai_patches():
     x = np.zeros((256, 256, 3), np.uint8)
     x[:16, 16:32] = rng.integers(0, 256, (16, 16, 3))                                # yalnız 1 no'lu yama dokulu
     assert lap_energy(x).argmax() == 1 and tiles(x)[1].any() and not tiles(x)[2].any()
+
+
+def test_kanit_karti():
+    import json
+    import xml.etree.ElementTree as ET
+    from src.explain.card import UYARI, esik_yukle, gosterge_svg, karar_ver, kart_yap, metin, s4_of, yogunluk, yuzde
+    e = esik_yukle()
+    assert karar_ver(e.b, -9, e) == ("sahte", "g3") and karar_ver((e.a + e.b) / 2, -9, e) == ("emin değilim", "sinir")
+    assert karar_ver(e.a, e.t4 - 1e-6, e) == ("gerçek", "g3") and karar_ver(e.a, e.t4, e) == ("emin değilim", "g4")
+    assert karar_ver(5, 50, e) == ("sahte", "g3")                                # ikinci model yalnız gerçek tarafında
+    assert [yuzde(v) for v in (0.001, 0.034, 0.97, 0.995)] == ["%1'in altında", "%3", "%97", "%99'un üzerinde"]
+    L = np.zeros(9)
+    assert np.isclose(s4_of(L), np.log(8)) and s4_of(np.tile(L, (3, 1))).shape == (3,)
+    x = np.linspace(-24, 30, 109)
+    ref = {"x": x.tolist(), **{n: yogunluk(np.random.default_rng(0).normal(m, 4, 500), x, 1.0).tolist()
+                               for n, m in (("gercek", -9), ("sahte", 12), ("buyuk_gercek", -1))}}
+    gercekL, supheL = np.r_[9.0, np.zeros(8)], np.r_[0.0, 5, np.zeros(7)]
+    for s, L4, wh, karar, uy in ((9.0, supheL, (1024, 1024), "sahte", "BUYUK"), (1.0, supheL, (500, 375), "sahte", "KIRPMA"),
+                                 (-9.0, gercekL, (500, 375), "gerçek", "KAPSAM"), (-9.0, supheL, (300, 300), "emin değilim", "SUCLAMA_DEGIL"),
+                                 (0.42, gercekL, (300, 300), "emin değilim", "SUCLAMA_DEGIL"),
+                                 (-2.0, supheL, (4000, 3000), "emin değilim", "BUYUK_KARARSIZ")):
+        k = kart_yap(s, L4, wh, e)
+        assert json.loads(json.dumps(k)) == k and k["karar"] == karar
+        assert {uy, "K2", "OLASILIK"} <= set(k["uyarilar"]) <= set(UYARI)
+        assert ("BUYUK" in k["uyarilar"]) == (karar == "sahte" and min(wh) >= 1024)
+        assert ("BUYUK_KARARSIZ" in k["uyarilar"]) == (karar == "emin değilim" and min(wh) >= 1024)
+        assert ("SUPHE_ORANI" in k["uyarilar"]) == (k["neden"] == "g4" and min(wh) < 1024)
+        m = metin(k)
+        tum = " ".join([m["baslik"], *m["govde"], *m["uyarilar"]]).lower()
+        assert k["p_metin"].lower() in tum and "{" not in tum
+        assert not any(q in tum for q in ("sağ üst", "sol", "yüz ", "gölge", "kesinlikle", "dikkat etti"))    # yer adı, uydurma ayrıntı yok
+        for tema in ("acik", "koyu"):
+            svg = gosterge_svg(k, ref, e, tema)
+            ET.fromstring(svg)
+            assert ("stroke-dasharray=\"5 4\"" in svg) == k["goruntu"]["buyuk"]
+    assert kart_yap(9.0, supheL, (300, 300), e)["aile"]["ad"] == "Midjourney"

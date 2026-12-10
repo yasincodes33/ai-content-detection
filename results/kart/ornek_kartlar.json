@@ -1,0 +1,231 @@
+[
+ {
+  "durum": "Sahte",
+  "path": "ADM_jpeg96/train/ai/228_adm_187.jpg",
+  "dogrusu": "sahte",
+  "uretken_model": "adm",
+  "havuz": 79744,
+  "kart": {
+   "surum": 1,
+   "karar": "sahte",
+   "neden": "g3",
+   "skor": 14.0315,
+   "p_sahte": 0.999999,
+   "p_metin": "%99'un üzerinde",
+   "sinira_yakin": false,
+   "g4": {
+    "s4": 14.8538
+   },
+   "aile": {
+    "ad": "ADM",
+    "pay": 0.9999
+   },
+   "goruntu": {
+    "genislik": 256,
+    "yukseklik": 256,
+    "gorulmeyen_pay": 0.0,
+    "buyuk": false
+   },
+   "uyarilar": [
+    "K2",
+    "OLASILIK"
+   ]
+  },
+  "metin": {
+   "baslik": "Sahte",
+   "govde": [
+    "Bu görüntü büyük olasılıkla yapay zekâ ile üretilmiş.",
+    "Sahte olasılığı %99'un üzerinde.",
+    "Tanıdığım üretken modeller içinde en yakını: ADM. Bu yalnız bir tahmin; tanımadığım bir model de olabilir."
+   ],
+   "uyarilar": [
+    "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
+    "Bu bir olasılık tahminidir, kanıt değildir."
+   ]
+  }
+ },
+ {
+  "durum": "Sahte, büyük görüntü",
+  "path": "Midjourney_jpeg96/train/ai/90_midjourney_89.jpg",
+  "dogrusu": "sahte",
+  "uretken_model": "midjourney",
+  "havuz": 11144,
+  "kart": {
+   "surum": 1,
+   "karar": "sahte",
+   "neden": "g3",
+   "skor": 16.2276,
+   "p_sahte": 1.0,
+   "p_metin": "%99'un üzerinde",
+   "sinira_yakin": false,
+   "g4": {
+    "s4": 17.0387
+   },
+   "aile": {
+    "ad": "Midjourney",
+    "pay": 1.0
+   },
+   "goruntu": {
+    "genislik": 1024,
+    "yukseklik": 1024,
+    "gorulmeyen_pay": 0.0,
+    "buyuk": true
+   },
+   "uyarilar": [
+    "K2",
+    "BUYUK",
+    "OLASILIK"
+   ]
+  },
+  "metin": {
+   "baslik": "Sahte",
+   "govde": [
+    "Bu görüntü büyük olasılıkla yapay zekâ ile üretilmiş.",
+    "Sahte olasılığı %99'un üzerinde.",
+    "Tanıdığım üretken modeller içinde en yakını: Midjourney. Bu yalnız bir tahmin; tanımadığım bir model de olabilir."
+   ],
+   "uyarilar": [
+    "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
+    "Büyük fotoğraflarda sık yanılıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık üçte birine yanlışlıkla \"sahte\" dedim.",
+    "Bu bir olasılık tahminidir, kanıt değildir."
+   ]
+  }
+ },
+ {
+  "durum": "Gerçek",
+  "path": "VQDM_jpeg96/train/nature/n04596742_18281.jpg",
+  "dogrusu": "gerçek",
+  "uretken_model": null,
+  "havuz": 86444,
+  "kart": {
+   "surum": 1,
+   "karar": "gerçek",
+   "neden": "g3",
+   "skor": -7.1954,
+   "p_sahte": 0.000845,
+   "p_metin": "%1'in altında",
+   "sinira_yakin": false,
+   "g4": {
+    "s4": -6.3481
+   },
+   "aile": null,
+   "goruntu": {
+    "genislik": 500,
+    "yukseklik": 375,
+    "gorulmeyen_pay": 0.25,
+    "buyuk": false
+   },
+   "uyarilar": [
+    "K2",
+    "KAPSAM",
+    "KIRPMA",
+    "OLASILIK"
+   ]
+  },
+  "metin": {
+   "baslik": "Gerçek",
+   "govde": [
+    "Yapay zekâ izi bulamadım.",
+    "Sahte olasılığı %1'in altında."
+   ],
+   "uyarilar": [
+    "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
+    "Yeni üretken modellerin görüntülerini kaçırabilirim; kısmi düzenleme hakkında bir şey söylemem.",
+    "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %25) görmedim.",
+    "Bu bir olasılık tahminidir, kanıt değildir."
+   ]
+  }
+ },
+ {
+  "durum": "Emin değilim, ikinci model",
+  "path": "Stable Diffusion V1.4_jpeg96/train/nature/n02088466_377.jpg",
+  "dogrusu": "gerçek",
+  "uretken_model": null,
+  "havuz": 4626,
+  "kart": {
+   "surum": 1,
+   "karar": "emin değilim",
+   "neden": "g4",
+   "skor": -1.6901,
+   "p_sahte": 0.159515,
+   "p_metin": "%16",
+   "sinira_yakin": true,
+   "g4": {
+    "s4": -0.8946
+   },
+   "aile": null,
+   "goruntu": {
+    "genislik": 500,
+    "yukseklik": 375,
+    "gorulmeyen_pay": 0.25,
+    "buyuk": false
+   },
+   "uyarilar": [
+    "K2",
+    "SUCLAMA_DEGIL",
+    "SUPHE_ORANI",
+    "KIRPMA",
+    "OLASILIK"
+   ]
+  },
+  "metin": {
+   "baslik": "Emin değilim",
+   "govde": [
+    "Ana model gerçek diyor ama ikinci model şüpheli bir iz buldu.",
+    "Ana modele göre sahte olasılığı %16."
+   ],
+   "uyarilar": [
+    "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
+    "Bu bir suçlama değildir.",
+    "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık yirmide birinde).",
+    "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %25) görmedim.",
+    "Bu bir olasılık tahminidir, kanıt değildir."
+   ]
+  }
+ },
+ {
+  "durum": "Emin değilim, sınırda",
+  "path": "Glide_jpeg96/train/nature/n04251144_37884.jpg",
+  "dogrusu": "gerçek",
+  "uretken_model": null,
+  "havuz": 41,
+  "kart": {
+   "surum": 1,
+   "karar": "emin değilim",
+   "neden": "sinir",
+   "skor": 0.407,
+   "p_sahte": 0.598737,
+   "p_metin": "%60",
+   "sinira_yakin": true,
+   "g4": {
+    "s4": -0.9156
+   },
+   "aile": null,
+   "goruntu": {
+    "genislik": 500,
+    "yukseklik": 356,
+    "gorulmeyen_pay": 0.288,
+    "buyuk": false
+   },
+   "uyarilar": [
+    "K2",
+    "SUCLAMA_DEGIL",
+    "KIRPMA",
+    "OLASILIK"
+   ]
+  },
+  "metin": {
+   "baslik": "Emin değilim",
+   "govde": [
+    "Puan karar sınırının tam üzerinde; iki yönde de yeterince güçlü bir iz yok.",
+    "Ana modele göre sahte olasılığı %60."
+   ],
+   "uyarilar": [
+    "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
+    "Bu bir suçlama değildir.",
+    "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %29) görmedim.",
+    "Bu bir olasılık tahminidir, kanıt değildir."
+   ]
+  }
+ }
+]
