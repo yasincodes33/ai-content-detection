@@ -1,0 +1,5 @@
+[
+  {"id": "balon", "path": "Midjourney_jpeg96/train/ai/417_midjourney_99.jpg", "dogru": "sahte", "ad": {"tr": "Balon", "en": "Balloon"}},
+  {"id": "gol", "path": "BigGan_jpeg96/train/nature/n09332890_1948.jpg", "dogru": "gerçek", "ad": {"tr": "Göl kenarı", "en": "Lakeside"}},
+  {"id": "kiyi", "path": "Midjourney_jpeg96/train/nature/n09246464_511.jpg", "dogru": "gerçek", "ad": {"tr": "Kıyı", "en": "Coast"}}
+]

@@ -14,7 +14,9 @@ Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOG
   - `features/`  Backbone'lar (`backbones.py`), ön işleme (`preprocess.py`), bozulma görünümleri (`degradations.py`), özellik çıkarımı (`extract.py`)
   - `models/`    Başlık: `linear.py` (`fit_head`, C taraması)
   - `eval/`      Ölçütler ve tablolar (`metrics.py`), genelleme protokolleri (`protocols.py`)
-  - `explain/`, `app/`  Açıklanabilirlik ve web arayüzü (sonraki aşamalar)
+  - `explain/`   Kanıt kartı (`card.py`), iki dilli anlatım (`anlatim.py`), katkı haritası (`patch_map.py`, `patches.py`)
+  - `app/`       Görüntü → kanıt kartı (`analyze.py`); sitenin modele açılan kapısı
+- `realis/`  Web sitesi (ayrıntı: `realis/README.md`)
 - `notebooks/`
   - `01_jpeg96_compression`  Havuzun JPEG Q96'ya sıkıştırılması
   - `02_data_audit`          Veri denetimi ve sıkıştırma boyut analizi
@@ -27,10 +29,14 @@ Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOG
   - `10_selection_protocol`  Katman/havuzlama seçim protokolü (E1 LOGO, E1b çapraz matris, E3 birleşimler)
 - `results/`  Tablolar (`first_lr/`, `selection/`, `noise/`, kök dizindeki veri denetimi tabloları) ve tez figürleri (`figures/`); her tablonun yanında deney kartı (`.json`)
 - `docs/data_card.md`  Veri kartı
-- `tests/`  Duman testleri (`pytest`); her push'ta GitHub Actions ile flake8 sözdizimi kontrolüyle birlikte çalışır (`.github/workflows/ci.yml`, `requirements-ci.txt`; torch ve veri gerektirmez)
+- `tests/`  Duman testleri (`pytest`; site testleri `realis/test_realis.py`, sitenin kendi ortamıyla); her push'ta GitHub Actions ile flake8 sözdizimi kontrolüyle birlikte çalışır (`.github/workflows/ci.yml`, `requirements-ci.txt`; torch ve veri gerektirmez)
 - `features/`, `data/`  Git'e girmez (özellikler: `features/<backbone>/<ön işleme>/<görünüm>/<bölüm>/`)
 
 Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring'ler ve ekran mesajları Türkçedir.
+
+## Web sitesi (Realis)
+`realis/Realis.bat` dosyasına çift tıklanır (ilk kurulum: `realis/README.md`); site kendi penceresinde açılır. Yalnız bu bilgisayardan
+erişilir, yüklenen fotoğraf diske yazılmaz ve internete gönderilmez. Türkçe ve İngilizce; JPG, PNG, WebP ve HEIC. Model ile sayfa arasında REST API var (`/api/v1`).
 
 ## Veri
 İşlenmiş GenImage havuzu repo dışında: `D:/Bitirme Projesi/GenImage/*_jpeg96`

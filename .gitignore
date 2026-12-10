@@ -25,3 +25,6 @@ configs/splits/v2_g2.csv
 
 # Val düzeltmesi öncesi sonuçların yerel arşivi (§8.26)
 /results/_arsiv_eski_val/
+
+# Sitenin kendi Python ortamı
+.venv/

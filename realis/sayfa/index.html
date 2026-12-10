@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realis</title>
+<meta name="theme-color" content="#0b1f4b">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/simge-192.png">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/tema.js"></script>
+<script src="/static/site.js" defer></script>
+</head>
+<body>
+<a class="atla" id="atla" href="#icerik" data-t="atla"></a>
+<div class="desk"><div class="wrap">
+  <header class="bar">
+    <a class="logo" id="logo" href="#ana"><img src="/static/logo.svg" width="38" height="38" alt=""><span>Realis<small data-t="etiket"></small></span></a>
+    <nav id="nav"><a href="#ana"></a><a href="#nasil"></a><a href="#dogruluk"></a><a href="#sorular"></a><a href="#hakkinda"></a></nav>
+    <button type="button" class="tema" id="tema"></button>
+    <span class="seg" id="dil" role="group" aria-label="Dil / Language"><button type="button" data-d="tr" lang="tr" title="Türkçe">TR</button><button type="button" data-d="en" lang="en" title="English">EN</button></span>
+  </header>
+  <div id="app" data-s="start" tabindex="-1">
+    <div class="intro">
+      <div class="hi">
+        <h1 data-t="slogan"></h1>
+        <p class="l" data-t="giris"></p>
+        <span class="seg tur" id="tur" role="group"><button type="button" data-m="foto"></button><button type="button" data-m="video"><span></span><small></small></button></span>
+        <button class="drop" id="drop" type="button">
+          <svg id="dic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5"/><circle cx="17" cy="20" r="3.5"/><path d="M7 35l11-10 8 7 6-6 9 8"/></svg>
+          <span id="d1"></span><i data-t="sec"></i><em id="d2"></em>
+        </button>
+        <input type="file" id="dosya" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+      <div id="ornekler" hidden><p class="lead" data-t="ornek"></p><div class="pick" id="pick"></div></div>
+    </div>
+    <div class="work">
+      <div class="left">
+        <div class="photo" id="photo"><img id="pic" alt=""><div class="sq"><div class="cells"></div><div class="beam"></div></div></div>
+        <div class="prog"><div class="steps" id="steps"><i></i><i></i><i></i></div>
+          <div class="say"><b id="say" role="status"></b><button type="button" id="skip" data-t="gec"></button></div></div>
+      </div>
+      <div class="panel" id="panel" tabindex="-1" role="region" aria-labelledby="t">
+        <div class="ans"><span class="ic" id="ic"></span><div class="in i1"><h2 id="t"></h2><p id="sub"></p></div></div>
+        <div class="in i2"><div class="ptr" id="ptr" aria-hidden="true"></div><div class="strip" id="strip" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <div class="blk in i3"><h3 data-t="guven"></h3><p id="g"></p><div class="dots" id="dots" role="img"></div><p class="key" id="key"></p></div>
+        <details class="in i4" id="ayr"><summary data-t="ayrinti"></summary><dl id="dl"></dl><div id="curve"></div></details>
+      </div>
+      <div class="side"><div class="in i5"><h3 data-t="simdi"></h3><p id="tip"></p><p class="asil" id="asil"></p></div><button class="again in i6" type="button" id="again" data-t="baska"></button><button class="again ikinci in i7" type="button" id="indir" data-t="indir"></button></div>
+    </div>
+  </div>
+  <div class="title" id="title" tabindex="-1" hidden><h1 id="pt"></h1><p id="pp"></p></div>
+</div></div>
+<main><div data-page="ana"></div><div data-page="nasil" hidden></div><div data-page="dogruluk" hidden></div><div data-page="sorular" hidden></div><div data-page="hakkinda" hidden></div><div data-page="gizlilik" hidden></div></main>
+<footer><div class="wrap"><span data-t="alt"></span><span><a href="#sorular" id="f1"></a><a href="#hakkinda" id="f2"></a><a href="#gizlilik" id="f3"></a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Realis API", "version": "1.0.0",
+    "description": "Detects AI-generated images. Stateless: no image or result is stored. Only reachable from this computer. Every POST needs the header X-Realis: 1."},
+  "servers": [{"url": "http://127.0.0.1:8765"}],
+  "paths": {
+    "/api/v1/health": {"get": {"summary": "Is the model ready?", "responses": {"200": {"$ref": "#/components/responses/Json"}}}},
+    "/api/v1/analyses": {"post": {"summary": "Analyse an image", "parameters": [{"$ref": "#/components/parameters/Realis"}],
+      "requestBody": {"$ref": "#/components/requestBodies/Image"},
+      "responses": {"200": {"$ref": "#/components/responses/Analysis"}, "413": {"$ref": "#/components/responses/Error"}, "415": {"$ref": "#/components/responses/Error"}, "422": {"$ref": "#/components/responses/Error"}, "429": {"$ref": "#/components/responses/Error"}, "503": {"$ref": "#/components/responses/Error"}}}},
+    "/api/v1/previews": {"post": {"summary": "JPEG preview of an image (for HEIC)", "parameters": [{"$ref": "#/components/parameters/Realis"}],
+      "requestBody": {"$ref": "#/components/requestBodies/Image"},
+      "responses": {"200": {"description": "JPEG, at most 1600 pixels", "content": {"image/jpeg": {}}}, "415": {"$ref": "#/components/responses/Error"}}}},
+    "/api/v1/samples": {"get": {"summary": "List the sample images", "responses": {"200": {"$ref": "#/components/responses/Json"}}}},
+    "/api/v1/samples/{id}/image": {"get": {"summary": "A sample image", "parameters": [{"$ref": "#/components/parameters/Id"}], "responses": {"200": {"description": "The image", "content": {"image/*": {}}}, "404": {"$ref": "#/components/responses/Error"}}}},
+    "/api/v1/samples/{id}/analyses": {"post": {"summary": "Analyse a sample image", "parameters": [{"$ref": "#/components/parameters/Id"}, {"$ref": "#/components/parameters/Realis"}], "responses": {"200": {"$ref": "#/components/responses/Analysis"}, "404": {"$ref": "#/components/responses/Error"}}}},
+    "/api/v1/score-distribution": {"get": {"summary": "Score distributions of known real and AI images", "responses": {"200": {"$ref": "#/components/responses/Json"}}}},
+    "/api/v1/openapi.json": {"get": {"summary": "This document", "responses": {"200": {"$ref": "#/components/responses/Json"}}}}
+  },
+  "components": {
+    "parameters": {
+      "Id": {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}},
+      "Realis": {"name": "X-Realis", "in": "header", "required": true, "schema": {"const": "1"}}
+    },
+    "requestBodies": {"Image": {"required": true, "description": "The image file itself, up to 20 MB", "content": {"image/jpeg": {}, "image/png": {}, "image/webp": {}, "image/heic": {}, "application/octet-stream": {}}}},
+    "responses": {
+      "Json": {"description": "OK", "content": {"application/json": {}}},
+      "Analysis": {"description": "The evidence card (kart) and its explanation in Turkish (metin) and English (metin_en)",
+        "content": {"application/json": {"schema": {"type": "object", "required": ["kart", "metin", "metin_en"], "properties": {
+          "kart": {"type": "object", "properties": {"karar": {"enum": ["gerçek", "emin değilim", "sahte"]}, "p_sahte": {"type": "number", "minimum": 0, "maximum": 1}, "skor": {"type": "number"}}},
+          "metin": {"type": "object"}, "metin_en": {"type": "object"}}}}}},
+      "Error": {"description": "RFC 9457 problem details", "content": {"application/problem+json": {"schema": {"type": "object", "properties": {
+        "title": {"type": "string"}, "status": {"type": "integer"},
+        "code": {"enum": ["bos", "istek", "yasak", "buyuk", "bicim", "bozuk", "piksel", "kucuk", "mesgul", "model"]}}}}}}
+    }
+  }
+}

@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from src.config import ROOT
+from src.explain.anlatim import metin, yuzde  # noqa: F401
 
 SINIF = ["gerçek", "midjourney", "sd14", "sd15", "wukong", "adm", "glide", "vqdm", "biggan"]     # G4 sınıf sırası
 AILE = {"Midjourney": [1], "Stable Diffusion": [2, 3, 4], "ADM": [5], "GLIDE": [6], "VQDM": [7], "BigGAN": [8]}
@@ -21,18 +22,10 @@ G4_BUTCE = "0.02"          # ikinci model: val_sel gerçeklerinin %2'si (t4 −1
 YAKIN = (0.10, 0.90)       # yalnız metnin tonunu değiştirir, kararı değiştirmez
 GOSTERGE = ROOT / "results" / "kart" / "gosterge.json"
 
-UYARI = {
-    "K2": "Bu yüzde eğitimde görülen üreticilere göre; yeni üreticilerde fazla emin olabilir.",
-    "BUYUK": "Büyük fotoğraflarda sık yanılıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık üçte birine yanlışlıkla "
-             "\"sahte\" dedim.",
-    "BUYUK_KARARSIZ": "Büyük fotoğraflarda sık kararsız kalıyorum: Denediğim 600 gerçek fotoğrafın yaklaşık dörtte "
-                      "birinde emin olamadım.",
-    "SUCLAMA_DEGIL": "Bu bir suçlama değildir.",
-    "SUPHE_ORANI": "İkinci model gerçek fotoğraflardan da bazen şüphelenir (bilinen gerçeklerin yaklaşık ellide birinde).",
-    "KAPSAM": "Yeni üretken modellerin görüntülerini kaçırabilirim; kısmi düzenleme hakkında bir şey söylemem.",
-    "KIRPMA": "Yalnız ortadaki kare bölüme baktım; kenarlarda kalan kısmı (yaklaşık %{pay}) görmedim.",
-    "OLASILIK": "Bu bir olasılık tahminidir, kanıt değildir.",
-}
+# Uyarı kodları (kartta durur; cümleler src/explain/anlatim.py'de): K2 olasılık yeni üretken modellerde fazla emin olabilir,
+# BUYUK / BUYUK_KARARSIZ büyük görüntüde hata oranı, SUCLAMA_DEGIL, SUPHE_ORANI ikinci model gerçeklerden de şüphelenir,
+# KAPSAM yeni üretken modeller ve kısmi düzenleme, KIRPMA yalnız merkez kare görüldü, OLASILIK tahmindir.
+UYARI = ("K2", "BUYUK", "BUYUK_KARARSIZ", "SUCLAMA_DEGIL", "SUPHE_ORANI", "KAPSAM", "KIRPMA", "OLASILIK")
 
 
 @dataclass(frozen=True)
@@ -68,16 +61,9 @@ def karar_ver(s: float, s4: float, e: Esik) -> tuple[str, str]:
     return ("emin değilim", "g4") if s4 >= e.t4 else ("gerçek", "g3")
 
 
-def yuzde(p: float) -> str:
-    if p >= 0.99:
-        return "%99'un üzerinde"
-    if p < 0.01:
-        return "%1'in altında"
-    return f"%{round(100 * p)}"
-
-
-def kart_yap(s: float, L4, boyut: tuple[int, int], e: Esik) -> dict:
-    """s: G3 skoru; L4: G4 lojitleri [9]; boyut: (genişlik, yükseklik) → JSON'a yazılabilir kanıt kartı."""
+def kart_yap(s: float, L4, boyut: tuple[int, int], e: Esik, bicim: str | None = None) -> dict:
+    """s: G3 skoru; L4: G4 lojitleri [9]; boyut: (genişlik, yükseklik); bicim: yüklenen dosyanın biçimi (yalnız uyarı
+    için, kararı etkilemez) → JSON'a yazılabilir kanıt kartı."""
     L4 = np.asarray(L4, np.float64)
     s, s4, (w, h) = float(s), float(s4_of(L4)), boyut
     karar, neden = karar_ver(s, s4, e)
@@ -92,6 +78,8 @@ def kart_yap(s: float, L4, boyut: tuple[int, int], e: Esik) -> dict:
         q /= q.sum()
         ad = max(AILE, key=lambda n: q[[i - 1 for i in AILE[n]]].sum())
         k["aile"] = {"ad": ad, "pay": round(float(q[[i - 1 for i in AILE[ad]]].sum()), 4)}
+    if bicim:
+        k["goruntu"]["bicim"] = bicim
     u = ["K2"]                                                      # yüzde gösterilen her kartta (§8.27 K2)
     if karar == "sahte" and k["goruntu"]["buyuk"]:
         u.append("BUYUK")
@@ -107,29 +95,6 @@ def kart_yap(s: float, L4, boyut: tuple[int, int], e: Esik) -> dict:
         u.append("KIRPMA")
     k["uyarilar"] = u + ["OLASILIK"]
     return k
-
-
-def metin(k: dict) -> dict:
-    """Kart → {"baslik", "govde": [cümle], "uyarilar": [cümle]}. Yalnız karttaki bilgi; hiçbir şey uydurulmaz."""
-    yakin = k["sinira_yakin"]
-    if k["karar"] == "sahte":
-        bas = "Sahte"
-        g = ["Bu görüntü yapay zekâ ile üretilmiş olabilir, ama puan karar sınırına yakın." if yakin
-             else "Bu görüntü büyük olasılıkla yapay zekâ ile üretilmiş."]
-        g.append(f"Sahte olasılığı {k['p_metin']}.")
-        g.append(f"Tanıdığım üretken modeller içinde en yakını: {k['aile']['ad']}. Bu yalnız bir tahmin; tanımadığım bir "
-                 "model de olabilir.")
-    elif k["karar"] == "gerçek":
-        bas = "Gerçek"
-        g = ["Belirgin bir yapay zekâ izi bulamadım, ama puan karar sınırına yakın." if yakin
-             else "Yapay zekâ izi bulamadım.", f"Sahte olasılığı {k['p_metin']}."]
-    else:
-        bas = "Emin değilim"
-        g = ["Ana model gerçek diyor ama ikinci model şüpheli bir iz buldu." if k["neden"] == "g4"
-             else "Puan karar sınırının tam üzerinde; iki yönde de yeterince güçlü bir iz yok."]
-        g.append(f"Ana modele göre sahte olasılığı {k['p_metin']}.")
-    pay = round(100 * k["goruntu"]["gorulmeyen_pay"])
-    return {"baslik": bas, "govde": g, "uyarilar": [UYARI[u].replace("{pay}", str(pay)) for u in k["uyarilar"]]}
 
 
 # ---------- puan göstergesi ----------

@@ -13,7 +13,4 @@ datasets
 grad-cam
 umap-learn
 matplotlib
-fastapi
-uvicorn[standard]
-python-multipart
-streamlit
+# Web sitesinin paketleri ayrı: realis/requirements.txt

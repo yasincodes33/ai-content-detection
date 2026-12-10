@@ -35,8 +35,8 @@ class Analiz:
         v = np.concatenate([f[k][0].float().cpu().numpy() for k in KEYS]).astype(np.float64)
         return float(v @ self.w + self.b), ((v - self.mean4) / self.scale4) @ self.W4.T + self.b4
 
-    def __call__(self, img: Image.Image) -> dict:
-        """{"kart": …, "metin": …}"""
+    def __call__(self, img: Image.Image, bicim: str | None = None) -> dict:
+        """{"kart": …, "metin": Türkçe metin, "metin_en": İngilizce metin}"""
         s, L4 = self.skorla(img)
-        k = kart_yap(s, L4, img.size, self.esik)
-        return {"kart": k, "metin": metin(k)}
+        k = kart_yap(s, L4, img.size, self.esik, bicim)
+        return {"kart": k, "metin": metin(k), "metin_en": metin(k, "en")}

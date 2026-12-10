@@ -1,4 +1,4 @@
-# CI için hafif bağımlılıklar (torch ve transformers yok); sürümler yerel ortamla aynı
+# CI için hafif bağımlılıklar (torch ve transformers yok); sürümler yerel ortamla aynı. Site: realis/requirements.txt
 numpy==1.26.4
 pandas==2.2.2
 scipy==1.13.1

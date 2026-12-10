@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score
 
 MODULES = ["src.config", "src.utils", "src.data.jpeg_info", "src.data.listing", "src.data.fingerprint",
            "src.data.noise", "src.data.splits", "src.eval.metrics", "src.eval.protocols", "src.models.linear",
-           "src.features.degradations", "src.explain.patches", "src.explain.card"]
+           "src.features.degradations", "src.explain.patches", "src.explain.card", "src.explain.anlatim"]
 
 
 @pytest.mark.parametrize("name", MODULES)
@@ -215,7 +215,7 @@ def test_kanit_karti():
         assert ("BUYUK_KARARSIZ" in k["uyarilar"]) == (karar == "emin değilim" and min(wh) >= 1024)
         assert ("SUPHE_ORANI" in k["uyarilar"]) == (k["neden"] == "g4" and min(wh) < 1024)
         m = metin(k)
-        tum = " ".join([m["baslik"], *m["govde"], *m["uyarilar"]]).lower()
+        tum = " ".join([m["baslik"], *m["govde"], *m["uyarilar"], *(x for a in m["ayrinti"] for x in a)]).lower()
         assert k["p_metin"].lower() in tum and "{" not in tum
         assert not any(q in tum for q in ("sağ üst", "sol", "yüz ", "gölge", "kesinlikle", "dikkat etti"))    # yer adı, uydurma ayrıntı yok
         for tema in ("acik", "koyu"):
