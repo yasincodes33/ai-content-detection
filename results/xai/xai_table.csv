@@ -1,0 +1,126 @@
+test,butce,sira,olcu,est,lo,hi
+1,10,harita,dS,1.0103,0.953559,1.06333
+1,10,rastgele,dS,0.693186,0.654704,0.72878
+1,10,rastgele,harita_eksi,0.317112,0.278434,0.357032
+1,10,merkez,dS,0.631659,0.581325,0.682146
+1,10,merkez,harita_eksi,0.378639,0.323985,0.433164
+1,10,doku,dS,1.17534,1.1182,1.23329
+1,10,doku,harita_eksi,-0.165041,-0.217712,-0.109909
+1,10,ters,dS,0.446633,0.403632,0.489249
+1,10,ters,harita_eksi,0.563665,0.510315,0.614723
+1,10,fark,dS,1.22255,1.16333,1.28051
+1,10,fark,harita_eksi,-0.212247,-0.266428,-0.156528
+1,10,ortme,dS,1.04216,0.945822,1.14923
+1,10,ortme,harita_eksi,-0.114879,-0.210303,-0.0170739
+1,20,harita,dS,1.74422,1.66156,1.81562
+1,20,rastgele,dS,1.34773,1.27909,1.40664
+1,20,rastgele,harita_eksi,0.396488,0.350604,0.4439
+1,20,merkez,dS,1.22789,1.15574,1.30498
+1,20,merkez,harita_eksi,0.516331,0.444214,0.584889
+1,20,doku,dS,1.99471,1.91088,2.07786
+1,20,doku,harita_eksi,-0.250482,-0.319052,-0.180757
+1,20,ters,dS,0.940822,0.872056,1.00141
+1,20,ters,harita_eksi,0.803401,0.732161,0.873206
+1,20,fark,dS,2.04258,1.96377,2.12317
+1,20,fark,harita_eksi,-0.29836,-0.364562,-0.230246
+1,20,ortme,dS,1.74727,1.6115,1.88069
+1,20,ortme,harita_eksi,-0.0659293,-0.185727,0.063924
+1,50,harita,dS,3.52505,3.38847,3.65345
+1,50,rastgele,dS,3.14254,3.01533,3.26172
+1,50,rastgele,harita_eksi,0.382501,0.334476,0.428726
+1,50,merkez,dS,2.91552,2.79051,3.03395
+1,50,merkez,harita_eksi,0.609528,0.536879,0.680179
+1,50,doku,dS,3.82347,3.69015,3.96045
+1,50,doku,harita_eksi,-0.298423,-0.365993,-0.23302
+1,50,ters,dS,2.56959,2.44566,2.68271
+1,50,ters,harita_eksi,0.955456,0.872243,1.04288
+1,50,fark,dS,3.84564,3.71307,3.98014
+1,50,fark,harita_eksi,-0.320591,-0.387123,-0.254994
+1,50,ortme,dS,3.25295,3.0331,3.49469
+1,50,ortme,harita_eksi,0.122572,-0.0160611,0.270304
+2,128,R icine F,auc,0.444143,0.43737,0.45036
+2,128,R icine F,auc_R,0.419319,0.412656,0.425189
+2,128,R icine F,isabet,0.152439,0.131098,0.174822
+2,128,R icine F,isabet_R,0.115854,0.0965193,0.135163
+2,128,R icine F,auc_ters,0.600545,0.594287,0.607021
+2,128,R icine F,ds,1.29632,1.23912,1.35479
+2,128,R icine F,icerde,2.34227,2.20499,2.46109
+2,128,R icine F,disarida,0.947666,0.900834,0.995824
+2,128,R icine F,fark,0.0248246,0.0225183,0.0269774
+2,128,R icine F,auc_L18,0.511387,0.504984,0.517461
+2,128,R icine F,auc_L23,0.370252,0.362418,0.378027
+2,128,R icine F,auc_L24,0.522351,0.514254,0.530773
+2,64,R icine F,auc,0.480443,0.469891,0.489245
+2,64,R icine F,auc_R,0.465343,0.455267,0.474255
+2,64,R icine F,isabet,0.0355691,0.023374,0.0477642
+2,64,R icine F,isabet_R,0.0345528,0.0223577,0.0477642
+2,64,R icine F,auc_ters,0.553165,0.54421,0.563139
+2,64,R icine F,ds,0.319099,0.293726,0.342861
+2,64,R icine F,icerde,1.09878,0.903751,1.2797
+2,64,R icine F,disarida,0.26712,0.244995,0.289621
+2,64,R icine F,fark,0.0151002,0.0111959,0.01866
+2,64,R icine F,auc_L18,0.49998,0.491151,0.508928
+2,64,R icine F,auc_L23,0.451983,0.441416,0.463088
+2,64,R icine F,auc_L24,0.524362,0.512603,0.535258
+3,,R-F,spearman_medyan,0.824017,0.817769,0.828665
+4,,karisik,mutlak_spearman_medyan,0.102307,0.0999289,0.105023
+V_maske,20,harita,dS,-8.40431,-8.9214,-7.81917
+V_maske,20,rastgele,dS,-10.1103,-10.6302,-9.52466
+V_maske,20,rastgele,harita_eksi,1.70594,1.47795,1.92501
+V_maske,20,merkez,dS,-9.41867,-9.97669,-8.79347
+V_maske,20,merkez,harita_eksi,1.01436,0.611441,1.40935
+V_maske,20,doku,dS,-8.29405,-8.85875,-7.59172
+V_maske,20,doku,harita_eksi,-0.110263,-0.555346,0.342923
+V_bulanik,20,harita,dS,4.59702,4.31034,4.92041
+V_bulanik,20,rastgele,dS,3.86525,3.58883,4.14623
+V_bulanik,20,rastgele,harita_eksi,0.731775,0.55853,0.922062
+V_bulanik,20,merkez,dS,4.01964,3.69593,4.33499
+V_bulanik,20,merkez,harita_eksi,0.577386,0.277065,0.911557
+V_bulanik,20,doku,dS,4.11944,3.77971,4.494
+V_bulanik,20,doku,harita_eksi,0.477583,0.199373,0.767814
+teshis_of,,hepsi,doku,-0.0950808,-0.114556,-0.0699848
+teshis_of,,hepsi,kontrast,-0.100196,-0.121045,-0.0836876
+teshis_of,,hepsi,parlaklik,0.0411411,0.018089,0.0636566
+teshis_of,,hepsi,duz_eksi_doku,4.20063,3.49864,5.07899
+teshis_of,,hepsi,doku_ort,2.28621,2.19414,2.36161
+teshis_of,,yanlış alarm,doku,-0.104694,-0.144809,-0.0622032
+teshis_of,,yanlış alarm,kontrast,-0.111538,-0.137831,-0.0824145
+teshis_of,,yanlış alarm,parlaklik,0.0357075,0.00497897,0.0877253
+teshis_of,,yanlış alarm,duz_eksi_doku,4.10261,2.86642,5.69897
+teshis_of,,yanlış alarm,doku_ort,2.18769,1.85506,2.31
+teshis_of,,doğru,doku,-0.0909032,-0.115676,-0.0631795
+teshis_of,,doğru,kontrast,-0.0949953,-0.116486,-0.0717556
+teshis_of,,doğru,parlaklik,0.0421707,0.0112915,0.0673517
+teshis_of,,doğru,duz_eksi_doku,4.37017,3.47579,5.16719
+teshis_of,,doğru,doku_ort,2.32103,2.22885,2.43204
+teshis_of,,arasi,doku,-0.0713974,-0.143796,0.0104884
+teshis_of,,arasi,kontrast,-0.00861975,-0.0821394,0.0751284
+teshis_kendi,,hepsi,doku,-0.0105505,-0.0644098,0.0448966
+teshis_kendi,,hepsi,kontrast,-0.0994435,-0.136623,-0.0452836
+teshis_kendi,,hepsi,parlaklik,0.100595,0.0519176,0.154669
+teshis_kendi,,hepsi,duz_eksi_doku,0.476138,-2.71286,4.17924
+teshis_kendi,,hepsi,doku_ort,3.16685,2.91089,3.31018
+teshis_kendi,,yanlış alarm,doku,-0.041444,-0.144121,0.0497089
+teshis_kendi,,yanlış alarm,kontrast,-0.10333,-0.180776,0.17939
+teshis_kendi,,yanlış alarm,parlaklik,0.087839,-0.0435776,0.275884
+teshis_kendi,,yanlış alarm,duz_eksi_doku,4.13756,-2.29144,5.75821
+teshis_kendi,,yanlış alarm,doku_ort,2.43261,2.12438,2.72486
+teshis_kendi,,doğru,doku,-0.00295477,-0.0767181,0.0677272
+teshis_kendi,,doğru,kontrast,-0.0841332,-0.144024,-0.036357
+teshis_kendi,,doğru,parlaklik,0.127093,0.0519176,0.157817
+teshis_kendi,,doğru,duz_eksi_doku,0.404228,-3.48646,4.22091
+teshis_kendi,,doğru,doku_ort,3.26138,2.96806,3.3256
+teshis_kendi,,arasi,doku,-0.499462,-0.703837,-0.240571
+teshis_kendi,,arasi,kontrast,-0.381894,-0.575549,-0.145323
+teshis_val,,hepsi,doku,-0.0609146,-0.0791835,-0.0328467
+teshis_val,,hepsi,kontrast,-0.0716223,-0.0849544,-0.0545297
+teshis_val,,hepsi,parlaklik,0.094123,0.0721414,0.110564
+teshis_val,,hepsi,duz_eksi_doku,2.42848,1.61241,3.24468
+teshis_val,,hepsi,doku_ort,2.5801,2.44648,2.66297
+teshis_val,,doğru,doku,-0.0611871,-0.0791835,-0.035288
+teshis_val,,doğru,kontrast,-0.072231,-0.085436,-0.0579029
+teshis_val,,doğru,parlaklik,0.0937436,0.071129,0.108947
+teshis_val,,doğru,duz_eksi_doku,2.44201,1.74699,3.21528
+teshis_val,,doğru,doku_ort,2.57907,2.42093,2.66001
+teshis_val,,arasi,doku,-0.0532888,-0.156336,0.0418067
+teshis_val,,arasi,kontrast,0.0271057,-0.0763034,0.122342

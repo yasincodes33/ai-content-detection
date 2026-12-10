@@ -13,7 +13,7 @@ from sklearn.metrics import roc_auc_score
 
 MODULES = ["src.config", "src.utils", "src.data.jpeg_info", "src.data.listing", "src.data.fingerprint",
            "src.data.noise", "src.data.splits", "src.eval.metrics", "src.eval.protocols", "src.models.linear",
-           "src.features.degradations"]
+           "src.features.degradations", "src.explain.patches"]
 
 
 @pytest.mark.parametrize("name", MODULES)
@@ -167,3 +167,22 @@ def test_t2_color_match():
     for b in (2, 4, 8, 16):
         assert same_colors(block_assign(f, r, b), r, b)                             # her blokta tam renk kümesi aynı
     assert (block_assign(f, r, 1) == r).all()                                       # blok 1 = gerçeğin kendisi
+
+
+def test_xai_patches():
+    from src.explain.patches import (NP, auc_rows, block_mask, center_order, lap_energy, occlusion_masks, order_desc,
+                                     spearman_rows, tiles, to_pixels, top_mask)
+    rng = np.random.default_rng(6)
+    v = rng.normal(size=(4, NP))
+    m = np.stack([block_mask(r, c, 8) for r, c in ((0, 0), (8, 8), (3, 5), (8, 0))])
+    assert np.allclose(auc_rows(v, m), [roc_auc_score(m[i], v[i]) for i in range(4)])
+    assert np.allclose(spearman_rows(v, v), 1) and np.allclose(spearman_rows(v, -v), -1)
+    assert top_mask(order_desc(v[0]), 51).sum() == 51 and v[0][top_mask(order_desc(v[0]), 1)] == v[0].max()
+    assert set(center_order()[:4]) == {7 * 16 + 7, 7 * 16 + 8, 8 * 16 + 7, 8 * 16 + 8}
+    o = occlusion_masks(8)
+    assert o.shape == (64, NP) and (o.sum(0) == 1).all() and (o.sum(1) == 4).all()
+    px = to_pixels(block_mask(3, 5, 4))
+    assert px.shape == (256, 256) and px[48:112, 80:144].all() and px.sum() == 64 * 64
+    x = np.zeros((256, 256, 3), np.uint8)
+    x[:16, 16:32] = rng.integers(0, 256, (16, 16, 3))                                # yalnız 1 no'lu yama dokulu
+    assert lap_energy(x).argmax() == 1 and tiles(x)[1].any() and not tiles(x)[2].any()

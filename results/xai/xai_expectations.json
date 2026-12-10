@@ -1,0 +1,69 @@
+{
+ "bolum": "8.28",
+ "M": 38.41943476437067,
+ "tau": 0.42494750991463404,
+ "testler": {
+  "1": false,
+  "2": false,
+  "3": false,
+  "4": true
+ },
+ "beklentiler": [
+  {
+   "no": 1,
+   "beklenti": "Test 1 geçer",
+   "tuttu": false,
+   "deger": "harita − rastgele 0,40 [0,35; 0,44]; harita − merkez 0,52 [0,44; 0,58]; harita − doku -0,25 [-0,32; -0,18]"
+  },
+  {
+   "no": 2,
+   "beklenti": "Haritanın ortalama ΔS'i (%20) rastgelenin en az 1,5 katı",
+   "tuttu": false,
+   "deger": "1,29 kat"
+  },
+  {
+   "no": 3,
+   "beklenti": "Test 2'nin ortalama AUC'si (128 × 128) 0,65–0,80",
+   "tuttu": false,
+   "deger": "0,444 [0,437; 0,450]"
+  },
+  {
+   "no": 4,
+   "beklenti": "Test 3 kalır (medyan Spearman ≥ 0,70)",
+   "tuttu": true,
+   "deger": "0,824 [0,818; 0,829]"
+  },
+  {
+   "no": 5,
+   "beklenti": "Test 4 geçer",
+   "tuttu": true,
+   "deger": "0,102 [0,100; 0,105]"
+  },
+  {
+   "no": 6,
+   "beklenti": "V'de iki dolguda da harita − rastgele GA alt sınırı > 0",
+   "tuttu": true,
+   "deger": "yamanın girdisi sıfır 1,71 [1,48; 1,93]; bulanık (σ 8) 0,73 [0,56; 0,92]"
+  },
+  {
+   "no": 7,
+   "beklenti": "OpenFake gerçeklerinde görüntü içi Spearman(ℓ, ince doku) medyanının GA üst sınırı < 0",
+   "tuttu": true,
+   "deger": "-0,10 [-0,11; -0,07]"
+  }
+ ],
+ "kurallar": {
+  "KX1": {
+   "harita_web": false,
+   "gerekce": "Test 1 kaldı, Test 4 geçti"
+  },
+  "KX2": {
+   "yer_adi_metinde": false,
+   "gerekce": "Test 2 kaldı"
+  },
+  "KX3": {
+   "icerik_cumlesi": true,
+   "gerekce": "Test 3 kaldı"
+  }
+ }
+}
