@@ -1,0 +1,387 @@
+{
+ "old_reader": "provenance.py",
+ "label_files": {
+  "Designer_capilot.png": {
+   "old": "ai | c2pa | Microsoft Designer 2.0",
+   "new": "ai | c2pa | Microsoft Designer 2.0",
+   "same": true
+  },
+  "Gece Sessizliğinde Sokak Manzarası_chatqpt.png": {
+   "old": "ai | c2pa | ChatGPT gpt-image",
+   "new": "ai | c2pa | ChatGPT gpt-image",
+   "same": true
+  },
+  "Gemini_Generated_Image_aec4araec4araec4.jpeg": {
+   "old": "ai | c2pa | None",
+   "new": "ai | c2pa | None",
+   "same": true
+  }
+ },
+ "openfake_train0": {
+  "images": 3985,
+  "kinds": {
+   "fake / new / ai": 121,
+   "fake / new / invalid": 36,
+   "fake / new / none": 1796,
+   "fake / new / remote": 1,
+   "fake / old / ai": 73,
+   "fake / old / invalid": 36,
+   "fake / old / none": 1844,
+   "fake / old / remote": 1,
+   "real / new / none": 2031,
+   "real / old / none": 2031
+  },
+  "labelled": {
+   "fake / amateur-photography-v5-final / ai | metadata | Stable Diffusion WebUI": 3,
+   "fake / amateur-photography-v6 / ai | metadata | Civitai": 2,
+   "fake / amateur-photography-v6 / ai | metadata | Stable Diffusion WebUI": 1,
+   "fake / anima-preview / ai | metadata | ComfyUI": 3,
+   "fake / anima-preview / ai | metadata | Stable Diffusion WebUI": 1,
+   "fake / anima-preview / ai | metadata | SwarmUI": 1,
+   "fake / anima-preview2 / ai | metadata | ComfyUI": 2,
+   "fake / cyberrealistic-pony-v14.1 / ai | metadata | Civitai": 4,
+   "fake / cyberrealistic-pony-v15.0 / ai | metadata | Civitai": 2,
+   "fake / cyberrealistic-pony-v15.0 / ai | metadata | ComfyUI": 1,
+   "fake / cyberrealistic-pony-v15.0 / ai | metadata | Stable Diffusion WebUI": 1,
+   "fake / cyberrealistic-pony-v16.0 / ai | metadata | Civitai": 3,
+   "fake / cyberrealistic-pony-v17.0 / ai | metadata | Civitai": 4,
+   "fake / cyberrealistic-pony-v17.0 / ai | metadata | Stable Diffusion WebUI": 1,
+   "fake / cyberrealistic-xl-v10.0 / ai | metadata | Civitai": 1,
+   "fake / cyberrealistic-xl-v9.0 / ai | metadata | Civitai": 1,
+   "fake / cyberrealistic-xl-v9.0 / ai | metadata | ComfyUI": 1,
+   "fake / flux.1-dev / ai | metadata | Civitai": 4,
+   "fake / flux.1-dev / ai | metadata | Stable Diffusion WebUI": 2,
+   "fake / flux.2-dev / ai | metadata | ComfyUI": 1,
+   "fake / flux.2-dev / ai | metadata | Stable Diffusion WebUI": 8,
+   "fake / gpt-image-1 / invalid | c2pa | GPT-4o": 36,
+   "fake / grok-imagine / ai | metadata | Civitai": 2,
+   "fake / ideogram-3.0 / ai | metadata | Ideogram AI": 42,
+   "fake / imagen-4.0 / ai | metadata | Google AI": 1,
+   "fake / kolors-v1.0 / ai | metadata | ComfyUI": 4,
+   "fake / nano-banana-2 / ai | metadata | Civitai": 3,
+   "fake / noobai / ai | metadata | Stable Diffusion WebUI": 1,
+   "fake / pony / ai | metadata | Civitai": 1,
+   "fake / pony / ai | metadata | Stable Diffusion WebUI": 2,
+   "fake / sd-xl-v1.0-vae-fix / ai | metadata | Civitai": 13,
+   "fake / sd-xl-v1.0-vae-fix / ai | metadata | Stable Diffusion WebUI": 4,
+   "fake / sdxl-1.0 / ai | metadata | Civitai": 1,
+   "fake / seedream-v4.5 / remote | c2pa | None": 1
+  },
+  "changed": [
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v14.1",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "anima-preview",
+    "old": "none | None | None",
+    "new": "ai | metadata | SwarmUI"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v17.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "kolors-v1.0",
+    "old": "ai | metadata | Stable Diffusion WebUI",
+    "new": "ai | metadata | ComfyUI"
+   },
+   {
+    "truth": "fake",
+    "model": "nano-banana-2",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v17.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "nano-banana-2",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-xl-v9.0",
+    "old": "ai | metadata | Stable Diffusion WebUI",
+    "new": "ai | metadata | ComfyUI"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.1-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "grok-imagine",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v17.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v14.1",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-xl-v10.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "pony",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v14.1",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.1-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.1-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "amateur-photography-v6",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v16.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "grok-imagine",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v14.1",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "nano-banana-2",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v15.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sdxl-1.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.2-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.2-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.1-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "anima-preview",
+    "old": "ai | metadata | Stable Diffusion WebUI",
+    "new": "ai | metadata | ComfyUI"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.1-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-xl-v9.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v16.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.2-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v16.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v17.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "cyberrealistic-pony-v15.0",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "imagen-4.0",
+    "old": "ai | metadata | None",
+    "new": "ai | metadata | Google AI"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "amateur-photography-v6",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.2-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   },
+   {
+    "truth": "fake",
+    "model": "sd-xl-v1.0-vae-fix",
+    "old": "none | None | None",
+    "new": "ai | metadata | Civitai"
+   },
+   {
+    "truth": "fake",
+    "model": "flux.2-dev",
+    "old": "none | None | None",
+    "new": "ai | metadata | Stable Diffusion WebUI"
+   }
+  ],
+  "changed_count": 52,
+  "seconds": 164.1
+ }
+}
