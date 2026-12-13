@@ -1,0 +1,8 @@
+# Gerekiyorsa paths.local.yaml adıyla kopyalayın ve yalnız değişen yolları girin.
+# data_root: "E:/Veriler"
+# paths:
+#   hf_cache: "E:/Modeller/hf_hub"
+#   genimage_pool: "F:/GenImage"
+#   png_control: "F:/GenImage/ValPng"
+#   tiny_genimage: "F:/GenImage/TinyGenImage"
+#   features: "E:/Deneyler/features"

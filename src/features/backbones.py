@@ -14,9 +14,10 @@ from dataclasses import dataclass
 
 import torch
 
-from src.config import load_config
+from src.config import model_cache
+from src.model_assets import DINO_REPO, DINO_REVISION
 
-_hf = load_config()["paths"].get("hf_cache")
+_hf = model_cache()
 if _hf:
     os.environ.setdefault("HF_HUB_CACHE", str(_hf))  # transformers içe aktarılmadan önce ayarlanmalı
 
@@ -38,7 +39,7 @@ class BackboneSpec:
 
 
 BACKBONES = {
-    "dinov3_l16": BackboneSpec("facebook/dinov3-vitl16-pretrain-lvd1689m", "dino", 256, torch.bfloat16,
+    "dinov3_l16": BackboneSpec(DINO_REPO, "dino", 256, torch.bfloat16,
                                IMAGENET, (12, 18, 23, 24)),
     "dinov2_l14_reg": BackboneSpec("facebook/dinov2-with-registers-large", "dino", 224, torch.float16,
                                    IMAGENET, (12, 18, 23, 24)),
@@ -55,7 +56,10 @@ class Backbone:
         level = hf_logging.get_verbosity()
         hf_logging.set_verbosity_error()            # CLIP'in metin kodlayıcısı ağırlıkları için "UNEXPECTED" raporu
         try:
-            self.model = model_cls.from_pretrained(b.repo, dtype=b.dtype, local_files_only=True).to(device).eval()
+            options = {"revision": DINO_REVISION} if b.repo == DINO_REPO else {}
+            self.model = model_cls.from_pretrained(
+                b.repo, dtype=b.dtype, cache_dir=str(_hf), local_files_only=True, **options
+            ).to(device).eval()
         finally:
             hf_logging.set_verbosity(level)
         cfg = self.model.config
@@ -64,6 +68,8 @@ class Backbone:
         self.n_reg = getattr(vcfg, "num_register_tokens", 0) or 0
         self.dim = vcfg.hidden_size
         self.revision = getattr(cfg, "_commit_hash", None)
+        if b.repo == DINO_REPO and self.revision != DINO_REVISION:
+            raise ValueError(f"DINOv3 sürümü uyuşmuyor. Beklenen: {DINO_REVISION}, bulunan: {self.revision}")
         if b.layers[-1] != self.n_layers:
             raise ValueError(f"{name}: son katman {self.n_layers}, kayıtta {b.layers[-1]}")
         mean, std = b.norm

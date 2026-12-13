@@ -50,9 +50,9 @@ def embed():
 
 def photo_probability(Z):
     import torch
-    from src.config import load_config
+    from src.config import model_cache
     from transformers import CLIPModel, CLIPTokenizer
-    cache = str(load_config()["paths"]["hf_cache"])
+    cache = str(model_cache())
     name = "openai/clip-vit-large-patch14"
     model = CLIPModel.from_pretrained(name, cache_dir=cache, local_files_only=True).eval()
     tokens = CLIPTokenizer.from_pretrained(name, cache_dir=cache, local_files_only=True)(

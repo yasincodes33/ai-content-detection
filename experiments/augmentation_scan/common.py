@@ -12,10 +12,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-ROOT = Path(__file__).resolve().parents[2]
-FEATURES = ROOT / "features" / "aug_scan"
-RESULTS = ROOT / "results" / "aug_scan"
-MAIN_FEATURES = ROOT / "features" / "dinov3_l16" / "rc256"
+from src.config import ROOT, load_config
+
+PATHS = load_config()["paths"]
+FEATURES = PATHS["features"] / "aug_scan"
+RESULTS = PATHS["results"] / "aug_scan"
+MAIN_FEATURES = PATHS["features"] / "dinov3_l16" / "rc256"
 GENERATORS = ("adm", "biggan", "glide", "midjourney", "sd14", "sd15", "vqdm", "wukong")
 KEYS = ("L18_avg", "L23_avg", "L24_avg")
 FOLDS = 8
@@ -54,7 +56,7 @@ class Scan:
     def open(cls):
         _, names, r1 = load("genimage_dev", "conditions", images_only=True)
         _, _, r2 = load("openfake_dev", "conditions", images_only=True)
-        types = pd.read_csv(ROOT / "results" / "g3w" / "reddit_dev.csv").set_index("row_id").type
+        types = pd.read_csv(PATHS["results"] / "g3w" / "reddit_dev.csv").set_index("row_id").type
         y1 = r1.label.values
         profile = ((r1.quality != 96) | (r1.subsampling != "4:4:4")).values & (y1 == 0)
         return cls(names, y1, r1.generator.values, profile, r2.label.values, r2.stem.map(types).values)

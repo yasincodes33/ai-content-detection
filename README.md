@@ -4,7 +4,7 @@ Jeneratörler arası genellenebilirlik analizi ve açıklanabilir web tabanlı t
 (Bitirme Projesi, 2026–2027).
 
 Yaklaşım: donuk görüntü backbone'larından (DINOv3-L/16 ana, DINOv2-L/14-reg yedek, CLIP-L/14 taban çizgisi)
-katman × havuzlama özellikleri çıkarılır, üzerine hafif bir başlık (StandardScaler + lojistik regresyon) eğitilir.
+katman × havuzlama özellikleri çıkarılır, G3 için standartlaştırma ve lojistik regresyon kullanılır. Realis, G3-W2 ile beş küçük sinir ağının skor ortalamasını kullanır.
 Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOGO) protokolleriyle ölçülür.
 
 ## Yapı
@@ -37,13 +37,16 @@ Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring
 (`tests/test_naming.py` denetler).
 
 ## Web sitesi (Realis)
+
+[Kurulum, model dosyaları ve çevrimdışı kontrol](docs/setup.md)
+
 `realis/Realis.bat` dosyasına çift tıklanır (ilk kurulum: `realis/README.md`); site kendi penceresinde açılır. Yalnız bu bilgisayardan
 erişilir, yüklenen fotoğraf diske yazılmaz ve internete gönderilmez. Türkçe ve İngilizce; JPG, PNG, WebP ve HEIC. Model ile sayfa arasında REST API var (`/api/v1`).
 
 ## Veri
-İşlenmiş GenImage havuzu repo dışında: `D:/Bitirme Projesi/GenImage/*_jpeg96`
+İşlenmiş GenImage havuzu varsayılan olarak deponun bir üst klasöründe bulunan `GenImage/*_jpeg96` yolundadır
 (sahteler JPEG Q=96 4:4:4, gerçekler byte byte kopya). Mini set `GenImage_mini_v2/`, karantinaya alınan
-dosyalar `GenImage_quarantine/` altında. Yollar `configs/paths.yaml` içinde.
+dosyalar `GenImage_quarantine/` altında. Varsayılan yollar `configs/paths.yaml` içinde. Bu bilgisayara özel değişiklikleri `configs/paths.local.yaml` dosyasına yazın.
 
 ## Lisans notu
 GenImage CC BY-NC-SA 4.0. Proje ticari olmayan akademik çalışmadır.

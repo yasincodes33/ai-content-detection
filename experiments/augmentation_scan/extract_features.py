@@ -24,16 +24,15 @@ WORKERS = int(os.environ.get("WORKERS", "6"))
 def image_rows(name):
     import pandas as pd
 
-    from experiments.augmentation_scan.common import MAIN_FEATURES, ROOT
-    data = ROOT.parent
+    from experiments.augmentation_scan.common import MAIN_FEATURES, PATHS, ROOT
     if name == "openfake_dev":
         rows = pd.read_csv(MAIN_FEATURES / "clean" / "g7d_K0" / "rows.csv")
         rows = rows[rows.generator.isin(["of_gercek", "of_yz"])]
-        return rows.assign(file=f"{data}/deney_g7d/" + rows.path)
+        return rows.assign(file=str(PATHS["g7d"]) + "/" + rows.path)
     split, per_class = {"genimage_dev": ("dev", 100), "genimage_fit": ("fit", 500)}[name]
     rows = pd.read_csv(ROOT / "configs" / "splits" / "mini_v2.csv")
     rows = rows[rows.split == split].groupby(["generator", "label"]).sample(per_class, random_state=42).sort_index()
-    return rows.assign(file=f"{data}/GenImage_mini_v2/" + rows.path)
+    return rows.assign(file=str(PATHS["mini"]) + "/" + rows.path)
 
 
 def main(name, kind):

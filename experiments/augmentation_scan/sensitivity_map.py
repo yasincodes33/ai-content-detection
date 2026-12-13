@@ -8,7 +8,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 
-from experiments.augmentation_scan.common import RESULTS, ROOT, load  # noqa: E402
+from experiments.augmentation_scan.common import RESULTS, load  # noqa: E402
 from src.features.transforms import CONDITIONS  # noqa: E402
 
 AI_THRESHOLD = .44449
@@ -20,7 +20,7 @@ TTA = {"+ayna": ["clean", "flip"], "4 yön": ["clean", "rot90", "rot180", "rot27
 
 
 def g3_scores(name):
-    p = np.load(ROOT / "results" / "g2_g3" / "params_g3.npz")
+    p = np.load(RESULTS.parent / "g2_g3" / "params_g3.npz")
     w, b = p["w"].astype(np.float64), float(p["b"])
     X, names, rows = load(name, "conditions")
     return np.stack([X[:, j].astype(np.float32) @ w + b for j in range(len(names))], 1), names, rows

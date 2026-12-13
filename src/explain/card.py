@@ -19,11 +19,11 @@ from pathlib import Path
 
 import numpy as np
 
-from src.config import ROOT
+from src.config import load_config
 from src.explain.wording import explain, percent  # noqa: F401
 
-ZONES_FILE = ROOT / "results" / "g3w" / "zones_g3w2.json"
-DISTRIBUTION_FILE = ROOT / "results" / "card" / "score_distribution_g3w2.json"
+ZONES_FILE = load_config()["paths"]["results"] / "g3w" / "zones_g3w2.json"
+DISTRIBUTION_FILE = load_config()["paths"]["results"] / "card" / "score_distribution_g3w2.json"
 NEAR_RANGE = (0.10, 0.90)   # yalnız metnin tonunu değiştirir, kararı değiştirmez
 CROP_WARNING = 0.05         # görüntünün en az bu kadarı kırpıldıysa uyarılır
 

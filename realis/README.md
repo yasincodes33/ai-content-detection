@@ -5,6 +5,8 @@ tıklanır; site kendi penceresinde açılır, siyah pencere kapatılınca kapan
 
 ## Kurulum (bir kez)
 
+Yeni bilgisayar için [kurulum rehberini](../docs/setup.md) izleyin. DINOv3 ve G3-W2 ağırlıkları Git dışında tutulur. Aşağıdaki adımlar mevcut Anaconda düzeni içindir.
+
 Sitenin paketleri kendi ortamındadır (`realis/.venv`); modelin eğitildiği ortama dokunulmaz. PyTorch ve Transformers o
 ortamdan okunur. Repo kökünde:
 
@@ -111,7 +113,7 @@ tıklanınca hepsi. "Başka fotoğraf dene" düğmesi başlığın yanında duru
 | Fotoğraf okuma | Pillow, pillow-heif | JPG, PNG, WebP ve iPhone'un HEIC biçimi |
 | Kaynak kaydı | c2pa-python (C2PA) | Dosyadaki imzalı kaydı okur ve imzayı doğrular; internete bağlanmaz |
 | Model | PyTorch, Hugging Face Transformers, DINOv3-L/16 | Fotoğrafı sayılara çevirir |
-| Karar | Lojistik regresyon (scikit-learn ile eğitildi), NumPy | Sayılardan puanı hesaplar |
+| Karar | G3-W2 (PyTorch, beş küçük sinir ağının ortalama skoru), NumPy | Sayılardan puanı hesaplar |
 | Test | pytest, GitHub Actions, pip-audit | Kodun bozulup bozulmadığını ve paketlerde açık olup olmadığını denetler |
 
 Veritabanı ve bulut hizmeti yok; site internet olmadan çalışır. Fotoğraf yalnız bellekte işlenir, diske yazılmaz.

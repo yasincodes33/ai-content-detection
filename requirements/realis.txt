@@ -1,0 +1,3 @@
+# Temiz, bağımsız Realis ortamı için. Eğitim ortamıyla birleştirmeyin.
+-r model.txt
+-r ../realis/requirements.txt

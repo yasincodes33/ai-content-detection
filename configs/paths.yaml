@@ -1,15 +1,23 @@
 seed: 42
 
+# Veri kökü depoya göredir. features ve results da her zaman depoya göre çözülür.
+data_root: ".."
 paths:
-  cocoai: "D:/Bitirme Projesi/MSCOCO AI/Rajarshi-Roy-research___defactify_image_dataset/default/0.0.0"
-  hf_cache: "D:/Bitirme Projesi/modeller/hf_hub"
-  genimage_pool: "D:/Bitirme Projesi/GenImage"
-  mini: "D:/Bitirme Projesi/GenImage_mini_v2"
-  png_control: "D:/Bitirme Projesi/GenImage/ValPng"
-  tiny_genimage: "D:/Bitirme Projesi/GenImage/TinyGenImage"
-  features: "D:/Bitirme Projesi/ai-content-detection/features"
-  fitdev: "D:/Bitirme Projesi/GenImage_fitdev_v1"
-  results: "D:/Bitirme Projesi/ai-content-detection/results"
+  cocoai: "MSCOCO AI/Rajarshi-Roy-research___defactify_image_dataset/default/0.0.0"
+  hf_cache: "modeller/hf_hub"
+  genimage_pool: "GenImage"
+  mini: "GenImage_mini_v2"
+  png_control: "GenImage/ValPng"
+  tiny_genimage: "GenImage/TinyGenImage"
+  features: "features"
+  fitdev: "GenImage_fitdev_v1"
+  results: "results"
+  openfake_core: "OpenFake_core"
+  reddit_parquet: "OpenFake_reddit/reddit/test-00000-of-00005.parquet"
+  fodb_zip: "FODB/part01.zip"
+  own_photos: "Kendi Fotoğraflarım"
+  label_files: "etiket_deneme"
+  g7d: "deney_g7d"
 
 # pool: işlenmiş havuz klasörü | png: ValPng kontrol seti | tiny: Tiny-GenImage (yoksa null)
 generators:

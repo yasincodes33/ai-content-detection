@@ -20,10 +20,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.explain.provenance import read_provenance  # noqa: E402
 
-DATA = ROOT.parent
-LABEL_FILES = DATA / "etiket_deneme"
-OPENFAKE_TRAIN = DATA / "OpenFake_core" / "train-00000-of-00032-00000.parquet"
-OUT = ROOT / "results" / "provenance" / "label_scan.json"
+from src.config import load_config  # noqa: E402
+
+PATHS = load_config()["paths"]
+LABEL_FILES = PATHS["label_files"]
+OPENFAKE_TRAIN = PATHS["openfake_core"] / "train-00000-of-00032-00000.parquet"
+OUT = PATHS["results"] / "provenance" / "label_scan.json"
 FORMATS = {b"\xff\xd8": "JPEG", b"\x89P": "PNG", b"RI": "WebP"}
 
 

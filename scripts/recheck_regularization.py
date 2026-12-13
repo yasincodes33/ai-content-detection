@@ -24,12 +24,14 @@ import pandas as pd  # noqa: E402
 import sklearn  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 
+from src.config import load_config  # noqa: E402
 from src.eval.metrics import GEN_ORDER  # noqa: E402
 from src.features.extract import feature_dir, load_features  # noqa: E402
 from src.models.linear import TOL, fit_head  # noqa: E402
 
 BACKBONE, PREP, KEY, TNR = "dinov3_l16", "rc256", "L18_avg+L23_avg+L24_avg", 0.95
-SPL, OUT = ROOT / "configs" / "splits", ROOT / "results" / "c_kontrol"
+RESULTS = load_config()["paths"]["results"]
+SPL, OUT = ROOT / "configs" / "splits", RESULTS / "c_kontrol"
 
 
 def feats16(view, splits, paths):
@@ -62,7 +64,7 @@ def runs_g1():
         X_tr = feats16(view, ["train_sd14"], M["train_sd14"].path)
         for var in ("ana", "q96"):
             it, iv = idx[var]["train_sd14"], idx[var]["val_sd14"]
-            yield f"g1_{var}_{tag}", X_tr[it], y_tr[it], X_val[iv], y_val[iv], ROOT / "results" / "g1", f"{var}_{tag}", iv
+            yield f"g1_{var}_{tag}", X_tr[it], y_tr[it], X_val[iv], y_val[iv], RESULTS / "g1", f"{var}_{tag}", iv
         del X_tr
 
 
@@ -76,7 +78,7 @@ def runs_g2g3():
     y_tr, g_tr, y_val, g_val = tr.label.values, tr.generator.values, val.label.values, val.generator.values
     for name, held in [("g3", None)] + [(f"g2_{g}", g) for g in GEN_ORDER]:
         it, iv = np.flatnonzero(g_tr != held), np.flatnonzero(g_val != held)
-        yield name, X_tr[it], y_tr[it], X_val[iv], y_val[iv], ROOT / "results" / "g2_g3", name, iv
+        yield name, X_tr[it], y_tr[it], X_val[iv], y_val[iv], RESULTS / "g2_g3", name, iv
 
 
 def summary(y, s, thr):

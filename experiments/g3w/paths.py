@@ -1,17 +1,18 @@
-"""G3-W yolları. Hafif tutulur: özellik çıkarımının işçi süreçleri de içe aktarır."""
-from pathlib import Path
+"""G3-W yolları. İşçi süreçlerinde model paketlerini yüklemez."""
+from src.config import ROOT, load_config
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT.parent
-RESULTS = ROOT / "results" / "g3w"
-FEATURES = ROOT / "features" / "g3w"
-MAIN_FEATURES = ROOT / "features" / "dinov3_l16" / "rc256"
+_cfg = load_config()
+_paths = _cfg["paths"]
+DATA = _cfg["data_root"]
+RESULTS = _paths["results"] / "g3w"
+FEATURES = _paths["features"] / "g3w"
+MAIN_FEATURES = _paths["features"] / "dinov3_l16" / "rc256"
 SPLITS = ROOT / "configs" / "splits"
-G3_PARAMS = ROOT / "results" / "g2_g3" / "params_g3.npz"
-G4_DIR = ROOT / "results" / "g4" / "full"
+G3_PARAMS = _paths["results"] / "g2_g3" / "params_g3.npz"
+G4_DIR = _paths["results"] / "g4" / "full"
 
-REDDIT_PARQUET = DATA / "OpenFake_reddit" / "reddit" / "test-00000-of-00005.parquet"
-OPENFAKE_DIR = DATA / "OpenFake_core"
-FODB_ZIP = DATA / "FODB" / "part01.zip"
-OWN_PHOTOS = DATA / "Kendi Fotoğraflarım"
-GENIMAGE = DATA / "GenImage"
+REDDIT_PARQUET = _paths["reddit_parquet"]
+OPENFAKE_DIR = _paths["openfake_core"]
+FODB_ZIP = _paths["fodb_zip"]
+OWN_PHOTOS = _paths["own_photos"]
+GENIMAGE = _paths["genimage_pool"]
