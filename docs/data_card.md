@@ -1,5 +1,8 @@
 # Veri Kartı: GenImage (işlenmiş havuz, temizlenmiş sürüm)
 
+> **Kapsam notu · 13 Aralık 2026**
+> Bu kart 13 Ekim tarihli havuz ve mini v2 tasarımını belgeliyor. Aşağıdaki açık işler ve planlar o tarihe aittir. G3-W2'nin son eğitim kümesi, seçim için ayrılan 64.000 satır ve 99.989 satırlık sınav için [deney rehberini](experiments.md) ve [model kartını](model_card_g3w2.md) kullanın. Eski ve yeni bölmeleri aynı deneyin sonuçları gibi birleştirmeyin.
+
 *Gebru vd. (2021) "Datasheets for Datasets" şablonuna göre hazırlanmıştır.*
 
 | | |

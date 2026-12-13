@@ -65,6 +65,24 @@ Adres ve fiil ne yapılacağını söyler; sonuç JSON olarak döner. Ayrıntıl
 Hiçbir fotoğraf ya da sonuç saklanmadığı için "sonucu sonra getir" ya da "sil" adresi yoktur. Hatalar RFC 9457
 biçimindedir: `{"title", "status", "code"}`.
 
+### Yerel API örneği
+
+Realis açıkken PowerShell üzerinden aşağıdaki örneği çalıştırabilirsiniz. Adres çubuğunda farklı bir port görüyorsanız `8765` yerine onu yazın. İlk istek modelin yüklenip yüklenmediğini sorgular. İkinci istek tek bir dosyanın baytlarını gönderir.
+
+```powershell
+$api = "http://127.0.0.1:8765/api/v1"
+$health = Invoke-RestMethod -Uri "$api/health"
+if (-not $health.ready) { throw "Model hazır değil. Sunucu penceresini kontrol edin." }
+
+$photo = (Resolve-Path -LiteralPath ".\ornek.jpg").Path
+$result = Invoke-RestMethod -Method Post -Uri "$api/analyses" -InFile $photo `
+    -ContentType "application/octet-stream" -Headers @{ "X-Realis" = "1" }
+$result.card | Select-Object model, score, p_ai, model_decision, decision, reason
+$result.text.headline
+```
+
+`ornek.jpg` yerine kendi dosyanızın yolunu verin. `p_ai` değeri 0–1 aralığındadır. `model_decision` yalnız piksel tahminini, `decision` son kararı taşır. `reason` alanı `provenance` olduğunda dosya bilgisi ana kararı belirlemiştir. `boundary` iki eşik arasındaki bölgeyi, `model` ise doğrudan piksel kararını ifade eder. [Karar örnekleri](../docs/model_card_g3w2.md) ve [yanıt şeması](openapi.json) ayrıntıları gösterir.
+
 ## Güvenlik
 
 - **Yalnız bu bilgisayar:** Sunucu 127.0.0.1'i dinler; başka adla ya da başka bir siteden gelen istek 403 alır.
@@ -83,16 +101,16 @@ biçimindedir: `{"title", "status", "code"}`.
 
 1. `site.js` fotoğrafı API'ye yollar ve tarama animasyonunu başlatır; `api.py` isteği sıraya alır.
 2. `photo.py` dosyayı açar; bozuk, çok büyük ya da desteklenmeyen dosyayı geri çevirir, yan duran fotoğrafı düzeltir.
-3. `src/features/` fotoğrafı küçültür ve DINOv3 ile 3.072 sayıya çevirir.
+3. `src/features/` kısa kenarı 256 piksele getirir, merkez kareyi alır ve DINOv3 ile 3.072 sayıya çevirir.
 4. `src/app/analyze.py` bu sayılardan G3-W2'nin puanını hesaplar: Beş küçük sinir ağının ortalaması (dosyanın SHA256'sı
-   denetlenir, değişmişse site açılmaz).
-5. `src/explain/card.py` puanı iki sınırla karşılaştırır (`results/g3w/zones_g3w2.json`): Üst sınırın üstü yapay zekâ,
-   alt sınırın altı gerçek, arası kararsız.
+   denetlenir, değişmişse model yüklenmez).
+5. `src/explain/card.py` puanı iki sınırla karşılaştırır (`results/g3w/zones_g3w2.json`): Üst sınıra eşit veya daha yüksek puan yapay zekâ,
+   alt sınıra eşit veya daha düşük puan gerçek, arası kararsız.
 6. `src/explain/provenance.py` dosyanın içindeki kaynak kaydına (C2PA) ve meta veriye bakar: IPTC "yapay zekâ üretti"
    alanı, Çin'in zorunlu AIGC etiketi (GB 45438-2025), Stable Diffusion / ComfyUI / InvokeAI / Fooocus / SwarmUI notları,
    Midjourney'nin Job ID'si ve yazılım adı. Hangi aracın ne yazdığı dosyanın başındaki açıklamada. İmzalı ya da imzasız bir
    yapay zekâ etiketi varsa karar "yapay zekâ" olur, modelin kendi kararı da kartta kalır. Kamera imzası ve diğer kayıtlar
-   yalnız gösterilir. Etiket yoksa bu hiçbir şey söylemez: WhatsApp, Instagram ve ekran görüntüsü kaydı siler.
+   yalnız gösterilir. Etiket yoksa bu hiçbir şey söylemez: yeniden paylaşma ve ekran görüntüsü alma kaydı silebilir.
 7. `src/explain/wording.py` kararı Türkçe ve İngilizce cümlelere çevirir.
 8. `site.js` sonucu ekranda gösterir.
 
