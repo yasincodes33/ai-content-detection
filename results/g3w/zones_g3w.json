@@ -1,0 +1,13 @@
+{
+ "model": "params_g3w.npz",
+ "sha256": "865198480773e07836afc3df41aa5533e9dd373979dc45b5e5d387ea08893b42",
+ "lower": -1.735984992980957,
+ "upper": 0.35837841033935547,
+ "rule": "s >= upper: yapay zeka; s <= lower: gercek; arasi kararsiz; G4 kullanilmaz",
+ "probability": {
+  "slope": 0.5112630011258418,
+  "intercept": -0.07437679045032144
+ },
+ "source": "Reddit gelistirme: b gerceklerin %90, a duragan YZ'nin %10 yuzdeligi",
+ "date": "2026-12-11"
+}

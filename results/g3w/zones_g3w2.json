@@ -1,0 +1,13 @@
+{
+ "model": "params_g3w2.npz",
+ "sha256": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a",
+ "lower": -1.4007456398010254,
+ "upper": 1.0012706935405717,
+ "rule": "s >= upper: yapay zekâ; s <= lower: gerçek; arası kararsız; G4 kullanılmaz",
+ "probability": {
+  "slope": 0.5207903559725109,
+  "intercept": -0.43222040053036226
+ },
+ "source": "Reddit geliştirme: b gerçeklerin %97, a durağan YZ'nin %3 yüzdeliği",
+ "date": "2026-12-11"
+}

@@ -1,0 +1,182 @@
+{
+ "metrics_by_k": {
+  "1": {
+   "M_mean": 97.995,
+   "M_min": 97.934,
+   "M_max": 98.057,
+   "val_sel_mean": 99.97,
+   "val_sel_min": 99.969,
+   "val_sel_max": 99.971,
+   "still_catch_mean": 96.846,
+   "still_catch_min": 96.534,
+   "still_catch_max": 97.4,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "2": {
+   "M_mean": 98.042,
+   "M_min": 97.99,
+   "M_max": 98.096,
+   "val_sel_mean": 99.972,
+   "val_sel_min": 99.971,
+   "val_sel_max": 99.972,
+   "still_catch_mean": 96.927,
+   "still_catch_min": 96.534,
+   "still_catch_max": 97.4,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "3": {
+   "M_mean": 98.058,
+   "M_min": 98.012,
+   "M_max": 98.104,
+   "val_sel_mean": 99.972,
+   "val_sel_min": 99.971,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.911,
+   "still_catch_min": 96.534,
+   "still_catch_max": 97.4,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "4": {
+   "M_mean": 98.066,
+   "M_min": 98.028,
+   "M_max": 98.103,
+   "val_sel_mean": 99.972,
+   "val_sel_min": 99.972,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.922,
+   "still_catch_min": 96.534,
+   "still_catch_max": 97.4,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "5": {
+   "M_mean": 98.071,
+   "M_min": 98.039,
+   "M_max": 98.102,
+   "val_sel_mean": 99.972,
+   "val_sel_min": 99.972,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.911,
+   "still_catch_min": 96.534,
+   "still_catch_max": 97.227,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "6": {
+   "M_mean": 98.074,
+   "M_min": 98.046,
+   "M_max": 98.099,
+   "val_sel_mean": 99.973,
+   "val_sel_min": 99.972,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.909,
+   "still_catch_min": 96.707,
+   "still_catch_max": 97.227,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "7": {
+   "M_mean": 98.076,
+   "M_min": 98.055,
+   "M_max": 98.096,
+   "val_sel_mean": 99.973,
+   "val_sel_min": 99.972,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.895,
+   "still_catch_min": 96.707,
+   "still_catch_max": 97.054,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "8": {
+   "M_mean": 98.078,
+   "M_min": 98.064,
+   "M_max": 98.091,
+   "val_sel_mean": 99.973,
+   "val_sel_min": 99.973,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.88,
+   "still_catch_min": 96.88,
+   "still_catch_max": 96.88,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "9": {
+   "M_mean": 98.079,
+   "M_min": 98.071,
+   "M_max": 98.087,
+   "val_sel_mean": 99.973,
+   "val_sel_min": 99.973,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.88,
+   "still_catch_min": 96.88,
+   "still_catch_max": 96.88,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  },
+  "10": {
+   "M_mean": 98.08,
+   "M_min": 98.08,
+   "M_max": 98.08,
+   "val_sel_mean": 99.973,
+   "val_sel_min": 99.973,
+   "val_sel_max": 99.973,
+   "still_catch_mean": 96.88,
+   "still_catch_min": 96.88,
+   "still_catch_max": 96.88,
+   "fodb_false_alarm_mean": 0.0,
+   "fodb_false_alarm_min": 0.0,
+   "fodb_false_alarm_max": 0.0
+  }
+ },
+ "decision_change_by_k": {
+  "1": {
+   "differ_mean": 4.676,
+   "differ_max": 5.205,
+   "real_vs_ai_mean": 0.051,
+   "real_vs_ai_max": 0.107
+  },
+  "2": {
+   "differ_mean": 3.13,
+   "differ_max": 3.595,
+   "real_vs_ai_mean": 0.003,
+   "real_vs_ai_max": 0.027
+  },
+  "3": {
+   "differ_mean": 2.471,
+   "differ_max": 3.032,
+   "real_vs_ai_mean": 0.001,
+   "real_vs_ai_max": 0.027
+  },
+  "4": {
+   "differ_mean": 2.073,
+   "differ_max": 2.495,
+   "real_vs_ai_mean": 0.0,
+   "real_vs_ai_max": 0.027
+  },
+  "5": {
+   "differ_mean": 1.766,
+   "differ_max": 2.066,
+   "real_vs_ai_mean": 0.0,
+   "real_vs_ai_max": 0.0
+  }
+ },
+ "frozen_vs_new_five": {
+  "differ": 1.717,
+  "real_vs_ai": 0.0
+ },
+ "check_mean_score_difference": 1.52587890625e-05,
+ "dev_images_for_stability": 3727
+}
