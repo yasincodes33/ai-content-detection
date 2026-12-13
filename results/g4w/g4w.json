@@ -1,0 +1,28 @@
+{
+ "arm": "W",
+ "C": 0.1,
+ "threshold": 0.5447604537010192,
+ "answer_share": 0.9,
+ "families": [
+  "OpenAI",
+  "Google",
+  "Flux",
+  "Stable Diffusion",
+  "Midjourney",
+  "Ideogram",
+  "HiDream",
+  "Qwen",
+  "Reve",
+  "Meta"
+ ],
+ "dev_balanced": 69.78734589966196,
+ "smallest": [
+  "Reve",
+  "Meta",
+  "Midjourney"
+ ],
+ "smallest_gain_w_minus_u": 4.080854309687264,
+ "n_train": 8353,
+ "n_dev": 1478,
+ "sha256": "992b74908289a6e72ea22d22b447e8db2597289e298827bb8dc30c03bd6d3d51"
+}

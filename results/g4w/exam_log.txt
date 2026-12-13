@@ -1,0 +1,62 @@
+eşik 0.5448
+
+S9 (frontier)
+  original
+   original bilinen aileler                   n  157 | dengeli  38.8 (7 aile) | cevap % 77.7, cevaplananlarda doğru % 48.4
+   original yeni sürümler                     n   78 | dengeli  24.6 (3 aile) | cevap % 78.2, cevaplananlarda doğru % 29.5
+   original sürümü eğitimde olanlar (yakalama) n   79 | % 51.9
+   original bilinmeyen aileler                n  104 | "bilinmeyen" % 19.2 [12.8; 27.8] | tahminler: Google 31%, Flux 17%, OpenAI 15%
+      alibaba/qwen-image-3               → Qwen             n  15 | yakalama %  0.0 [-0.0; 20.4] | en çok: OpenAI 33%
+      blackforestlabs/flux-3             → Flux             n  11 | yakalama %  0.0 [0.0; 25.9] | en çok: unknown 45%
+      flux-2                             → Flux             n  13 | yakalama % 46.2 [23.2; 70.9] | en çok: Flux 46%
+      flux-2-pro                         → Flux             n  17 | yakalama % 23.5 [9.6; 47.3] | en çok: Google 29%
+      google/nano-banana-2.1             → Google           n  14 | yakalama % 64.3 [38.8; 83.7] | en çok: Google 64%
+      hidream-o1-image                   → HiDream          n  16 | yakalama % 50.0 [28.0; 72.0] | en çok: HiDream 50%
+      ideogram/v4.5                      → Ideogram         n  17 | yakalama % 58.8 [36.0; 78.4] | en çok: Ideogram 59%
+      meta/muse-image                    → Meta             n  12 | yakalama % 33.3 [13.8; 60.9] | en çok: Meta 33%
+      nano-banana-pro                    → Google           n  20 | yakalama % 50.0 [29.9; 70.1] | en çok: Google 50%
+      openai/gpt-image-2                 → OpenAI           n  12 | yakalama % 33.3 [13.8; 60.9] | en çok: OpenAI 33%
+      qwen-image-2512                    → Qwen             n  10 | yakalama % 40.0 [16.8; 68.7] | en çok: Qwen 40%
+      bytedance/seedream/v5/pro               n   14 | "bilinmeyen" % 35.7 [16.3; 61.2] | tahminler: Google 21%, Flux 14%, Ideogram 7%
+      kling-image/v3                          n   10 | "bilinmeyen" % 20.0 [5.7; 51.0] | tahminler: Flux 30%, Google 30%, Ideogram 10%
+      krea-2/turbo                            n   16 | "bilinmeyen" %  6.2 [1.1; 28.3] | tahminler: Flux 38%, Google 31%, Qwen 12%
+      luma/agent/uni-1/v1                     n   13 | "bilinmeyen" % 23.1 [8.2; 50.3] | tahminler: Google 31%, Flux 23%, Qwen 15%
+      microsoft/mai-image-2.5                 n   12 | "bilinmeyen" % 25.0 [8.9; 53.2] | tahminler: Google 33%, OpenAI 17%, HiDream 8%
+      recraft/v4.1                            n   16 | "bilinmeyen" % 12.5 [3.5; 36.0] | tahminler: Google 44%, OpenAI 19%, Ideogram 12%
+      xai/grok-imagine-image/v2.0             n   12 | "bilinmeyen" % 16.7 [4.7; 44.8] | tahminler: OpenAI 50%, Google 33%
+      z-image/turbo                           n   11 | "bilinmeyen" % 18.2 [5.1; 47.7] | tahminler: Flux 36%, Google 18%, OpenAI 9%
+  whatsapp
+   whatsapp bilinen aileler                   n  157 | dengeli  39.9 (7 aile) | cevap % 87.9, cevaplananlarda doğru % 44.9
+   whatsapp yeni sürümler                     n   78 | dengeli  22.9 (3 aile) | cevap % 87.2, cevaplananlarda doğru % 27.9
+   whatsapp sürümü eğitimde olanlar (yakalama) n   79 | % 54.4
+   whatsapp bilinmeyen aileler                n  104 | "bilinmeyen" % 21.2 [14.4; 30.0] | tahminler: Google 28%, Flux 18%, OpenAI 13%
+  instagram
+   instagram bilinen aileler                  n  157 | dengeli  39.8 (7 aile) | cevap % 80.9, cevaplananlarda doğru % 48.0
+   instagram yeni sürümler                    n   78 | dengeli  24.9 (3 aile) | cevap % 78.2, cevaplananlarda doğru % 31.1
+   instagram sürümü eğitimde olanlar (yakalama) n   79 | % 53.2
+   instagram bilinmeyen aileler               n  104 | "bilinmeyen" % 18.3 [12.0; 26.8] | tahminler: Google 29%, OpenAI 16%, Flux 16%
+  reshared
+   reshared bilinen aileler                   n  157 | dengeli  38.9 (7 aile) | cevap % 82.8, cevaplananlarda doğru % 46.2
+   reshared yeni sürümler                     n   78 | dengeli  18.5 (3 aile) | cevap % 79.5, cevaplananlarda doğru % 25.8
+   reshared sürümü eğitimde olanlar (yakalama) n   79 | % 55.7
+   reshared bilinmeyen aileler                n  104 | "bilinmeyen" % 19.2 [12.8; 27.8] | tahminler: Google 29%, Flux 17%, OpenAI 14%
+
+S3 (OpenFake test, video hariç)
+   bilinen aileler                            n 1744 | dengeli  36.1 (6 aile) | cevap % 85.0, cevaplananlarda doğru % 61.9
+      flux.2-klein-9b                    → Flux             n 628 | yakalama % 42.7 [38.9; 46.6] | en çok: Flux 43%
+      gpt-image-1.5                      → OpenAI           n 421 | yakalama % 68.2 [63.6; 72.4] | en çok: OpenAI 68%
+      gpt-image-2                        → OpenAI           n  41 | yakalama % 58.5 [43.4; 72.2] | en çok: OpenAI 59%
+      ideogram-2.0                       → Ideogram         n  19 | yakalama % 15.8 [5.5; 37.6] | en çok: Google 32%
+      illustrious                        → Stable Diffusion n 379 | yakalama % 83.9 [79.9; 87.3] | en çok: Stable Diffusion 84%
+      midjourney-7                       → Midjourney       n 254 | yakalama %  7.1 [4.5; 10.9] | en çok: Stable Diffusion 29%
+      nano-banana-pro                    → Google           n   2 | yakalama %  0.0 [0.0; 65.8] | en çok: OpenAI 100%
+   bilinmeyen aileler                         n 1251 | "bilinmeyen" % 18.8 [16.7; 21.0] | tahminler: Flux 25%, Stable Diffusion 21%, Google 12%
+
+Beklentiler (§8.41)
+   g1 geliştirmede dengeli ≥ 80: TUTMADI (69.8)
+   g2 küçük ailelerde W − U ≥ 5: TUTMADI (+4.1)
+   g3 S9 yeni sürümler dengeli ≥ 50: TUTMADI (24.6)
+   g4 S9 eğitimdeki sürümler ≥ 80: TUTMADI (51.9)
+   g5 bilinmeyen ailelere "bilinmeyen" ≥ 30 (S9 / S3): TUTMADI (19.2 / 18.8)
+   g6 sosyal kopyalarda kayıp ≤ 5: tuttu (-1.1 / -1.0 / -0.1)
+   g7 S3 midjourney-7 ≥ 50: TUTMADI (7.1)

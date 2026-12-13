@@ -1,0 +1,39 @@
+
+COCOAI, G4-W
+   G4-W bilinen aileler                       n 37500 | dengeli  29.4 (3 aile) | cevap % 83.6, cevaplananlarda doğru % 48.6
+      dalle3                             → OpenAI           n 7500 | yakalama %  5.9 [5.4; 6.5] | en çok: Stable Diffusion 36%
+      midjourney_v6                      → Midjourney       n 7500 | yakalama % 24.8 [23.8; 25.8] | en çok: Midjourney 25%
+      sd21                               → Stable Diffusion n 7500 | yakalama % 82.6 [81.8; 83.5] | en çok: Stable Diffusion 83%
+      sd3                                → Stable Diffusion n 7500 | yakalama % 34.3 [33.2; 35.3] | en çok: Stable Diffusion 34%
+      sdxl                               → Stable Diffusion n 7500 | yakalama % 55.5 [54.3; 56.6] | en çok: Stable Diffusion 55%
+
+COCOAI, G4-W2 (LR L18 C=1.0)
+   G4-W2 (LR L18 C=1.0) bilinen aileler       n 37500 | dengeli  28.3 (3 aile) | cevap % 84.7, cevaplananlarda doğru % 48.5
+      dalle3                             → OpenAI           n 7500 | yakalama %  8.4 [7.8; 9.0] | en çok: Stable Diffusion 39%
+      midjourney_v6                      → Midjourney       n 7500 | yakalama % 16.3 [15.5; 17.2] | en çok: Stable Diffusion 32%
+      sd21                               → Stable Diffusion n 7500 | yakalama % 81.5 [80.6; 82.4] | en çok: Stable Diffusion 82%
+      sd3                                → Stable Diffusion n 7500 | yakalama % 40.5 [39.4; 41.7] | en çok: Stable Diffusion 41%
+      sdxl                               → Stable Diffusion n 7500 | yakalama % 58.4 [57.2; 59.5] | en çok: Stable Diffusion 58%
+
+S9 ve S3, G4-W2 (LR L18 C=1.0) (İKİNCİ KULLANIM; yan bilgi)
+   original bilinen aileler                   n  157 | dengeli  38.6 (7 aile) | cevap % 82.2, cevaplananlarda doğru % 44.2
+   whatsapp bilinen aileler                   n  157 | dengeli  30.9 (7 aile) | cevap % 74.5, cevaplananlarda doğru % 41.0
+   original bilinmeyen aileler                n  104 | "bilinmeyen" % 22.1 [15.2; 31.0] | tahminler: Google 24%, OpenAI 18%, Flux 16%
+   bilinen aileler                            n 1744 | dengeli  33.2 (6 aile) | cevap % 85.0, cevaplananlarda doğru % 58.7
+      flux.2-klein-9b                    → Flux             n 628 | yakalama % 38.2 [34.5; 42.1] | en çok: Flux 38%
+      gpt-image-1.5                      → OpenAI           n 421 | yakalama % 68.9 [64.3; 73.1] | en çok: OpenAI 69%
+      gpt-image-2                        → OpenAI           n  41 | yakalama % 46.3 [32.1; 61.3] | en çok: OpenAI 46%
+      ideogram-2.0                       → Ideogram         n  19 | yakalama %  5.3 [0.9; 24.6] | en çok: Google 37%
+      illustrious                        → Stable Diffusion n 379 | yakalama % 76.0 [71.4; 80.0] | en çok: Stable Diffusion 76%
+      midjourney-7                       → Midjourney       n 254 | yakalama % 12.6 [9.1; 17.2] | en çok: Stable Diffusion 27%
+      nano-banana-pro                    → Google           n   2 | yakalama %  0.0 [0.0; 65.8] | en çok: OpenAI 50%
+
+Beklentiler (§8.42)
+   k1 LR'nin K'si ≤ 55: tuttu (23.0)
+   k2 bir yöntem LR'yi K'de ≥ 3 geçer: TUTMADI (LR L18 +2.1)
+   k3 L18 > L24: tuttu (25.1 / 19.3)
+   k4 seçilen COCOAI dengeli ≥ 60: TUTMADI (28.3)
+   k5 COCOAI Midjourney v6 ≥ 40: TUTMADI (16.3)
+   k6 seçilen − G4-W COCOAI ≥ 5: TUTMADI (-1.1)
+
+Site kuralı: COCOAI dengeli 28.3 (≥ 70), cevaplananlarda doğru 48.5 (≥ 80), S9 38.6 (≥ 50) → SATIR KALDIRILIR

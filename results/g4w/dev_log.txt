@@ -1,0 +1,24 @@
+eğitim: 8353 {'Stable Diffusion': 2056, 'Google': 1889, 'Flux': 1346, 'OpenAI': 1237, 'Ideogram': 511, 'HiDream': 486, 'Qwen': 230, 'Reve': 225, 'Meta': 213, 'Midjourney': 160}
+geliştirme: 1478 {'Stable Diffusion': 366, 'Google': 309, 'OpenAI': 244, 'Flux': 228, 'Ideogram': 99, 'HiDream': 89, 'Meta': 46, 'Qwen': 38, 'Reve': 38, 'Midjourney': 21}
+   U C=0.001: dengeli 52.54, toplam 71.92
+   U C=0.01: dengeli 64.40, toplam 76.73
+   U C=0.1: dengeli 66.58, toplam 75.85
+   W C=0.001: dengeli 64.40, toplam 65.43
+   W C=0.01: dengeli 67.61, toplam 72.67
+   W C=0.1: dengeli 69.79, toplam 76.66
+
+seçilen kol W, C 0.1; dengeli doğruluk 69.79; eşik 0.5448
+en az görüntülü üç aile ['Reve', 'Meta', 'Midjourney']: W − U yakalama farkı ortalaması +4.08
+tahmin            Flux  Google  HiDream  Ideogram  Meta  Midjourney  OpenAI  Qwen  Reve  Stable Diffusion
+gerçek aile
+Flux               157      31        7         6     3           1       7     5     2                 9
+Google              14     258        4        11     3           0      10     1     1                 7
+HiDream              8       3       59         9     0           1       5     2     0                 2
+Ideogram             6      16        2        65     1           0       3     1     0                 5
+Meta                 3      10        1         1    28           0       1     0     1                 1
+Midjourney           0       2        2         0     0          16       1     0     0                 0
+OpenAI               6      15        1         3     1           0     199     1     7                11
+Qwen                 3       5        1         0     0           0       2    22     0                 5
+Reve                 0       1        0         2     1           0      14     0    20                 0
+Stable Diffusion    19       6        6         4     3           0      10     9     0               309
+donduruldu: params_g4w.npz SHA256 992b74908289a6e7…

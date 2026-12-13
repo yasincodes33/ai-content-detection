@@ -1,0 +1,12 @@
+{
+ "lr_K": 22.99254575965709,
+ "winner": "LR L18",
+ "winner_setting": "C=1.0",
+ "winner_K": 25.09342540075408,
+ "L18_K": 25.09342540075408,
+ "L24_K": 19.318604901813412,
+ "keep_g4w": false,
+ "threshold": 0.6648569226264953,
+ "in_source_dev_balanced": 70.04061711855051,
+ "sha256": "d3ffcfeb37cce2c47b6191c660257d5e202c636788bac2257e22b0af4776ced5"
+}

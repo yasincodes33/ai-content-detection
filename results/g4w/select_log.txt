@@ -1,0 +1,35 @@
+openfake: eğitim 3113, geliştirme 552
+gptrace: eğitim 5240, geliştirme 926
+   LR             C=0.001  A  16.0  B  20.5  K  18.3
+   LR             C=0.01   A  20.7  B  23.9  K  22.3
+   LR             C=0.1    A  22.3  B  22.7  K  22.5
+   LR             C=1.0    A  23.5  B  22.4  K  23.0
+   LR L18         C=0.001  A  17.9  B  22.4  K  20.1
+   LR L18         C=0.01   A  20.8  B  23.3  K  22.1
+   LR L18         C=0.1    A  22.3  B  24.0  K  23.1
+   LR L18         C=1.0    A  24.0  B  26.2  K  25.1
+   LR L24         C=0.001  A  12.2  B  15.5  K  13.9
+   LR L24         C=0.01   A  15.0  B  19.4  K  17.2
+   LR L24         C=0.1    A  15.8  B  16.6  K  16.2
+   LR L24         C=1.0    A  19.0  B  19.6  K  19.3
+   LR + artırma   C=0.001  A  14.9  B  22.4  K  18.7
+   LR + artırma   C=0.01   A  17.2  B  23.5  K  20.4
+   LR + artırma   C=0.1    A  21.4  B  24.2  K  22.8
+   LR + artırma   C=1.0    A  22.6  B  20.8  K  21.7
+   MLP            tur=4    A  14.5  B  22.0  K  18.2
+   MLP            tur=8    A  15.8  B  23.9  K  19.9
+   aile merkezi   -        A  11.2  B  12.4  K  11.8
+   kNN            k=10     A  11.7  B  14.0  K  12.8
+   kNN            k=50     A  10.2  B  15.7  K  12.9
+
+yöntem başına en iyi ayar:
+      method setting    fold_a    fold_b         K
+      LR L18   C=1.0 23.993336 26.193514 25.093425
+          LR   C=1.0 23.536982 22.448109 22.992546
+LR + artırma   C=0.1 21.430208 24.224533 22.827371
+         MLP   tur=8 15.769279 23.945278 19.857278
+      LR L24   C=1.0 18.993096 19.644114 19.318605
+         kNN    k=50 10.178552 15.659574 12.919063
+aile merkezi       - 11.175731 12.434799 11.805265
+
+seçilen LR L18 C=1.0: K 25.1 (LR 23.0); aynı kaynakta dengeli 70.0; eşik 0.6649; donduruldu params_g4w2.npz SHA256 d3ffcfeb37cce2c4…
