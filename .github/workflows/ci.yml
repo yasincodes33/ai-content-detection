@@ -22,7 +22,7 @@ jobs:
       - name: Bağımlılıklar
         run: pip install -r requirements-ci.txt
       - name: flake8 (sözdizimi hataları ve tanımsız adlar)
-        run: flake8 src tests realis --count --select=E9,F63,F7,F82 --show-source --statistics
+        run: flake8 src experiments tests realis --count --select=E9,F63,F7,F82 --show-source --statistics
       - name: pytest
         run: pytest -q
 

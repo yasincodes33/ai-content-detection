@@ -1,9 +1,16 @@
 """Kanıt kartı, şablon açıklama metni ve puan göstergesi (§8.32). torch gerekmez.
 
-Karar (§8.27 K1, §8.29 KARAR; t4 bütçesi 10 Aralık'ta %5'ten %2'ye alındı, §8.32): G3 skoru s, G4 puanı s4 = log P(sahte) − log P(gerçek).
-  s ≥ b → sahte; a < s < b → emin değilim (sınırda); s ≤ a → gerçek, ama s4 ≥ t4 ise emin değilim (ikinci model şüpheli).
-Olasılık σ(s / T). Kart yalnız piksellerden gelen skorları ve görüntünün boyutunu taşır; metin yalnız karttan kurulur,
-bölge adı ve görsel ayrıntı (el, yüz, gölge …) hiç söylenmez: Katkı haritası geçerlilik testlerini geçemedi (§8.28 KX1–2).
+Sitenin modeli G3-W2'dir (12 Aralık, kullanıcı kararıyla S2 sınavından önce; §8.43). s: G3-W2 skoru.
+  s ≥ b → ai;  a < s < b → unsure (sınırda);  s ≤ a → real.  Olasılık σ(eğim · s + kesişim).
+Sınırlar ve olasılık doğrusu results/g3w/zones_g3w2.json'dan (Reddit geliştirme kümesinde, sınavdan önce seçildi).
+Eski kural (G3 + ikinci model G4, büyük görüntüye ayrı uyarı; §8.27–8.32) git geçmişinde.
+
+Kart piksellerden gelen skoru, görüntünün boyutunu ve (sitede) dosyanın kendi kaynak bilgisini taşır; metin yalnız
+karttan kurulur, bölge adı ve görsel ayrıntı (el, yüz, gölge …) hiç söylenmez: Katkı haritası geçerlilik testlerini
+geçemedi (§8.28 KX1–2).
+
+Kaynak bilgisi (src/explain/provenance.py, 12 Aralık): Dosyada yapay zekâ etiketi (ai, ai_edited) varsa karar "ai", neden
+"provenance" olur; modelin kendi kararı model_decision'da kalır. Kamera imzası ve diğer durumlar kararı değiştirmez.
 """
 import json
 from dataclasses import dataclass
@@ -13,98 +20,113 @@ from pathlib import Path
 import numpy as np
 
 from src.config import ROOT
-from src.explain.anlatim import metin, yuzde  # noqa: F401
+from src.explain.wording import explain, percent  # noqa: F401
 
-SINIF = ["gerçek", "midjourney", "sd14", "sd15", "wukong", "adm", "glide", "vqdm", "biggan"]     # G4 sınıf sırası
-AILE = {"Midjourney": [1], "Stable Diffusion": [2, 3, 4], "ADM": [5], "GLIDE": [6], "VQDM": [7], "BigGAN": [8]}
-BUYUK_KISA = 1024          # §8.31'in uygunluk şartı: OpenFake gerçekleri kısa kenar ≥ 1.024
-G4_BUTCE = "0.02"          # ikinci model: val_sel gerçeklerinin %2'si (t4 −1,1401, P(sahte) ≥ 0,242; §8.32 KARAR)
-YAKIN = (0.10, 0.90)       # yalnız metnin tonunu değiştirir, kararı değiştirmez
-GOSTERGE = ROOT / "results" / "kart" / "gosterge.json"
+ZONES_FILE = ROOT / "results" / "g3w" / "zones_g3w2.json"
+DISTRIBUTION_FILE = ROOT / "results" / "card" / "score_distribution_g3w2.json"
+NEAR_RANGE = (0.10, 0.90)   # yalnız metnin tonunu değiştirir, kararı değiştirmez
+CROP_WARNING = 0.05         # görüntünün en az bu kadarı kırpıldıysa uyarılır
 
-# Uyarı kodları (kartta durur; cümleler src/explain/anlatim.py'de): K2 olasılık yeni üretken modellerde fazla emin olabilir,
-# BUYUK / BUYUK_KARARSIZ büyük görüntüde hata oranı, SUCLAMA_DEGIL, SUPHE_ORANI ikinci model gerçeklerden de şüphelenir,
-# KAPSAM yeni üretken modeller ve kısmi düzenleme, KIRPMA yalnız merkez kare görüldü, OLASILIK tahmindir.
-UYARI = ("K2", "BUYUK", "BUYUK_KARARSIZ", "SUCLAMA_DEGIL", "SUPHE_ORANI", "KAPSAM", "KIRPMA", "OLASILIK")
+# Uyarı kodları (kartta durur; cümleler src/explain/wording.py'de):
+#   OVERCONFIDENT        olasılık yeni üretken modellerde fazla emin olabilir (yüzde gösterilen her kartta; §8.27 K2)
+#   NOT_ACCUSATION       kararsız sonuç suçlama değildir
+#   SCOPE                yeni üretken modeller ve kısmi düzenleme
+#   CROP                 yalnız merkez kare görüldü
+#   ESTIMATE             sonuç tahmindir
+#   PROVENANCE           karar dosyadaki yapay zekâ etiketinden geldi
+WARNINGS = ("OVERCONFIDENT", "NOT_ACCUSATION", "SCOPE", "CROP", "PROVENANCE", "ESTIMATE")
+PROVENANCE_DECIDES = ("ai", "ai_edited")
 
 
 @dataclass(frozen=True)
-class Esik:
-    T: float
+class Thresholds:
+    """a, b: kararsız bölgenin sınırları; olasılık σ(slope · s + intercept)."""
     a: float
     b: float
-    t4: float
+    slope: float
+    intercept: float
 
 
-def esik_yukle(root: Path = ROOT) -> Esik:
-    g = json.loads((root / "results" / "g7" / "calibrators.json").read_text(encoding="utf-8"))["g3"]
-    z = json.loads((root / "results" / "g7b" / "thresholds.json").read_text(encoding="utf-8"))
-    a, b = g["zones"]["0.01"]["a"], g["zones"]["0.01"]["b"]
-    if (z["a"], z["b"]) != (a, b):
-        raise ValueError("G7 ve G7-B bölge sınırları farklı")
-    return Esik(T=g["T"], a=a, b=b, t4=z["G"][G4_BUTCE]["t4"])
+def load_thresholds(path: Path = ZONES_FILE) -> Thresholds:
+    z = json.loads(path.read_text(encoding="utf-8"))
+    return Thresholds(a=z["lower"], b=z["upper"], slope=z["probability"]["slope"], intercept=z["probability"]["intercept"])
 
 
-def s4_of(L):
-    """G4 lojitleri [..., 9] → s4 = logsumexp(sahte sınıflar) − gerçek."""
-    L = np.asarray(L, np.float64)
-    m = L[..., 1:].max(-1, keepdims=True)
-    return m[..., 0] + np.log(np.exp(L[..., 1:] - m).sum(-1)) - L[..., 0]
+def probability(s: float, t: Thresholds) -> float:
+    """Skor → yapay zekâ olasılığı σ(slope · s + intercept); skorla birlikte artar, bölge sınırları da bununla çevrilir."""
+    return float(1 / (1 + np.exp(-(t.slope * s + t.intercept))))
 
 
-def karar_ver(s: float, s4: float, e: Esik) -> tuple[str, str]:
-    """(karar, neden); neden: "g3" | "sinir" | "g4"."""
-    if s >= e.b:
-        return "sahte", "g3"
-    if s > e.a:
-        return "emin değilim", "sinir"
-    return ("emin değilim", "g4") if s4 >= e.t4 else ("gerçek", "g3")
+def decide(s: float, t: Thresholds) -> tuple[str, str]:
+    """(karar, neden); karar: "real" | "unsure" | "ai", neden: "model" | "boundary"."""
+    if s >= t.b:
+        return "ai", "model"
+    if s > t.a:
+        return "unsure", "boundary"
+    return "real", "model"
 
 
-def kart_yap(s: float, L4, boyut: tuple[int, int], e: Esik, bicim: str | None = None) -> dict:
-    """s: G3 skoru; L4: G4 lojitleri [9]; boyut: (genişlik, yükseklik); bicim: yüklenen dosyanın biçimi (yalnız uyarı
-    için, kararı etkilemez) → JSON'a yazılabilir kanıt kartı."""
-    L4 = np.asarray(L4, np.float64)
-    s, s4, (w, h) = float(s), float(s4_of(L4)), boyut
-    karar, neden = karar_ver(s, s4, e)
-    p = float(1 / (1 + np.exp(-s / e.T)))
-    kisa, gorulmeyen = min(w, h), 1 - min(w, h) / max(w, h)
-    k = {"surum": 1, "karar": karar, "neden": neden, "skor": round(s, 4), "p_sahte": round(p, 6), "p_metin": yuzde(p),
-         "sinira_yakin": bool(YAKIN[0] < p < YAKIN[1]), "g4": {"s4": round(s4, 4)}, "aile": None,
-         "goruntu": {"genislik": int(w), "yukseklik": int(h), "gorulmeyen_pay": round(gorulmeyen, 4),
-                     "buyuk": bool(kisa >= BUYUK_KISA)}}
-    if karar == "sahte":
-        q = np.exp(L4[1:] - L4[1:].max())
-        q /= q.sum()
-        ad = max(AILE, key=lambda n: q[[i - 1 for i in AILE[n]]].sum())
-        k["aile"] = {"ad": ad, "pay": round(float(q[[i - 1 for i in AILE[ad]]].sum()), 4)}
-    if bicim:
-        k["goruntu"]["bicim"] = bicim
-    u = ["K2"]                                                      # yüzde gösterilen her kartta (§8.27 K2)
-    if karar == "sahte" and k["goruntu"]["buyuk"]:
-        u.append("BUYUK")
-    if karar == "emin değilim":
-        u.append("SUCLAMA_DEGIL")
-        if k["goruntu"]["buyuk"]:
-            u.append("BUYUK_KARARSIZ")
-        elif neden == "g4":
-            u.append("SUPHE_ORANI")
-    if karar == "gerçek":
-        u.append("KAPSAM")
-    if gorulmeyen >= 0.05:
-        u.append("KIRPMA")
-    k["uyarilar"] = u + ["OLASILIK"]
-    return k
+def warning_codes(decision: str, unseen_share: float) -> list[str]:
+    codes = ["OVERCONFIDENT"]
+    if decision == "unsure":
+        codes.append("NOT_ACCUSATION")
+    if decision == "real":
+        codes.append("SCOPE")
+    if unseen_share >= CROP_WARNING:
+        codes.append("CROP")
+    return codes + ["ESTIMATE"]
+
+
+def make_card(s: float, size: tuple[int, int], t: Thresholds, file_format: str | None = None) -> dict:
+    """JSON'a yazılabilir kanıt kartı.
+
+    s: G3-W2 skoru; size: (genişlik, yükseklik); file_format: yüklenen dosyanın biçimi (yalnız uyarı için, kararı
+    etkilemez).
+    """
+    s, (w, h) = float(s), size
+    decision, reason = decide(s, t)
+    p = probability(s, t)
+    unseen_share = 1 - min(w, h) / max(w, h)
+    image = {"width": int(w), "height": int(h), "unseen_share": round(unseen_share, 4)}
+    if file_format:
+        image["format"] = file_format
+    return {
+        "version": 6,              # 4: "En yakın araç" kaldırıldı (§8.42); 5: G3-W2 (§8.43); 6: zones (§8.45)
+        "model": "g3w2",
+        "decision": decision,
+        "reason": reason,
+        "model_decision": decision,
+        "score": round(s, 4),
+        "p_ai": round(p, 6),
+        "p_text": percent(p),
+        "near_boundary": bool(NEAR_RANGE[0] < p < NEAR_RANGE[1]),
+        # olasılık ölçeğindeki bölgeler: p < unsure_from gerçek, unsure_from ≤ p < ai_from kararsız, üstü yapay zekâ
+        "zones": {"unsure_from": round(probability(t.a, t), 4), "ai_from": round(probability(t.b, t), 4)},
+        "image": image,
+        "warnings": warning_codes(decision, unseen_share),
+        "provenance": None,
+    }
+
+
+def with_provenance(card: dict, provenance: dict) -> dict:
+    """Karta dosyanın kaynak bilgisini ekler (yeni kart döner). Yapay zekâ etiketi kararı belirler."""
+    card = {**card, "provenance": provenance}
+    if provenance["kind"] in PROVENANCE_DECIDES:
+        card |= {"decision": "ai", "reason": "provenance",
+                 "warnings": [w for w in card["warnings"] if w != "ESTIMATE"] + ["PROVENANCE", "ESTIMATE"]}
+    return card
 
 
 # ---------- puan göstergesi ----------
-RENK = {"acik": {"zemin": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "cizgi": "#c9c8c2", "gercek": "#2a78d6",
-                 "sahte": "#eb6834", "notr": "#898781"},
-        "koyu": {"zemin": "#1a1a19", "ink": "#ffffff", "ink2": "#c3c2b7", "cizgi": "#4a4a46", "gercek": "#3987e5",
-                 "sahte": "#d95926", "notr": "#898781"}}
+COLORS = {
+    "light": {"surface": "#fcfcfb", "ink": "#0b0b0b", "ink2": "#52514e", "line": "#c9c8c2", "real": "#2a78d6",
+              "ai": "#eb6834", "neutral": "#898781"},
+    "dark": {"surface": "#1a1a19", "ink": "#ffffff", "ink2": "#c3c2b7", "line": "#4a4a46", "real": "#3987e5",
+             "ai": "#d95926", "neutral": "#898781"},
+}
 
 
-def yogunluk(s, x, bw):
+def density(s, x, bw):
     """Skorların x ızgarasında Gauss çekirdekli yoğunluğu (histogramla hızlı)."""
     dx = x[1] - x[0]
     s = np.asarray(s, np.float64)
@@ -114,68 +136,53 @@ def yogunluk(s, x, bw):
     return np.convolve(h, c / c.sum(), mode="same")
 
 
-def gosterge_svg(k: dict, ref: dict, e: Esik, tema: str = "acik") -> str:
-    """Puan göstergesi (SVG metni): bilinen gerçek ve sahte görüntülerin G3 skor dağılımı, karar sınırı ve bu görüntü.
-
-    Büyük görüntüde (kısa kenar ≥ 1.024) internetten büyük gerçek fotoğrafların dağılımı da çizilir: bu fotoğrafların
-    puanı eğitimdekilerden yüksek, gösterge bunu saklarsa fazla emin görünür.
-    """
-    c = RENK[tema]
+def gauge_svg(card: dict, ref: dict, t: Thresholds, theme: str = "light") -> str:
+    """Puan göstergesi (SVG metni): bilinen gerçek ve yapay zekâ görüntülerinin skor dağılımı, karar sınırı ve bu
+    görüntü."""
+    c = COLORS[theme]
     W, H, L, R, YT, YB = 680, 236, 20, 660, 66, 172
     x = np.asarray(ref["x"], float)
     x0, x1 = float(x[0]), float(x[-1])
-    buyuk = k["goruntu"]["buyuk"]
-    seri = ["gercek", "sahte"] + (["buyuk_gercek"] if buyuk else [])
-    ust = max(max(ref[n]) for n in ("gercek", "sahte", "buyuk_gercek"))
+    top = max(max(ref[n]) for n in ("real", "ai"))
 
     def px(v):
         return L + (min(max(v, x0), x1) - x0) / (x1 - x0) * (R - L)
 
     def py(v):
-        return YB - v / ust * (YB - YT)
+        return YB - v / top * (YB - YT)
 
-    def yol(n):
+    def path(n):
         return " L".join(f"{px(a):.1f},{py(b):.1f}" for a, b in zip(x, ref[n]))
 
-    p = k["p_metin"]
-    bas = {"sahte": "Sahte", "gerçek": "Gerçek", "emin değilim": "Emin değilim"}[k["karar"]]
-    renk = {"sahte": c["sahte"], "gerçek": c["gercek"], "emin değilim": c["notr"]}[k["karar"]]
-    mx, sx = px(k["skor"]), px((e.a + e.b) / 2)
+    p = card["p_text"]
+    title = {"ai": "Yapay zekâ", "real": "Gerçek", "unsure": "Kararsız"}[card["decision"]]
+    color = {"ai": c["ai"], "real": c["real"], "unsure": c["neutral"]}[card["decision"]]
+    mx, sx = px(card["score"]), px((t.a + t.b) / 2)
     tx = min(max(mx, L + 118), R - 118)
-    halo = f'paint-order="stroke" stroke="{c["zemin"]}" stroke-width="4" stroke-linejoin="round"'
+    halo = f'paint-order="stroke" stroke="{c["surface"]}" stroke-width="4" stroke-linejoin="round"'
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="100%" role="img" '
-         f'aria-label="{escape(f"Puan göstergesi. Karar: {bas}. Sahte olasılığı {p}.")}" '
-         f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" style="background:{c["zemin"]}">',
-         f"<title>{escape(f'{bas}: sahte olasılığı {p}')}</title>"]
-    for n in seri[:2]:
-        o.append(f'<path d="M{px(x0):.1f},{YB} L{yol(n)} L{px(x1):.1f},{YB} Z" fill="{c[n]}" fill-opacity="0.16"/>')
-        o.append(f'<path d="M{yol(n)}" fill="none" stroke="{c[n]}" stroke-width="2" stroke-linejoin="round"/>')
-    if buyuk:
-        o.append(f'<path d="M{yol("buyuk_gercek")}" fill="none" stroke="{c["ink2"]}" stroke-width="1.6" '
-                 'stroke-dasharray="5 4" stroke-linejoin="round"/>')
-    o += [f'<line x1="{L}" y1="{YB}" x2="{R}" y2="{YB}" stroke="{c["cizgi"]}"/>',
+         f'aria-label="{escape(f"Puan göstergesi. Karar: {title}. Yapay zekâ olasılığı {p}.")}" '
+         f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" style="background:{c["surface"]}">',
+         f"<title>{escape(f'{title}: yapay zekâ olasılığı {p}')}</title>"]
+    for n in ("real", "ai"):
+        o.append(f'<path d="M{px(x0):.1f},{YB} L{path(n)} L{px(x1):.1f},{YB} Z" fill="{c[n]}" fill-opacity="0.16"/>')
+        o.append(f'<path d="M{path(n)}" fill="none" stroke="{c[n]}" stroke-width="2" stroke-linejoin="round"/>')
+    o += [f'<line x1="{L}" y1="{YB}" x2="{R}" y2="{YB}" stroke="{c["line"]}"/>',
           f'<line x1="{sx:.1f}" y1="{YT - 6}" x2="{sx:.1f}" y2="{YB + 5}" stroke="{c["ink2"]}" stroke-dasharray="2 3"/>',
           f'<text x="{sx:.1f}" y="{YB + 20}" text-anchor="middle" fill="{c["ink2"]}" font-size="12">Karar sınırı</text>',
           f'<text x="{L}" y="{YB + 20}" fill="{c["ink2"]}" font-size="12">← Gerçeğe benziyor</text>',
           f'<text x="{R}" y="{YB + 20}" text-anchor="end" fill="{c["ink2"]}" font-size="12">Yapay zekâya benziyor →</text>',
           f'<line x1="{mx:.1f}" y1="36" x2="{mx:.1f}" y2="{YB}" stroke="{c["ink"]}" stroke-width="2"/>',
-          f'<circle cx="{mx:.1f}" cy="{YB}" r="7.5" fill="{renk}" stroke="{c["zemin"]}" stroke-width="2"/>',
+          f'<circle cx="{mx:.1f}" cy="{YB}" r="7.5" fill="{color}" stroke="{c["surface"]}" stroke-width="2"/>',
           f'<text x="{tx:.1f}" y="24" text-anchor="middle" fill="{c["ink"]}" {halo}><tspan font-weight="600">Bu görüntü'
-          f'</tspan> · sahte olasılığı {escape(p)}</text>']
+          f'</tspan> · yapay zekâ olasılığı {escape(p)}</text>']
     gx = L
-    for n, ad, gen in (("gercek", "Bilinen gerçek fotoğraflar", 178), ("sahte", "Bilinen yapay zekâ görüntüleri", 204),
-                       ("buyuk_gercek", "İnternetten büyük gerçek fotoğraflar", 0)):
-        if n not in seri:
-            continue
-        if n == "buyuk_gercek":
-            o.append(f'<line x1="{gx}" y1="{H - 16}" x2="{gx + 18}" y2="{H - 16}" stroke="{c["ink2"]}" stroke-width="1.6" '
-                     'stroke-dasharray="5 4"/>')
-        else:
-            o.append(f'<rect x="{gx}" y="{H - 21}" width="12" height="10" rx="2" fill="{c[n]}"/>')
-        o.append(f'<text x="{gx + (24 if n == "buyuk_gercek" else 18)}" y="{H - 11}" fill="{c["ink2"]}" font-size="12">{ad}</text>')
-        gx += gen + 18
+    for n, name, width in (("real", "Bilinen gerçek fotoğraflar", 178), ("ai", "Bilinen yapay zekâ görüntüleri", 204)):
+        o.append(f'<rect x="{gx}" y="{H - 21}" width="12" height="10" rx="2" fill="{c[n]}"/>')
+        o.append(f'<text x="{gx + 18}" y="{H - 11}" fill="{c["ink2"]}" font-size="12">{name}</text>')
+        gx += width + 18
     return "".join(o) + "</svg>"
 
 
-def gosterge_yukle(yol: Path = GOSTERGE) -> dict:
-    return json.loads(yol.read_text(encoding="utf-8"))
+def load_distribution(path: Path = DISTRIBUTION_FILE) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))

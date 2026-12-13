@@ -4,10 +4,10 @@ from contextlib import contextmanager
 
 from flask import Response, abort, request
 
-EVLER = {"127.0.0.1", "localhost"}
+ALLOWED_HOSTS = {"127.0.0.1", "localhost"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; font-src 'self'; "
        "connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-BASLIKLAR = {
+HEADERS = {
     "Content-Security-Policy": CSP,                         # yalnız sitenin kendi dosyaları çalışır, dışarıya bağlanılmaz
     "X-Frame-Options": "DENY",                              # site başka bir sitenin içine gömülemez
     "X-Content-Type-Options": "nosniff",
@@ -18,31 +18,31 @@ BASLIKLAR = {
 }
 
 
-class Mesgul(Exception):
+class Busy(Exception):
     """Sıra dolu: aynı anda çok fazla fotoğraf yüklendi."""
 
 
-class Sira:
-    """Aynı anda tek fotoğraf işlenir, en çok `yer` istek bekler; fazlası geri çevrilir (bellek dolmasın)."""
+class Queue:
+    """Aynı anda tek fotoğraf işlenir, en çok `size` istek bekler; fazlası geri çevrilir (bellek dolmasın)."""
 
-    def __init__(self, yer: int = 6):
-        self._yer, self._tek = threading.BoundedSemaphore(yer), threading.Lock()
+    def __init__(self, size: int = 6):
+        self._slots, self._lock = threading.BoundedSemaphore(size), threading.Lock()
 
     @contextmanager
-    def gir(self):
-        if not self._yer.acquire(blocking=False):
-            raise Mesgul
+    def enter(self):
+        if not self._slots.acquire(blocking=False):
+            raise Busy
         try:
-            with self._tek:
+            with self._lock:
                 yield
         finally:
-            self._yer.release()
+            self._slots.release()
 
 
-def kur(app):
+def install(app):
     @app.before_request
-    def denetle():
-        if request.host.rsplit(":", 1)[0] not in EVLER:                             # yalnız bu bilgisayar
+    def check_request():
+        if request.host.rsplit(":", 1)[0] not in ALLOWED_HOSTS:                     # yalnız bu bilgisayar
             abort(403)
         if ":" in request.path or "\\" in request.path:                              # Windows'un özel dosya adresleri
             abort(404)
@@ -52,7 +52,7 @@ def kur(app):
             abort(403)
 
     @app.after_request
-    def basliklar(r: Response):
-        r.headers.update(BASLIKLAR)
-        r.headers["Cache-Control"] = "no-store" if request.path.startswith("/api/") else "no-cache"
-        return r
+    def add_headers(response: Response):
+        response.headers.update(HEADERS)
+        response.headers["Cache-Control"] = "no-store" if request.path.startswith("/api/") else "no-cache"
+        return response

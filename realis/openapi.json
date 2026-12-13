@@ -14,7 +14,6 @@
     "/api/v1/samples": {"get": {"summary": "List the sample images", "responses": {"200": {"$ref": "#/components/responses/Json"}}}},
     "/api/v1/samples/{id}/image": {"get": {"summary": "A sample image", "parameters": [{"$ref": "#/components/parameters/Id"}], "responses": {"200": {"description": "The image", "content": {"image/*": {}}}, "404": {"$ref": "#/components/responses/Error"}}}},
     "/api/v1/samples/{id}/analyses": {"post": {"summary": "Analyse a sample image", "parameters": [{"$ref": "#/components/parameters/Id"}, {"$ref": "#/components/parameters/Realis"}], "responses": {"200": {"$ref": "#/components/responses/Analysis"}, "404": {"$ref": "#/components/responses/Error"}}}},
-    "/api/v1/score-distribution": {"get": {"summary": "Score distributions of known real and AI images", "responses": {"200": {"$ref": "#/components/responses/Json"}}}},
     "/api/v1/openapi.json": {"get": {"summary": "This document", "responses": {"200": {"$ref": "#/components/responses/Json"}}}}
   },
   "components": {
@@ -25,13 +24,15 @@
     "requestBodies": {"Image": {"required": true, "description": "The image file itself, up to 20 MB", "content": {"image/jpeg": {}, "image/png": {}, "image/webp": {}, "image/heic": {}, "application/octet-stream": {}}}},
     "responses": {
       "Json": {"description": "OK", "content": {"application/json": {}}},
-      "Analysis": {"description": "The evidence card (kart) and its explanation in Turkish (metin) and English (metin_en)",
-        "content": {"application/json": {"schema": {"type": "object", "required": ["kart", "metin", "metin_en"], "properties": {
-          "kart": {"type": "object", "properties": {"karar": {"enum": ["gerçek", "emin değilim", "sahte"]}, "p_sahte": {"type": "number", "minimum": 0, "maximum": 1}, "skor": {"type": "number"}}},
-          "metin": {"type": "object"}, "metin_en": {"type": "object"}}}}}},
+      "Analysis": {"description": "The evidence card and its explanation in Turkish (text) and English (text_en)",
+        "content": {"application/json": {"schema": {"type": "object", "required": ["card", "text", "text_en"], "properties": {
+          "card": {"type": "object", "properties": {"decision": {"enum": ["real", "unsure", "ai"]}, "reason": {"enum": ["model", "boundary", "provenance"]}, "model": {"const": "g3w2"}, "zones": {"description": "Decision zones on the probability scale: real below unsure_from, undecided up to ai_from, AI from ai_from", "type": "object", "properties": {"unsure_from": {"type": "number"}, "ai_from": {"type": "number"}}}, "model_decision": {"enum": ["real", "unsure", "ai"]}, "p_ai": {"type": "number", "minimum": 0, "maximum": 1}, "score": {"type": "number"},
+            "provenance": {"description": "What the file itself says about its origin (C2PA record or metadata), read on this computer. An AI label sets decision to ai with reason provenance; no label says nothing.", "type": "object", "properties": {
+              "kind": {"enum": ["ai", "ai_edited", "camera", "other", "invalid", "remote", "none"]}, "method": {"enum": ["c2pa", "metadata", null]}, "tool": {"type": ["string", "null"]}, "issuer": {"type": ["string", "null"]}, "signed": {"type": "boolean"}}}}},
+          "text": {"type": "object"}, "text_en": {"type": "object"}}}}}},
       "Error": {"description": "RFC 9457 problem details", "content": {"application/problem+json": {"schema": {"type": "object", "properties": {
         "title": {"type": "string"}, "status": {"type": "integer"},
-        "code": {"enum": ["bos", "istek", "yasak", "buyuk", "bicim", "bozuk", "piksel", "kucuk", "mesgul", "model"]}}}}}}
+        "code": {"enum": ["empty", "bad_request", "forbidden", "too_large", "unsupported_format", "damaged", "too_many_pixels", "too_small", "busy", "model"]}}}}}}
     }
   }
 }

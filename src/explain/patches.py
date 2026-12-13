@@ -30,7 +30,7 @@ def lap_energy(img):
 def patch_stats(img):
     """Yama başına ince doku (log ortalama |Laplace|), kontrast (parlaklığın std'si), ortalama parlaklık."""
     t = tiles(luma(img))
-    return {"doku": np.log(lap_energy(img) + 1e-3), "kontrast": t.std(1), "parlaklik": t.mean(1)}
+    return {"texture": np.log(lap_energy(img) + 1e-3), "contrast": t.std(1), "brightness": t.mean(1)}
 
 
 def abs_diff(a, b):

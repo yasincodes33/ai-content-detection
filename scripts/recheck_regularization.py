@@ -5,8 +5,8 @@ dibe varmadan duruyordu. Bu betik her nihai modelin C taramasını düzeltilmiş
 sıfırdan yeniden eğitim) aynı veride, aynı ızgara ve aynı seçim kuralıyla yineler ve eski modelle val'de karşılaştırır.
 
 Kullanım (depo kökünden; her grup modellerin eğitildiği ortamda):
-  anaconda (sklearn 1.6.1):  python scripts/c_kontrol.py g1 [g1_ana_jpeg ...]
-  Python 3.14 (sklearn 1.8.0): python scripts/c_kontrol.py g2g3 [g3 g2_adm ...]
+  anaconda (sklearn 1.6.1):  python scripts/recheck_regularization.py g1 [g1_ana_jpeg ...]
+  Python 3.14 (sklearn 1.8.0): python scripts/recheck_regularization.py g2g3 [g3 g2_adm ...]
   Model adı verilmezse gruptaki bütün modeller.
 Çıktı: results/c_kontrol/<model>.json (tarama, seçim, karşılaştırma) ve <model>.npz (yeni model, val skorları).
 Biten modeller atlanır; yarıda kalırsa yeniden çalıştırmak yeterli. Eski sonuç dosyalarına dokunulmaz.

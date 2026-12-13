@@ -11,11 +11,12 @@ Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOG
 - `configs/`  Yol ayarları (`paths.yaml`) ve bölme manifestleri (`splits/mini_v2.csv`, `splits/fitdev_v1.csv`)
 - `src/`
   - `data/`      Dosya listeleme, JPEG başlık analizi, parmak izi (`fingerprint.py`), gürültü bayrakları (`noise.py`), bölmeler (`splits.py`)
-  - `features/`  Backbone'lar (`backbones.py`), ön işleme (`preprocess.py`), bozulma görünümleri (`degradations.py`), özellik çıkarımı (`extract.py`)
-  - `models/`    Başlık: `linear.py` (`fit_head`, C taraması)
+  - `features/`  Backbone'lar (`backbones.py`), ön işleme (`preprocess.py`), bozulma görünümleri (`degradations.py`), artırma ve sınama dönüşümleri (`transforms.py`), özellik çıkarımı (`extract.py`)
+  - `models/`    Başlıklar: `linear.py` (`fit_head`, C taraması), `logistic.py` (büyük veri için ağırlıklı lojistik regresyon), `mlp.py` (küçük sinir ağı)
   - `eval/`      Ölçütler ve tablolar (`metrics.py`), genelleme protokolleri (`protocols.py`)
-  - `explain/`   Kanıt kartı (`card.py`), iki dilli anlatım (`anlatim.py`), katkı haritası (`patch_map.py`, `patches.py`)
+  - `explain/`   Kanıt kartı (`card.py`), iki dilli anlatım (`wording.py`), katkı haritası (`patch_map.py`, `patches.py`)
   - `app/`       Görüntü → kanıt kartı (`analyze.py`); sitenin modele açılan kapısı
+- `experiments/`  Not defteri dışında koşulan deneyler: `augmentation_scan/` (artırma taraması, §8.34) ve `g3w/` (yeni veriyle eğitilen model, §8.35–8.36)
 - `realis/`  Web sitesi (ayrıntı: `realis/README.md`)
 - `notebooks/`
   - `01_jpeg96_compression`  Havuzun JPEG Q96'ya sıkıştırılması
@@ -32,7 +33,8 @@ Genelleme tek kaynak, çapraz tek kaynak ve jeneratör dışarıda bırakma (LOG
 - `tests/`  Duman testleri (`pytest`; site testleri `realis/test_realis.py`, sitenin kendi ortamıyla); her push'ta GitHub Actions ile flake8 sözdizimi kontrolüyle birlikte çalışır (`.github/workflows/ci.yml`, `requirements-ci.txt`; torch ve veri gerektirmez)
 - `features/`, `data/`  Git'e girmez (özellikler: `features/<backbone>/<ön işleme>/<görünüm>/<bölüm>/`)
 
-Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring'ler ve ekran mesajları Türkçedir.
+Kodda tanımlayıcılar, dosya ve sütun adları İngilizce; yorumlar, docstring'ler ve ekran mesajları Türkçedir
+(`tests/test_naming.py` denetler).
 
 ## Web sitesi (Realis)
 `realis/Realis.bat` dosyasına çift tıklanır (ilk kurulum: `realis/README.md`); site kendi penceresinde açılır. Yalnız bu bilgisayardan

@@ -6,7 +6,6 @@
   GET   /api/v1/samples                 Örnek fotoğraflar
   GET   /api/v1/samples/{id}/image      Örneğin resmi
   POST  /api/v1/samples/{id}/analyses   Örneği inceler
-  GET   /api/v1/score-distribution      Puan grafiğinin verisi
 
 Durum bilgisi tutulmaz: Her istek tek başınadır, hiçbir fotoğraf ya da sonuç saklanmaz. Dosya form olarak değil, ham istek
 gövdesi olarak gelir (büyük formlarda diske geçici dosya yazılır). Hatalar RFC 9457 biçimindedir: {title, status, code}.
@@ -19,152 +18,159 @@ from pathlib import Path
 from flask import Flask, Response, abort, jsonify, request, send_file
 from werkzeug.exceptions import HTTPException
 
-from realis import guvenlik
-from realis.fotograf import AZAMI_BAYT, GirdiHatasi, oku, onizleme
+from realis import security
+from realis.photo import MAX_BYTES, InputError, make_preview, read_photo
 from src.config import load_config
-from src.explain.card import GOSTERGE, esik_yukle
+from src.explain.card import with_provenance
+from src.explain.provenance import read_provenance
+from src.explain.wording import explain
 
-KLASOR = Path(__file__).resolve().parent
-KOK = "/api/v1"
-HATALAR = {                                         # kod: (HTTP durumu, başlık)
-    "bos": (400, "Empty file"), "istek": (400, "Bad request"), "yasak": (403, "Forbidden"),
-    "buyuk": (413, "File too large"), "bicim": (415, "Unsupported image format"), "bozuk": (422, "Damaged image"),
-    "piksel": (422, "Too many pixels"), "kucuk": (422, "Image too small"), "mesgul": (429, "Busy, try again soon"),
+HERE = Path(__file__).resolve().parent
+API_ROOT = "/api/v1"
+MODEL_TIMEOUT = 300                                 # saniye; ilk açılışta model yüklenene kadar beklenir
+ERRORS = {                                          # kod: (HTTP durumu, başlık)
+    "empty": (400, "Empty file"),
+    "bad_request": (400, "Bad request"),
+    "forbidden": (403, "Forbidden"),
+    "too_large": (413, "File too large"),
+    "unsupported_format": (415, "Unsupported image format"),
+    "damaged": (422, "Damaged image"),
+    "too_many_pixels": (422, "Too many pixels"),
+    "too_small": (422, "Image too small"),
+    "busy": (429, "Busy, try again soon"),
     "model": (503, "Model is not available"),
 }
-for uzanti, tur in ((".js", "text/javascript"), (".css", "text/css"), (".json", "application/json"),
-                    (".svg", "image/svg+xml"), (".webmanifest", "application/manifest+json")):
-    mimetypes.add_type(tur, uzanti)                 # Windows kayıt defteri bunları yanlış bildirebiliyor
+for suffix, mime in ((".js", "text/javascript"), (".css", "text/css"), (".json", "application/json"),
+                     (".svg", "image/svg+xml"), (".webmanifest", "application/manifest+json")):
+    mimetypes.add_type(mime, suffix)                # Windows kayıt defteri bunları yanlış bildirebiliyor
 
 
-class ModelYok(Exception):
+class ModelUnavailable(Exception):
     pass
 
 
 class Model:
-    """Analizi arka planda yükler; site model hazır olmadan da açılır."""
+    """Modeli arka planda yükler; site model hazır olmadan da açılır."""
 
-    def __init__(self, yukle):
-        self._yukle, self._an, self.hata, self._bitti = yukle, None, None, threading.Event()
-        threading.Thread(target=self._calis, daemon=True).start()
+    def __init__(self, load):
+        self._load, self._analyze, self.error, self._done = load, None, None, threading.Event()
+        threading.Thread(target=self._run, daemon=True).start()
 
-    def _calis(self):
+    def _run(self):
         try:
-            self._an = self._yukle()
+            self._analyze = self._load()
         except Exception as e:                      # sayfada "model çalıştırılamadı", siyah pencerede ayrıntı
-            self.hata = e
+            self.error = e
             print(f"Model açılamadı: {type(e).__name__}: {e}", flush=True)
-        self._bitti.set()
+        self._done.set()
 
     @property
-    def hazir(self) -> bool:
-        return self._an is not None
+    def ready(self) -> bool:
+        return self._analyze is not None
 
-    def __call__(self, img, bicim):
-        self._bitti.wait(300)
-        if self._an is None:
-            raise ModelYok
-        return self._an(img, bicim)
+    def __call__(self, img, file_format):
+        self._done.wait(MODEL_TIMEOUT)
+        if self._analyze is None:
+            raise ModelUnavailable
+        return self._analyze(img, file_format)
 
 
-def analiz_yukle():
+def load_analyzer():
     import torch
 
-    from src.app.analyze import Analiz
-    return Analiz("cuda" if torch.cuda.is_available() else "cpu")
+    from src.app.analyze import Analyzer
+    return Analyzer("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def ornekleri_oku(yol: Path = KLASOR / "ornekler.json") -> list[dict]:
+def load_samples(path: Path = HERE / "samples.json") -> list[dict]:
     """Yalnız dosyası bu bilgisayarda bulunan örnekler (veri seti görüntüleri repoya girmez)."""
-    havuz = Path(load_config()["paths"]["genimage_pool"])
-    o = [{**x, "dosya": havuz / x["path"]} for x in json.loads(yol.read_text(encoding="utf-8"))]
-    return [x for x in o if x["dosya"].is_file()]
+    pool = Path(load_config()["paths"]["genimage_pool"])
+    samples = [{**x, "file": pool / x["path"]} for x in json.loads(path.read_text(encoding="utf-8"))]
+    return [x for x in samples if x["file"].is_file()]
 
 
-def hata(kod: str, durum: int | None = None) -> Response:
-    d, baslik = HATALAR[kod]
-    r = jsonify(type="about:blank", title=baslik, status=durum or d, code=kod)
-    r.status_code, r.mimetype = durum or d, "application/problem+json"
-    if kod == "mesgul":
-        r.headers["Retry-After"] = "5"
-    return r
+def error_response(code: str, status: int | None = None) -> Response:
+    default_status, title = ERRORS[code]
+    status = status or default_status
+    response = jsonify(type="about:blank", title=title, status=status, code=code)
+    response.status_code, response.mimetype = status, "application/problem+json"
+    if code == "busy":
+        response.headers["Retry-After"] = "5"
+    return response
 
 
-def uygulama(yukle=analiz_yukle, ornekler: list[dict] | None = None, sira: guvenlik.Sira | None = None) -> Flask:
-    app = Flask(__name__, static_folder="sayfa", static_url_path="/static")
+def create_app(load=load_analyzer, samples: list[dict] | None = None, queue: security.Queue | None = None) -> Flask:
+    app = Flask(__name__, static_folder="page", static_url_path="/static")
     app.json.ensure_ascii = False
-    app.config["MAX_CONTENT_LENGTH"] = AZAMI_BAYT + 1024
-    guvenlik.kur(app)
-    model, sira = Model(yukle), sira or guvenlik.Sira()
-    ornek = {x["id"]: x for x in (ornekleri_oku() if ornekler is None else ornekler)}
-    e = esik_yukle()
-    dagilim = {**json.loads(GOSTERGE.read_text(encoding="utf-8")), "sinir": (e.a + e.b) / 2}
+    app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES + 1024
+    security.install(app)
+    model, queue = Model(load), queue or security.Queue()
+    sample_by_id = {x["id"]: x for x in (load_samples() if samples is None else samples)}
 
     # ---------- hatalar ----------
-    app.register_error_handler(GirdiHatasi, lambda h: hata(h.kod))
-    app.register_error_handler(guvenlik.Mesgul, lambda h: hata("mesgul"))
-    app.register_error_handler(ModelYok, lambda h: hata("model"))
+    app.register_error_handler(InputError, lambda e: error_response(e.code))
+    app.register_error_handler(security.Busy, lambda e: error_response("busy"))
+    app.register_error_handler(ModelUnavailable, lambda e: error_response("model"))
 
     @app.errorhandler(HTTPException)
-    def http_hatasi(h):
-        r = hata({413: "buyuk", 403: "yasak"}.get(h.code, "istek"), h.code)
-        if getattr(h, "valid_methods", None):
-            r.headers["Allow"] = ", ".join(h.valid_methods)
-        return r
+    def http_error(e):
+        response = error_response({413: "too_large", 403: "forbidden"}.get(e.code, "bad_request"), e.code)
+        if getattr(e, "valid_methods", None):
+            response.headers["Allow"] = ", ".join(e.valid_methods)
+        return response
 
     @app.errorhandler(Exception)
-    def genel_hata(h):
-        print(f"Hata: {type(h).__name__}: {h}", flush=True)
-        return hata("model", 500)
+    def unexpected_error(e):
+        print(f"Hata: {type(e).__name__}: {e}", flush=True)
+        return error_response("model", 500)
 
     # ---------- sayfa ----------
     @app.get("/")
-    def sayfa():
+    def page():
         return app.send_static_file("index.html")
 
     # ---------- API ----------
-    def incele(veri):
-        with sira.gir():
-            g = oku(veri())
-            return jsonify(model(g.img, g.bicim))
+    def analyze(read_data):
+        """Model pikselleri inceler; dosyanın kendi kaynak bilgisi (C2PA, meta veri) ayrıca okunup karta eklenir."""
+        with queue.enter():
+            data = read_data()
+            photo = read_photo(data)
+            card = with_provenance(model(photo.img, photo.file_format)["card"], read_provenance(data, photo.file_format))
+            return jsonify(card=card, text=explain(card), text_en=explain(card, "en"))
 
-    def govde():
+    def request_body():
         return request.get_data(cache=False)
 
-    def ornek_bul(kimlik):
-        return ornek[kimlik]["dosya"] if kimlik in ornek else abort(404)
+    def sample_file(sample_id):
+        return sample_by_id[sample_id]["file"] if sample_id in sample_by_id else abort(404)
 
-    @app.get(f"{KOK}/health")
-    def saglik():
-        return jsonify(service="realis", ready=model.hazir, failed=model.hata is not None)
+    @app.get(f"{API_ROOT}/health")
+    def health():
+        return jsonify(service="realis", ready=model.ready, failed=model.error is not None)
 
-    @app.post(f"{KOK}/analyses")
-    def analiz():
-        return incele(govde)
+    @app.post(f"{API_ROOT}/analyses")
+    def analyze_photo():
+        return analyze(request_body)
 
-    @app.post(f"{KOK}/previews")
-    def onizle():
-        with sira.gir():
-            return Response(onizleme(oku(govde()).img), mimetype="image/jpeg")
+    @app.post(f"{API_ROOT}/previews")
+    def preview():
+        with queue.enter():
+            return Response(make_preview(read_photo(request_body()).img), mimetype="image/jpeg")
 
-    @app.get(f"{KOK}/samples")
-    def ornek_listesi():
-        return jsonify([{k: x[k] for k in ("id", "ad", "dogru")} for x in ornek.values()])
+    @app.get(f"{API_ROOT}/samples")
+    def list_samples():
+        return jsonify([{k: x[k] for k in ("id", "name", "truth")} for x in sample_by_id.values()])
 
-    @app.get(f"{KOK}/samples/<kimlik>/image")
-    def ornek_resmi(kimlik):
-        return send_file(ornek_bul(kimlik))
+    @app.get(f"{API_ROOT}/samples/<sample_id>/image")
+    def sample_image(sample_id):
+        return send_file(sample_file(sample_id))
 
-    @app.post(f"{KOK}/samples/<kimlik>/analyses")
-    def ornek_analizi(kimlik):
-        return incele(ornek_bul(kimlik).read_bytes)
+    @app.post(f"{API_ROOT}/samples/<sample_id>/analyses")
+    def analyze_sample(sample_id):
+        return analyze(sample_file(sample_id).read_bytes)
 
-    @app.get(f"{KOK}/score-distribution")
-    def puan_dagilimi():
-        return jsonify(dagilim)
-
-    @app.get(f"{KOK}/openapi.json")
-    def belge():
-        return send_file(KLASOR / "openapi.json", mimetype="application/json")
+    @app.get(f"{API_ROOT}/openapi.json")
+    def api_document():
+        return send_file(HERE / "openapi.json", mimetype="application/json")
 
     return app

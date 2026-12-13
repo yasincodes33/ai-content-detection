@@ -4,5 +4,6 @@ werkzeug==3.1.9
 waitress==3.0.2
 pillow==13.0.0
 pillow-heif==1.9.0
+c2pa-python==0.39.1                 # dosyadaki kaynak kaydı (C2PA); yalnız okunur, internete bağlanmaz
 numpy==1.26.4
 pyyaml==6.0.3

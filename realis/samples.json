@@ -1,0 +1,5 @@
+[
+  {"id": "balloon", "path": "Midjourney_jpeg96/train/ai/417_midjourney_99.jpg", "truth": "ai", "name": {"tr": "Balon", "en": "Balloon"}},
+  {"id": "lakeside", "path": "BigGan_jpeg96/train/nature/n09332890_1948.jpg", "truth": "real", "name": {"tr": "Göl kenarı", "en": "Lakeside"}},
+  {"id": "coral", "path": "wukong_jpeg96/train/nature/n09256479_10303.jpg", "truth": "real", "name": {"tr": "Mercan", "en": "Coral"}}
+]

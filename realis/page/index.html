@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realis</title>
+<meta name="theme-color" content="#0b1f4b">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/site.css">
+<script src="/static/theme.js"></script>
+<script src="/static/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" id="skipLink" href="#app" data-t="skipLink"></a>
+<div class="desk"><div class="wrap">
+  <header class="bar">
+    <a class="logo" id="logo" href="#home"><img src="/static/logo.svg" width="38" height="38" alt=""><span>Realis<small data-t="tagline"></small></span></a>
+    <nav id="nav"><a href="#home"></a><a href="#how"></a><a href="#accuracy"></a><a href="#faq"></a><a href="#about"></a></nav>
+    <button type="button" class="theme" id="theme"></button>
+    <span class="seg" id="lang" role="group" aria-label="Dil / Language"><button type="button" data-d="tr" lang="tr" title="Türkçe">TR</button><button type="button" data-d="en" lang="en" title="English">EN</button></span>
+  </header>
+  <div id="app" data-s="start" tabindex="-1">
+    <div class="intro">
+      <div class="hi">
+        <h1 data-t="slogan"></h1>
+        <p class="l" data-t="intro"></p>
+        <span class="seg mode" id="mode" role="group"><button type="button" data-m="photo"></button><button type="button" data-m="video"><span></span><small></small></button></span>
+        <button class="drop" id="drop" type="button">
+          <svg id="dropIcon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="36" height="30" rx="5"/><circle cx="17" cy="20" r="3.5"/><path d="M7 35l11-10 8 7 6-6 9 8"/></svg>
+          <span id="dropText"></span><i data-t="choose"></i><em id="dropNote"></em><em id="dropLimit"></em>
+        </button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+      <div id="samples" hidden><p class="lead" data-t="samples"></p><div class="pick" id="pick"></div></div>
+    </div>
+    <div class="work">
+      <div class="left">
+        <div class="photo" id="photo"><img id="pic" alt=""><div class="sq"><div class="cells"></div><div class="beam"></div></div></div>
+        <div class="prog"><div class="steps" id="steps"><i></i><i></i><i></i></div>
+          <div class="say"><b id="stepText" role="status"></b><button type="button" id="skip" data-t="skip"></button></div></div>
+      </div>
+      <div class="panel" id="panel" tabindex="-1" role="region" aria-labelledby="headline">
+        <div class="ans"><span class="ic" id="icon"></span><div class="in i1"><h2 id="headline"></h2><p id="subtitle"></p></div></div>
+        <div class="in i2"><div class="ptr" id="ptr" aria-hidden="true"></div><div class="strip" id="strip" aria-hidden="true"><span></span><span></span><span></span></div></div>
+        <div class="blk in i3"><h3 data-t="reliability"></h3><p id="reliability"></p><div class="dots" id="dots" role="img"></div><p class="key" id="dotsKey"></p></div>
+        <div class="blk in i4"><h3 data-t="details"></h3><div id="scale"></div><dl id="detailList"></dl></div>
+      </div>
+      <div class="side"><div class="in i5"><h3 data-t="advice"></h3><p id="advice"></p><p class="truth" id="truth"></p></div><button class="again in i6" type="button" id="back" hidden></button><button class="again in i6" type="button" id="again" data-t="again"></button><button class="again secondary in i7" type="button" id="download" data-t="download"></button></div>
+    </div>
+    <section class="batch" id="batch" tabindex="-1" aria-labelledby="batchTitle">
+      <div class="bhead"><h2 id="batchTitle"></h2><button class="again bagain" type="button" id="batchAgain" data-t="again"></button></div>
+      <p class="bprog" id="batchProgress" role="status"></p>
+      <div class="bfilter" id="batchCounts" role="group"></div>
+      <p class="lead" id="batchHint"></p>
+      <ol class="blist" id="batchList"></ol>
+    </section>
+  </div>
+  <div class="title" id="title" tabindex="-1" hidden><h1 id="pageTitle"></h1><p id="pageNote"></p></div>
+</div></div>
+<main><div data-page="home"></div><div data-page="how" hidden></div><div data-page="accuracy" hidden></div><div data-page="faq" hidden></div><div data-page="about" hidden></div><div data-page="privacy" hidden></div></main>
+<footer><div class="wrap"><span data-t="footer"></span><span><a href="#faq" id="f1"></a><a href="#about" id="f2"></a><a href="#privacy" id="f3"></a></span></div></footer>
+</body>
+</html>

@@ -13,7 +13,8 @@ from sklearn.metrics import roc_auc_score
 
 MODULES = ["src.config", "src.utils", "src.data.jpeg_info", "src.data.listing", "src.data.fingerprint",
            "src.data.noise", "src.data.splits", "src.eval.metrics", "src.eval.protocols", "src.models.linear",
-           "src.features.degradations", "src.explain.patches", "src.explain.card", "src.explain.anlatim"]
+           "src.models.logistic", "src.features.transforms", "src.features.degradations", "src.explain.patches", "src.explain.card", "src.explain.wording",
+           "src.explain.provenance"]
 
 
 @pytest.mark.parametrize("name", MODULES)
@@ -188,38 +189,34 @@ def test_xai_patches():
     assert lap_energy(x).argmax() == 1 and tiles(x)[1].any() and not tiles(x)[2].any()
 
 
-def test_kanit_karti():
+def test_evidence_card():
     import json
     import xml.etree.ElementTree as ET
-    from src.explain.card import UYARI, esik_yukle, gosterge_svg, karar_ver, kart_yap, metin, s4_of, yogunluk, yuzde
-    e = esik_yukle()
-    assert abs(e.t4 + 1.1401) < 1e-4 and abs(1 / (1 + np.exp(-e.t4)) - 0.242) < 1e-3      # §8.32 KARAR: %2 bütçe
-    assert karar_ver(e.b, -9, e) == ("sahte", "g3") and karar_ver((e.a + e.b) / 2, -9, e) == ("emin değilim", "sinir")
-    assert karar_ver(e.a, e.t4 - 1e-6, e) == ("gerçek", "g3") and karar_ver(e.a, e.t4, e) == ("emin değilim", "g4")
-    assert karar_ver(5, 50, e) == ("sahte", "g3")                                # ikinci model yalnız gerçek tarafında
-    assert [yuzde(v) for v in (0.001, 0.034, 0.97, 0.995)] == ["%1'in altında", "%3", "%97", "%99'un üzerinde"]
-    L = np.zeros(9)
-    assert np.isclose(s4_of(L), np.log(8)) and s4_of(np.tile(L, (3, 1))).shape == (3,)
-    x = np.linspace(-24, 30, 109)
-    ref = {"x": x.tolist(), **{n: yogunluk(np.random.default_rng(0).normal(m, 4, 500), x, 1.0).tolist()
-                               for n, m in (("gercek", -9), ("sahte", 12), ("buyuk_gercek", -1))}}
-    gercekL, supheL = np.r_[9.0, np.zeros(8)], np.r_[0.0, 5, np.zeros(7)]
-    for s, L4, wh, karar, uy in ((9.0, supheL, (1024, 1024), "sahte", "BUYUK"), (1.0, supheL, (500, 375), "sahte", "KIRPMA"),
-                                 (-9.0, gercekL, (500, 375), "gerçek", "KAPSAM"), (-9.0, supheL, (300, 300), "emin değilim", "SUCLAMA_DEGIL"),
-                                 (0.42, gercekL, (300, 300), "emin değilim", "SUCLAMA_DEGIL"),
-                                 (-2.0, supheL, (4000, 3000), "emin değilim", "BUYUK_KARARSIZ")):
-        k = kart_yap(s, L4, wh, e)
-        assert json.loads(json.dumps(k)) == k and k["karar"] == karar
-        assert {uy, "K2", "OLASILIK"} <= set(k["uyarilar"]) <= set(UYARI)
-        assert ("BUYUK" in k["uyarilar"]) == (karar == "sahte" and min(wh) >= 1024)
-        assert ("BUYUK_KARARSIZ" in k["uyarilar"]) == (karar == "emin değilim" and min(wh) >= 1024)
-        assert ("SUPHE_ORANI" in k["uyarilar"]) == (k["neden"] == "g4" and min(wh) < 1024)
-        m = metin(k)
-        tum = " ".join([m["baslik"], *m["govde"], *m["uyarilar"], *(x for a in m["ayrinti"] for x in a)]).lower()
-        assert k["p_metin"].lower() in tum and "{" not in tum
-        assert not any(q in tum for q in ("sağ üst", "sol", "yüz ", "gölge", "kesinlikle", "dikkat etti"))    # yer adı, uydurma ayrıntı yok
-        for tema in ("acik", "koyu"):
-            svg = gosterge_svg(k, ref, e, tema)
-            ET.fromstring(svg)
-            assert ("stroke-dasharray=\"5 4\"" in svg) == k["goruntu"]["buyuk"]
-    assert kart_yap(9.0, supheL, (300, 300), e)["aile"]["ad"] == "Midjourney"
+    from src.explain.card import WARNINGS, decide, density, explain, gauge_svg, load_thresholds, make_card, percent
+    e = load_thresholds()
+    assert abs(e.a + 1.4007) < 1e-4 and abs(e.b - 1.0013) < 1e-4                       # G3-W2 sınırları (§8.38)
+    assert decide(e.b, e) == ("ai", "model") and decide((e.a + e.b) / 2, e) == ("unsure", "boundary")
+    assert decide(e.a, e) == ("real", "model") and decide(e.a + 1e-6, e) == ("unsure", "boundary")
+    assert [percent(v) for v in (0.001, 0.034, 0.97, 0.995)] == ["%1'in altında", "%3", "%97", "%99'un üzerinde"]
+    assert abs(make_card(0.0, (300, 300), e)["p_ai"] - 1 / (1 + np.exp(-e.intercept))) < 1e-6
+    z = make_card(0.0, (300, 300), e)["zones"]                                       # olasılık ölçeğindeki bölgeler kararla aynı
+    assert abs(z["unsure_from"] - 0.2384) < 1e-3 and abs(z["ai_from"] - 0.5223) < 1e-3
+    for s in np.linspace(-6, 6, 241):
+        k = make_card(s, (300, 300), e)
+        assert k["decision"] == ("ai" if k["p_ai"] >= z["ai_from"] else "unsure" if k["p_ai"] > z["unsure_from"] else "real")
+    x = np.arange(-24.0, 48.01, 0.5)
+    ref = {"x": x.tolist(), **{n: density(np.random.default_rng(0).normal(m, 4, 500), x, 1.0).tolist()
+                               for n, m in (("real", -9), ("ai", 12))}}
+    for s, wh, decision, warning in ((9.0, (4000, 3000), "ai", "CROP"), (1.5, (500, 375), "ai", "CROP"),
+                                     (-9.0, (500, 375), "real", "SCOPE"), (0.0, (300, 300), "unsure", "NOT_ACCUSATION"),
+                                     (-1.0, (4000, 3000), "unsure", "NOT_ACCUSATION")):
+        k = make_card(s, wh, e)
+        assert json.loads(json.dumps(k)) == k and (k["decision"], k["model"], k["version"]) == (decision, "g3w2", 6)
+        assert {warning, "OVERCONFIDENT", "ESTIMATE"} <= set(k["warnings"]) <= set(WARNINGS)
+        assert "g4" not in k and "large" not in k["image"] and "family" not in k    # G4, büyük boy kuralı ve "En yakın araç" yok
+        m = explain(k)
+        everything = " ".join([m["headline"], *m["body"], *m["advice"], *(x for a in m["details"] for x in a)]).lower()
+        assert k["p_text"].lower() in everything and "{" not in everything
+        assert not any(q in everything for q in ("sağ üst", "sol", "yüz ", "gölge", "kesinlikle", "dikkat etti"))    # yer adı, uydurma ayrıntı yok
+        for theme in ("light", "dark"):
+            ET.fromstring(gauge_svg(k, ref, e, theme))

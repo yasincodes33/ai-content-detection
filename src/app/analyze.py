@@ -1,42 +1,49 @@
-"""Görüntü → kanıt kartı (§8.32). Web arayüzünün tek giriş noktası: DINOv3-L/16, rc256, G3 ve G4 (dondurulmuş).
+"""Görüntü → kanıt kartı (§8.32, §8.43). Sitenin modele tek giriş noktası: DINOv3-L/16, rc256 ve G3-W2 (dondurulmuş,
+5 ağlık MLP topluluğu).
 
-Hat eğitim ve değerlendirmedekiyle aynı: RGB'ye çevrilir, EXIF yönü ve ICC uygulanmaz, kısa kenar 256, merkez kırpma.
+Hat eğitim ve değerlendirmedekiyle aynı: RGB'ye çevrilir, ICC uygulanmaz, kısa kenar 256, merkez kırpma. EXIF yönü
+siteye gelen fotoğrafta realis/photo.py'de uygulanır (G3-W2 düz okunmuş telefon fotoğraflarıyla da eğitildi).
 """
+import hashlib
+import json
+
 import numpy as np
 import torch
 from PIL import Image
 
-from src.config import ROOT
-from src.explain.card import SINIF, Esik, esik_yukle, kart_yap, metin
+from src.explain.card import ZONES_FILE, explain, load_thresholds, make_card
 from src.features.backbones import Backbone
 from src.features.preprocess import Preprocess, to_tensor
+from src.models.mlp import load_ensemble
 
 KEYS = ["L18_avg", "L23_avg", "L24_avg"]
+PARAMS_FILE = ZONES_FILE.parent / "params_g3w2.npz"
 
 
-class Analiz:
-    def __init__(self, device: str = "cuda", bb: Backbone | None = None):
-        self.bb = bb or Backbone("dinov3_l16", device)
+def load_head(device: str):
+    """Dondurulmuş G3-W2: dosyanın SHA256'sı bölge dosyasındakiyle aynı olmalı."""
+    expected = json.loads(ZONES_FILE.read_text(encoding="utf-8"))["sha256"]
+    if hashlib.sha256(PARAMS_FILE.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"{PARAMS_FILE.name} değişmiş: SHA256 bölge dosyasındakiyle aynı değil")
+    return load_ensemble(PARAMS_FILE, device)
+
+
+class Analyzer:
+    def __init__(self, device: str = "cuda", backbone: Backbone | None = None):
+        self.backbone = backbone or Backbone("dinov3_l16", device)
         self.prep = Preprocess("rc", 256)
-        self.esik: Esik = esik_yukle()
-        p = np.load(ROOT / "results" / "g2_g3" / "params_g3.npz")
-        self.w, self.b = p["w"].astype(np.float64), float(p["b"])
-        g4 = ROOT / "results" / "g4" / "full"
-        q, sc = np.load(g4 / "lr_1.00e-02.npz"), np.load(g4 / "scaler.npz")
-        self.W4, self.b4, self.mean4, self.scale4 = q["W"], q["b"], sc["mean"], sc["scale"]
-        if self.W4.shape != (len(SINIF), len(self.w)):
-            raise ValueError(f"G4 boyutu {self.W4.shape}")
+        self.thresholds = load_thresholds()
+        self.head = load_head(device)
 
     @torch.inference_mode()
-    def skorla(self, img: Image.Image) -> tuple[float, np.ndarray]:
-        """(G3 skoru s, G4 lojitleri [9])."""
+    def score(self, img: Image.Image) -> float:
+        """G3-W2 skoru s."""
         x = to_tensor(self.prep.geometry(img.convert("RGB")))[None]
-        f = self.bb(x)
-        v = np.concatenate([f[k][0].float().cpu().numpy() for k in KEYS]).astype(np.float64)
-        return float(v @ self.w + self.b), ((v - self.mean4) / self.scale4) @ self.W4.T + self.b4
+        out = self.backbone(x)
+        v = np.concatenate([out[k][0].float().cpu().numpy() for k in KEYS])
+        return float(self.head(v[None].astype(np.float32))[0])
 
-    def __call__(self, img: Image.Image, bicim: str | None = None) -> dict:
-        """{"kart": …, "metin": Türkçe metin, "metin_en": İngilizce metin}"""
-        s, L4 = self.skorla(img)
-        k = kart_yap(s, L4, img.size, self.esik, bicim)
-        return {"kart": k, "metin": metin(k), "metin_en": metin(k, "en")}
+    def __call__(self, img: Image.Image, file_format: str | None = None) -> dict:
+        """{"card": kanıt kartı, "text": Türkçe metin, "text_en": İngilizce metin}"""
+        card = make_card(self.score(img), img.size, self.thresholds, file_format)
+        return {"card": card, "text": explain(card), "text_en": explain(card, "en")}

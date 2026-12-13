@@ -7,7 +7,7 @@ on:
     - cron: "0 6 * * 1"
   push:
     branches: [main]
-    paths: ["realis/requirements.txt", ".github/workflows/guvenlik.yml"]
+    paths: ["realis/requirements.txt", ".github/workflows/security.yml"]
   workflow_dispatch:
 
 permissions:

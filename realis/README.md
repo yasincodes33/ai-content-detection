@@ -21,26 +21,27 @@ Testler: `realis\.venv\Scripts\python.exe -m pytest tests realis`
 ai-content-detection/
 ├── realis/               SİTE: kullanıcının gördüğü ve kullandığı her şey
 │   ├── Realis.bat        Siteyi açan dosya (çift tıklanır)
-│   ├── sunucu.py         Siteyi başlatır ve penceresini açar
+│   ├── server.py         Siteyi başlatır ve penceresini açar
 │   ├── api.py            REST API: fotoğrafı alır, modele verir, sonucu geri yollar
 │   ├── openapi.json      API'nin belgesi
-│   ├── guvenlik.py       Güvenlik kuralları: izinler, yasaklar, analiz sırası
-│   ├── fotograf.py       Yüklenen dosyayı denetler ve okur (biçim, boyut, yön)
-│   ├── ornekler.json     Ana sayfadaki üç örnek resmin listesi
+│   ├── security.py       Güvenlik kuralları: izinler, yasaklar, analiz sırası
+│   ├── photo.py          Yüklenen dosyayı denetler ve okur (biçim, boyut, yön)
+│   ├── samples.json      Ana sayfadaki üç örnek resmin listesi
 │   ├── requirements.txt  Sitenin paketleri
 │   ├── test_realis.py    Sitenin otomatik testleri
-│   └── sayfa/            Tarayıcıda görünen kısım
+│   └── page/             Tarayıcıda görünen kısım
 │       ├── index.html    Sayfanın iskeleti
 │       ├── site.css      Görünüm: renkler, yazılar, animasyon
 │       ├── site.js       Davranış: yükleme, dil ve tema, sonucu gösterme ve indirme
-│       ├── tema.js       Seçilmiş temayı sayfa çizilmeden uygular
-│       ├── metin.json    Türkçe ve İngilizce bütün sayfa yazıları
-│       └── logo.svg, simge-*.png, manifest.webmanifest   Logo ve uygulama simgesi
+│       ├── theme.js      Seçilmiş temayı sayfa çizilmeden uygular
+│       ├── text.json     Türkçe ve İngilizce bütün sayfa yazıları
+│       └── logo.svg, icon-*.png, manifest.webmanifest   Logo ve uygulama simgesi
 │
 └── src/                  MODEL: sitenin arkasında çalışan kısım (sitenin kullandıkları)
     ├── features/         Fotoğrafı DINOv3 ile sayılara çevirir
     ├── app/analyze.py    Sayılardan puanı hesaplar
-    └── explain/          Kararı verir (card.py) ve cümlelere çevirir (anlatim.py)
+    └── explain/          Kararı verir (card.py), dosyadaki kaynak kaydını okur (provenance.py) ve cümlelere çevirir
+                          (wording.py)
 ```
 
 Site modeli kullanır, model siteyi bilmez: `realis/` silinse de model çalışmaya devam eder.
@@ -58,7 +59,6 @@ Adres ve fiil ne yapılacağını söyler; sonuç JSON olarak döner. Ayrıntıl
 | `GET /api/v1/samples` | Örnek fotoğraflar |
 | `GET /api/v1/samples/{id}/image` | Örneğin resmi |
 | `POST /api/v1/samples/{id}/analyses` | Örneği inceler |
-| `GET /api/v1/score-distribution` | Puan grafiğinin verisi |
 
 Hiçbir fotoğraf ya da sonuç saklanmadığı için "sonucu sonra getir" ya da "sil" adresi yoktur. Hatalar RFC 9457
 biçimindedir: `{"title", "status", "code"}`.
@@ -67,23 +67,40 @@ biçimindedir: `{"title", "status", "code"}`.
 
 - **Yalnız bu bilgisayar:** Sunucu 127.0.0.1'i dinler; başka adla ya da başka bir siteden gelen istek 403 alır.
 - **Fotoğraf saklanmaz:** Yalnız bellekte açılır; diske yazılmaz, internete gönderilmez. Çerez, üyelik ve veritabanı yok.
+- **Kaynak kaydı çevrimdışı okunur:** İnternetteki kayıt adresleri (remote manifest) ve sertifika iptal sorgusu (OCSP)
+  kapalı; testi var. İmza ve görüntünün imzadan sonra değişmediği doğrulanır, sertifika bir güven listesine bakılmaz.
 - **Dosya denetimi:** En çok 20 MB ve 120 milyon piksel; yalnız JPEG, PNG, WebP ve HEIC okuyucuları açık.
 - **Analiz sırası:** Aynı anda tek fotoğraf açılır, en çok altı istek bekler; fazlası 429 alır. 12 adet 100 megapiksellik
   resimle bellek en çok 2,4 GB (sıradan önce 9,5 GB).
 - **Tarayıcı kuralları:** CSP yalnız sitenin kendi dosyalarına izin verir; satır içi kod ve stil yasak. Kamera, mikrofon ve
   konum kapalı; site başka bir sayfaya gömülemez.
-- **Paketler:** `guvenlik.yml` her pazartesi sitenin paketlerinde bilinen açık arar (pip-audit). PyTorch taramaya girmez: Site
+- **Paketler:** `security.yml` her pazartesi sitenin paketlerinde bilinen açık arar (pip-audit). PyTorch taramaya girmez: Site
   dışarıdan model dosyası açmaz.
 
 ## Bir fotoğraf yüklenince
 
 1. `site.js` fotoğrafı API'ye yollar ve tarama animasyonunu başlatır; `api.py` isteği sıraya alır.
-2. `fotograf.py` dosyayı açar; bozuk, çok büyük ya da desteklenmeyen dosyayı geri çevirir, yan duran fotoğrafı düzeltir.
+2. `photo.py` dosyayı açar; bozuk, çok büyük ya da desteklenmeyen dosyayı geri çevirir, yan duran fotoğrafı düzeltir.
 3. `src/features/` fotoğrafı küçültür ve DINOv3 ile 3.072 sayıya çevirir.
-4. `src/app/analyze.py` bu sayılardan iki modelin puanını hesaplar.
-5. `src/explain/card.py` puana göre kararı verir: gerçek, kararsız ya da yapay zekâ.
-6. `src/explain/anlatim.py` kararı Türkçe ve İngilizce cümlelere çevirir.
-7. `site.js` sonucu ekranda gösterir.
+4. `src/app/analyze.py` bu sayılardan G3-W2'nin puanını hesaplar: Beş küçük sinir ağının ortalaması (dosyanın SHA256'sı
+   denetlenir, değişmişse site açılmaz).
+5. `src/explain/card.py` puanı iki sınırla karşılaştırır (`results/g3w/zones_g3w2.json`): Üst sınırın üstü yapay zekâ,
+   alt sınırın altı gerçek, arası kararsız.
+6. `src/explain/provenance.py` dosyanın içindeki kaynak kaydına (C2PA) ve meta veriye bakar: IPTC "yapay zekâ üretti"
+   alanı, Çin'in zorunlu AIGC etiketi (GB 45438-2025), Stable Diffusion / ComfyUI / InvokeAI / Fooocus / SwarmUI notları,
+   Midjourney'nin Job ID'si ve yazılım adı. Hangi aracın ne yazdığı dosyanın başındaki açıklamada. İmzalı ya da imzasız bir
+   yapay zekâ etiketi varsa karar "yapay zekâ" olur, modelin kendi kararı da kartta kalır. Kamera imzası ve diğer kayıtlar
+   yalnız gösterilir. Etiket yoksa bu hiçbir şey söylemez: WhatsApp, Instagram ve ekran görüntüsü kaydı siler.
+7. `src/explain/wording.py` kararı Türkçe ve İngilizce cümlelere çevirir.
+8. `site.js` sonucu ekranda gösterir.
+
+**Toplu inceleme:** Birden çok fotoğraf seçilir, bırakılır ya da yapıştırılırsa en çok 10'u alınır (`MAX_BATCH`, `site.js`).
+Fotoğraflar API'ye yine tek tek ve sırayla gider; sunucu tarafında yeni bir uç nokta yok. Sonuçlar küçük resimli bir
+listede görünür; birine tıklanınca yukarıdaki tek sonuç kartı açılır. Karar dosyadaki yapay zekâ etiketinden
+geldiyse satırda iki sonuç yazar: "Etiket: Yapay zekâ · Kling" ve altında modelin kendi kararı ("Model: Gerçek"). Sunucunun sırası (aynı anda bir fotoğraf, en çok 6
+bekleyen) değişmedi; sıra doluysa sayfa birkaç saniye bekleyip yeniden dener. Listenin üstündeki sayaçlar ("Tümü",
+"Gerçek", "Kararsız", "Yapay zekâ") aynı zamanda süzgeçtir: Birine tıklanınca yalnız o sonuç görünür, yeniden
+tıklanınca hepsi. "Başka fotoğraf dene" düğmesi başlığın yanında durur.
 
 ## Kullanılan teknolojiler
 
@@ -92,6 +109,7 @@ biçimindedir: `{"title", "status", "code"}`.
 | Sayfa | HTML, CSS, JavaScript | Görünüm ve davranış; hazır arayüz kütüphanesi kullanılmadı |
 | Sunucu | Python 3.12, Flask, waitress | REST API; sayfa ile model arasındaki bağlantı |
 | Fotoğraf okuma | Pillow, pillow-heif | JPG, PNG, WebP ve iPhone'un HEIC biçimi |
+| Kaynak kaydı | c2pa-python (C2PA) | Dosyadaki imzalı kaydı okur ve imzayı doğrular; internete bağlanmaz |
 | Model | PyTorch, Hugging Face Transformers, DINOv3-L/16 | Fotoğrafı sayılara çevirir |
 | Karar | Lojistik regresyon (scikit-learn ile eğitildi), NumPy | Sayılardan puanı hesaplar |
 | Test | pytest, GitHub Actions, pip-audit | Kodun bozulup bozulmadığını ve paketlerde açık olup olmadığını denetler |

@@ -1,0 +1,674 @@
+{
+ "tr": {
+  "nav": [
+   "Ana sayfa",
+   "Nasıl çalışır?",
+   "Ne kadar doğru?",
+   "Sorular",
+   "Hakkında"
+  ],
+  "navLabel": "Sayfalar",
+  "intro": "Fotoğrafı yükleyin, Realis yapay zekâ izi arasın. Sonucu, ne kadar güvenilir olduğuyla birlikte görün.",
+  "modes": [
+   "Fotoğraf",
+   "Video",
+   "Yakında",
+   "Tür seçimi"
+  ],
+  "videoDrop": "Video denetimi yakında",
+  "videoNote": "Bahar döneminde burada açılacak",
+  "drop": "Fotoğrafı buraya bırakın ya da yapıştırın (Ctrl+V)",
+  "choose": "Fotoğraf seç",
+  "private": "Fotoğraf bu bilgisayardan çıkmaz ve kaydedilmez",
+  "samples": "Ya da üç sonucu gösteren örneklerden birini deneyin",
+  "skip": "Animasyonu geç",
+  "steps": [
+   "Fotoğraf hazırlanıyor",
+   "Model 256 parçayı inceliyor",
+   "Puan hesaplanıyor"
+  ],
+  "seg": [
+   "Gerçek",
+   "Kararsız",
+   "Yapay zekâ"
+  ],
+  "reliability": "Bu sonuç ne kadar güvenilir?",
+  "details": "Ayrıntılar",
+  "advice": "Şimdi ne yapılabilir?",
+  "again": "Başka fotoğraf dene",
+  "dotsKey": "İşaretli noktalar modelin yanıldıkları",
+  "headlines": [
+   "Büyük olasılıkla gerçek",
+   "Model kararsız kaldı",
+   "Büyük olasılıkla yapay zekâ"
+  ],
+  "meanings": [
+   "Üç sonuç, üç anlam",
+   "Sonuç şeridi, modelin kararına göre renk alır.",
+   [
+    "Model fotoğrafta yapay zekâ izi bulamadı. Çok yeni araçların izini kaçırmış olabilir.",
+    "Puan iki sonucun arasındaki belirsiz bölgede kaldı. Bu bir suçlama değildir.",
+    "Model yapay zekâ izi buldu. Puan karar sınırına yakınsa başlık “Yapay zekâ olabilir” olur."
+   ]
+  ],
+  "mistakes": [
+   "Model ne sıklıkla yanılıyor?",
+   "Her grupta 100 nokta, 100 görüntü demek. İşaretli noktalar modelin yanıldıkları.",
+   [
+    [
+     "Fotoğraf makinesi ve telefon fotoğrafları",
+     "Doğrudan makineden ya da telefondan gelen fotoğraflar: Model 100 fotoğraftan 3’ünü yapay zekâ sandı.",
+     3
+    ],
+    [
+     "İnternetteki gerçek fotoğraflar",
+     "Model 100 fotoğraftan 14’ünü yapay zekâ sandı.",
+     14
+    ],
+    [
+     "İnternetteki yapay zekâ görüntüleri",
+     "Model 100 görüntüden 28’ini gerçek sandı. En yeni araçların doğrudan çıktılarında bu sayı 18.",
+     28
+    ]
+   ],
+   "Bütün ölçümleri gör"
+  ],
+  "work": [
+   "Arkasındaki çalışma",
+   [
+    [
+     "2,7 milyon",
+     "görüntülük veri havuzu"
+    ],
+    [
+     "276 bin",
+     "görüntüyle eğitim"
+    ],
+    [
+     "90’dan fazla",
+     "yapay zekâ modeli tanıtıldı"
+    ],
+    [
+     "8",
+     "sınav kümesiyle sınandı"
+    ]
+   ]
+  ],
+  "after": [
+   "Sonucu aldıktan sonra",
+   "Realis bir ipucu verir, son sözü söylemez. Şüpheli bir fotoğrafta şunlar da işe yarar:",
+   [
+    [
+     "İlk paylaşımı bulun",
+     "Tersine görsel aramayla fotoğrafın ilk nerede çıktığına bakın."
+    ],
+    [
+     "Kaynağa sorun",
+     "Fotoğrafı kimin, ne zaman çektiğini öğrenmeye çalışın."
+    ],
+    [
+     "Başka kareler arayın",
+     "Gerçek bir olayın genellikle farklı açılardan fotoğrafı olur."
+    ],
+    [
+     "Tek başına kanıt saymayın",
+     "Sonucu öteki bilgilerle birlikte değerlendirin."
+    ]
+   ]
+  ],
+  "video": [
+   "Video denetimi geliyor",
+   "Bahar döneminde aynı site yapay zekâ ile üretilmiş videoları da inceleyecek.",
+   "Nasıl çalıştığını gör"
+  ],
+  "how": [
+   "Nasıl çalışır?",
+   "Yüklenen fotoğraf dört adımda incelenir. Dosyada yapay zekâ etiketi varsa o da okunur ve sonuç etikete göre verilir. Adımların hepsi bu bilgisayarda çalışır.",
+   [
+    [
+     "Fotoğraf hazırlanır",
+     "Fotoğraf küçültülür ve ortasındaki kare seçilir. Yan çekilmiş telefon fotoğrafları önce düzeltilir. Kenarlarda kalan kısım incelenmez."
+    ],
+    [
+     "Model 256 parçayı inceler",
+     "Kare 16 × 16 küçük parçaya ayrılır. DINOv3 adlı model bütün parçalara birlikte bakar ve görüntünün sayısal bir özetini çıkarır. Hangi parçanın şüpheli olduğunu söylemez."
+    ],
+    [
+     "Puan hesaplanır",
+     "Beş küçük sinir ağı bu özete bakıp birer puan verir; ortalamaları görüntünün puanıdır. Puan üst sınırın üstündeyse sonuç “yapay zekâ”, alt sınırın altındaysa “gerçek”, arasındaysa “kararsız” olur."
+    ],
+    [
+     "Şerit renk alır",
+     "Sonuç üç renkten biriyle gösterilir: Mavi gerçek, gri kararsız, turuncu yapay zekâ. Yanında modelin benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
+    ]
+   ],
+   [
+    "Puan"
+   ],
+   "Neden ısı haritası yok?",
+   "Pek çok araç, fotoğrafın “şüpheli” yerlerini renklendirir. Bu projede de böyle bir harita yapıldı ve dört testten geçirildi. Harita dört testin üçünde başarısız oldu: Yapıştırılan sahte bir parçayı rastgele tahminden daha iyi gösteremedi.",
+   "Yanlış yeri gösteren bir harita, hiç harita olmamasından daha yanıltıcıdır. Bu yüzden siteye konmadı; onun yerine modelin ölçülmüş hata oranı gösteriliyor."
+  ],
+  "accuracy": [
+   "Ne kadar doğru?",
+   "Model tanıdığı türden görüntülerde çok başarılı; internette dolaşan ve en yeni araçlardan gelen görüntülerde daha zayıf. Hepsi burada.",
+   [
+    "Model “gerçek” dedi",
+    "Model kararsız kaldı",
+    "Model “yapay zekâ” dedi"
+   ],
+   "Gerçek fotoğraflarda mavi ne kadar uzunsa o kadar iyi",
+   "Yapay zekâ görüntülerinde turuncu ne kadar uzunsa o kadar iyi",
+   [
+    "Modelin tanıdığı türden",
+    "Telefonla çekilmiş",
+    "Fotoğraf makinesiyle çekilmiş",
+    "İnternette dolaşan"
+   ],
+   [
+    "Modelin tanıdığı araçlardan",
+    "Stable Diffusion 2.1, XL ve 3",
+    "DALL·E 3",
+    "Midjourney v6",
+    "Yeni araçlar",
+    "En yeni araçlar (2025–2026)",
+    "İnternette dolaşan"
+   ],
+   "fotoğraf",
+   "görüntü",
+   "Sayılar yüzdedir ve yuvarlanmıştır. Hepsi 12 Aralık’taki tek seferlik sınavdan: Model ve karar sınırları bu sınav görüntüleri kullanılmadan seçildi."
+  ],
+  "faq": [
+   "Sık sorulan sorular",
+   "Sonucu okurken en çok merak edilenler.",
+   [
+    [
+     "Sonuç kesin mi?",
+     "Hayır. Model bir tahmin yapar ve yanılabilir. Bu yüzden her sonucun altında benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
+    ],
+    [
+     "Yüklenen fotoğraf nereye gidiyor?",
+     "Hiçbir yere. Fotoğraf yalnız bu bilgisayarda incelenir, diske kaydedilmez ve internete gönderilmez."
+    ],
+    [
+     "Model neden bazen kararsız kalıyor?",
+     "Puan iki karar sınırının arasında kaldığında model tahmin yürütmez. Yanlış bir cevap vermektense kararsız kaldığını söyler."
+    ],
+    [
+     "Gerçek bir fotoğrafa neden “yapay zekâ” diyebiliyor?",
+     "Model bir tahmin yapar ve yanılabilir. İnternette dolaşan fotoğraflarda daha sık yanılıyor: 100 fotoğraftan yaklaşık 14’ünü yapay zekâ sandı. Doğrudan fotoğraf makinesinden ya da telefondan gelen fotoğraflarda bu sayı 3."
+    ],
+    [
+     "Fotoğrafın yalnız bir kısmı değiştirildiyse anlar mı?",
+     "Büyük olasılıkla hayır. Model, baştan sona yapay zekâ ile üretilmiş görüntüleri tanımak için eğitildi."
+    ],
+    [
+     "Çizim ve ekran görüntülerinde çalışır mı?",
+     "Bunlarla denenmedi. Model fotoğraflarla eğitildiği için sonuç güvenilir olmayabilir."
+    ],
+    [
+     "Dosyadaki yapay zekâ etiketine de bakıyor mu?",
+     "Evet. Birçok araç ürettiği dosyaya imzalı bir kaynak kaydı (C2PA) ya da etiket ekler: ChatGPT, Gemini, Adobe Firefly, Microsoft Designer, Dreamina ve Grok imzalı kayıt; Meta AI ve Midjourney etiket; Kling, Qwen ve Tencent Yuanbao gibi Çin araçları zorunlu Çin etiketini yazar. Stable Diffusion, ComfyUI ve benzeri programların notları da tanınır. Realis bunları bu bilgisayarda okur. Yapay zekâ etiketi varsa sonuç ona göre verilir, modelin kendi sonucu da yazılır. WhatsApp, Instagram ve ekran görüntüsü bu kaydı siler; etiket olmaması görüntünün gerçek olduğu anlamına gelmez."
+    ],
+    [
+     "Hangi dosyalar yüklenebilir?",
+     "JPG, PNG, WebP ve HEIC; en çok 20 MB. Kısa kenarın en az 128 piksel olması gerekir. Tek seferde en çok 10 fotoğraf seçilebilir; fotoğraflar sırayla incelenir."
+    ],
+    [
+     "Videoları da inceliyor mu?",
+     "Henüz değil. Video denetimi bahar döneminde eklenecek."
+    ]
+   ]
+  ],
+  "about": [
+   "Hakkında",
+   "Projenin amacı, verileri ve kullanım koşulları.",
+   [
+    "Proje",
+    "Realis, bir bilgisayar mühendisliği bitirme projesidir (2026–2027). Amaç, yapay zekâ ile üretilmiş görüntü ve videoları ayırt eden ve kararını açıklayan bir sistem geliştirmektir."
+   ],
+   [
+    "İsim nereden geliyor?",
+    "Realis, Latince kökenli bir sözcüktür ve “gerçek” demektir. Dil biliminde gerçekleşmiş olayları anlatan kipin de adıdır."
+   ],
+   [
+    [
+     "Model ve veriler",
+     "Görüntüler DINOv3 ile incelenir. Eğitimde GenImage, OpenFake, GPTtrace ve FODB; sınamalarda GenImage, OpenFake ve FODB’nin ayrılmış bölümleri ile MS COCOAI, WildAIGC-Bench ve frontier-image-video-bench veri setleri kullanıldı."
+    ],
+    [
+     "Kullanım koşulları",
+     "Site ücretsiz, reklamsız ve ticari olmayan akademik bir çalışmadır. Sonuçlar birer tahmindir; kanıt olarak kullanılamaz."
+    ],
+    [
+     "Gizlilik",
+     "Fotoğraf yalnız bu bilgisayarda incelenir. Diske kaydedilmez, internete gönderilmez."
+    ]
+   ]
+  ],
+  "footer": "Realis · Sonuçlar tahmindir, kanıt değildir.",
+  "title": "Realis · Yapay zekâ görüntü ve video denetimi",
+  "tagline": "Yapay zekâ görüntü ve video denetimi",
+  "dotsLabel": "100 noktadan {n} tanesi işaretli",
+  "imageAlt": "İncelenen görüntü",
+  "preparing": "Model hazırlanıyor; ilk açılış biraz sürebilir",
+  "truth": {
+   "real": "Bu örneğin aslı: Gerçek bir fotoğraf.",
+   "ai": "Bu örneğin aslı: Yapay zekâ ile üretilmiş bir görüntü."
+  },
+  "errors": {
+   "empty": "Dosya boş görünüyor. Başka bir fotoğraf deneyin.",
+   "too_large": "Dosya 20 MB’tan büyük. Daha küçük bir fotoğraf deneyin.",
+   "unsupported_format": "Bu dosya türü açılamıyor. JPG, PNG, WebP ya da HEIC yükleyin.",
+   "damaged": "Dosya bozuk ya da yarım inmiş olabilir. Başka bir kopyasını deneyin.",
+   "too_many_pixels": "Fotoğraf çok büyük. En çok 120 megapiksel yüklenebilir.",
+   "too_small": "Fotoğraf çok küçük. Kısa kenarı en az 128 piksel olmalı.",
+   "model": "Model çalıştırılamadı. Siyah pencereyi kapatıp Realis’i yeniden açın.",
+   "network": "Realis’e ulaşılamadı. Siyah pencere kapanmışsa Realis’i yeniden açın.",
+   "bad_request": "İstek tamamlanamadı. Sayfayı yenileyip yeniden deneyin.",
+   "video": "Video denetimi henüz açılmadı; bahar döneminde eklenecek.",
+   "busy": "Site şu anda yoğun. Birkaç saniye sonra yeniden deneyin.",
+   "forbidden": "Bu istek güvenlik nedeniyle engellendi. Sayfayı yenileyip yeniden deneyin."
+  },
+  "slogan": "Gerçek mi, yapay zekâ mı?",
+  "theme": [
+   "Koyu temaya geç",
+   "Açık temaya geç"
+  ],
+  "download": "Sonucu resim olarak indir",
+  "skipLink": "İçeriğe geç",
+  "privacy": [
+   "Gizlilik",
+   "Realis hakkınızda hiçbir bilgi toplamaz.",
+   [
+    [
+     "Fotoğrafınız",
+     "Yalnız bu bilgisayarın belleğinde incelenir. Diske kaydedilmez, internete gönderilmez; inceleme bitince saklanmaz. Dosyanın içindeki kaynak kaydı da burada okunur; kayıt internetteki bir adresi gösterse bile o adres açılmaz."
+    ],
+    [
+     "Hesap ve takip",
+     "Üyelik, çerez, reklam ve ziyaretçi takibi yoktur."
+    ],
+    [
+     "Tarayıcıda hatırlananlar",
+     "Yalnız dil ve tema seçiminiz. Bunlar da bu bilgisayardan çıkmaz."
+    ],
+    [
+     "İndirdiğiniz sonuçlar",
+     "Sonucu indirirseniz resim yalnız bilgisayarınıza kaydedilir. İçinde fotoğraf da bulunur; paylaşmadan önce bunu unutmayın."
+    ],
+    [
+     "Başkalarının fotoğrafları",
+     "Sonuç kesin değildir. Başkasının fotoğrafı için çıkan sonucu o kişiyi suçlamak için kullanmayın."
+    ],
+    [
+     "İnternete açılınca",
+     "Site ileride internette yayımlanırsa bu sayfa yeni duruma göre güncellenecek."
+    ]
+   ]
+  ],
+  "batch": [
+   "Toplu inceleme",
+   "{done} / {total} fotoğraf incelendi.",
+   "En çok {max} fotoğraf birlikte incelenir; ilk {max} fotoğraf alındı.",
+   "Sırada",
+   "İnceleniyor",
+   "Listeye dön",
+   "Yalnız bir sonucu görmek için üstteki sayılardan birine, ayrıntılı sonuç için bir fotoğrafa tıklayın.",
+   "Tek seferde en çok {max} fotoğraf seçebilirsiniz",
+   "{n} fotoğrafta yapay zekâ etiketi bulundu; bunlarda sonuç etikete göre verildi."
+  ],
+  "scale": [
+   "Modelin yapay zekâ olasılığı",
+   "Bu fotoğraf",
+   "Olasılık hangi renkli bölgeye düşerse model o sonucu verir.",
+   "%1'in altında",
+   "%99'un üzerinde"
+  ],
+  "batchLabel": [
+   "Etiket",
+   "Model",
+   "Yapay zekâ düzenlemesi"
+  ],
+  "batchFilter": [
+   "Sonuca göre süz",
+   "Tümü"
+  ]
+ },
+ "en": {
+  "nav": [
+   "Home",
+   "How it works",
+   "How accurate is it?",
+   "FAQ",
+   "About"
+  ],
+  "navLabel": "Pages",
+  "intro": "Upload a photo and Realis will look for signs of AI. You also see how far you can trust the result.",
+  "modes": [
+   "Photo",
+   "Video",
+   "Soon",
+   "Media type"
+  ],
+  "videoDrop": "Video checks are coming soon",
+  "videoNote": "They will open here in the spring term",
+  "drop": "Drop your photo here or paste it (Ctrl+V)",
+  "choose": "Choose a photo",
+  "private": "Your photo stays on this computer and is not saved",
+  "samples": "Or try an example of each result",
+  "skip": "Skip animation",
+  "steps": [
+   "Preparing the photo",
+   "The model is examining 256 patches",
+   "Calculating the score"
+  ],
+  "seg": [
+   "Real",
+   "Undecided",
+   "AI"
+  ],
+  "reliability": "How far can you trust this?",
+  "details": "Details",
+  "advice": "What can you do now?",
+  "again": "Try another photo",
+  "dotsKey": "Marked dots are the model’s mistakes",
+  "headlines": [
+   "Likely real",
+   "The model is undecided",
+   "Likely AI-generated"
+  ],
+  "meanings": [
+   "Three results, three meanings",
+   "The result strip takes its colour from the model’s decision.",
+   [
+    "The model found no signs of AI. It may have missed traces left by very new tools.",
+    "The score fell in the uncertain zone between the two answers. This is not an accusation.",
+    "The model found signs of AI. If the score is close to the decision line, the heading becomes “Possibly AI-generated”."
+   ]
+  ],
+  "mistakes": [
+   "How often is the model wrong?",
+   "Each group of 100 dots stands for 100 images. Marked dots are the model’s mistakes.",
+   [
+    [
+     "Camera and phone photos",
+     "Photos straight from a camera or phone: The model mistook 3 in 100 photos for AI.",
+     3
+    ],
+    [
+     "Real photos found online",
+     "The model mistook 14 in 100 photos for AI.",
+     14
+    ],
+    [
+     "AI images found online",
+     "The model mistook 28 in 100 images for real. For images straight from the newest AI tools, it mistook 18.",
+     28
+    ]
+   ],
+   "See all measurements"
+  ],
+  "work": [
+   "The work behind it",
+   [
+    [
+     "2.7 million",
+     "images in the data pool"
+    ],
+    [
+     "276,000",
+     "images used for training"
+    ],
+    [
+     "Over 90",
+     "AI models learned"
+    ],
+    [
+     "8",
+     "test sets"
+    ]
+   ]
+  ],
+  "after": [
+   "After you get a result",
+   "Realis gives you a clue, not the final word. With a suspicious photo, these also help:",
+   [
+    [
+     "Find the first post",
+     "Use reverse image search to see where the photo first appeared."
+    ],
+    [
+     "Ask the source",
+     "Try to find out who took the photo and when."
+    ],
+    [
+     "Look for other shots",
+     "Real events are usually photographed from several angles."
+    ],
+    [
+     "Do not treat it as proof",
+     "Weigh the result together with everything else you know."
+    ]
+   ]
+  ],
+  "video": [
+   "Video checks are coming",
+   "In the spring term, this site will also examine AI-generated videos.",
+   "See how it works"
+  ],
+  "how": [
+   "How it works",
+   "Your photo is examined in four steps, all on this computer. If the file carries an AI label, it is read too and the result follows the label.",
+   [
+    [
+     "The photo is prepared",
+     "The photo is made smaller and its central square is selected. Sideways phone photos are straightened first. The edges are not examined."
+    ],
+    [
+     "The model examines 256 patches",
+     "The square is split into 16 × 16 small patches. A model called DINOv3 looks at all of them together and sums up the image in numbers. It does not say which patch is suspicious."
+    ],
+    [
+     "The score is calculated",
+     "Five small neural networks look at this summary and each gives a score; their average is the image’s score. Above the upper line the result is “AI”, below the lower line it is “real”, and in between it is “undecided”."
+    ],
+    [
+     "The strip takes a colour",
+     "The result is one of three colours: blue for real, grey for undecided, orange for AI. Next to it, you see how often the model is wrong on similar photos."
+    ]
+   ],
+   [
+    "Score"
+   ],
+   "Why is there no heat map?",
+   "Many tools colour the “suspicious” parts of a photo. This project built such a map too, and put it through four tests. It failed three of them: it could not point to a pasted fake patch any better than chance.",
+   "A map that points to the wrong place is more misleading than no map at all. So it was left out, and the model’s measured error rate is shown instead."
+  ],
+  "accuracy": [
+   "How accurate is it?",
+   "The model does very well on the kinds of images it knows, and worse on images found online or made by the newest tools. All of it is here.",
+   [
+    "Model said “real”",
+    "Model was undecided",
+    "Model said “AI”"
+   ],
+   "For real photos, the longer the blue, the better",
+   "For AI images, the longer the orange, the better",
+   [
+    "The kind the model knows",
+    "Taken with a phone",
+    "Taken with a camera",
+    "Found online"
+   ],
+   [
+    "From tools the model knows",
+    "Stable Diffusion 2.1, XL and 3",
+    "DALL·E 3",
+    "Midjourney v6",
+    "Newer tools",
+    "Newest tools (2025–2026)",
+    "Found online"
+   ],
+   "photos",
+   "images",
+   "Figures are rounded percentages. All come from a one-off test on 12 December: The model and its decision lines were chosen without using these test images."
+  ],
+  "faq": [
+   "Frequently asked questions",
+   "What people most often ask when reading a result.",
+   [
+    [
+     "Is the result certain?",
+     "No. The model makes an estimate and can be wrong. That is why every result shows how often it is wrong on similar photos."
+    ],
+    [
+     "Where does my photo go?",
+     "Nowhere. It is examined only on this computer, never saved to disk and never sent over the internet."
+    ],
+    [
+     "Why is the model sometimes undecided?",
+     "When the score falls between the two decision lines, the model does not guess. It would rather say it is undecided than give a wrong answer."
+    ],
+    [
+     "Why might it call a real photo AI?",
+     "The model makes an estimate and can be wrong. It is wrong more often with photos found online: It mistook about 14 in 100 for AI. For photos straight from a camera or phone, it mistook 3."
+    ],
+    [
+     "Can it tell if only part of a photo was changed?",
+     "Probably not. The model was trained to recognise images made entirely by AI."
+    ],
+    [
+     "Does it work on drawings and screenshots?",
+     "It was not tested on them. Since the model was trained on photos, the result may not be reliable."
+    ],
+    [
+     "Does it also check the file’s AI label?",
+     "Yes. Many tools add a signed provenance record (C2PA) or a label to the files they make: ChatGPT, Gemini, Adobe Firefly, Microsoft Designer, Dreamina and Grok add a signed record; Meta AI and Midjourney add a label; Chinese tools such as Kling, Qwen and Tencent Yuanbao write China’s required label. Notes left by Stable Diffusion, ComfyUI and similar programs are recognised too. Realis reads these on this computer. If there is an AI label, the result follows it, and the model’s own result is shown too. WhatsApp, Instagram and screenshots remove this record; a missing label does not mean the image is real."
+    ],
+    [
+     "Which files can I upload?",
+     "JPG, PNG, WebP and HEIC, up to 20 MB. The short side must be at least 128 pixels. You can choose up to 10 photos at once; they are checked one after another."
+    ],
+    [
+     "Does it check videos?",
+     "Not yet. Video checks will be added in the spring term."
+    ]
+   ]
+  ],
+  "about": [
+   "About",
+   "What the project is for, its data and its terms of use.",
+   [
+    "The project",
+    "Realis is a computer engineering graduation project (2026–2027). Its goal is a system that recognises AI-generated images and videos and explains its decisions."
+   ],
+   [
+    "Where does the name come from?",
+    "Realis comes from Latin and means “real”. In linguistics, it is also the mood used for things that actually happened."
+   ],
+   [
+    [
+     "Model and data",
+     "Images are examined with DINOv3. The model was trained on GenImage, OpenFake, GPTtrace and FODB, and tested on held-out parts of GenImage, OpenFake and FODB as well as on MS COCOAI, WildAIGC-Bench and frontier-image-video-bench."
+    ],
+    [
+     "Terms of use",
+     "This is a free, ad-free, non-commercial academic project. Results are estimates and cannot be used as proof."
+    ],
+    [
+     "Privacy",
+     "Your photo is examined only on this computer. It is never saved to disk or sent over the internet."
+    ]
+   ]
+  ],
+  "footer": "Realis · Results are estimates, not proof.",
+  "title": "Realis · AI image and video checks",
+  "tagline": "AI image and video checks",
+  "dotsLabel": "{n} of 100 dots are marked",
+  "imageAlt": "The image being examined",
+  "preparing": "Getting the model ready; the first start can take a moment",
+  "truth": {
+   "real": "The truth about this example: It is a real photo.",
+   "ai": "The truth about this example: It was generated by AI."
+  },
+  "errors": {
+   "empty": "The file looks empty. Please try another photo.",
+   "too_large": "The file is larger than 20 MB. Please try a smaller photo.",
+   "unsupported_format": "This type of file cannot be opened. Please upload a JPG, PNG, WebP or HEIC.",
+   "damaged": "The file may be damaged or incomplete. Please try another copy.",
+   "too_many_pixels": "The photo is too large. The limit is 120 megapixels.",
+   "too_small": "The photo is too small. Its short side must be at least 128 pixels.",
+   "model": "The model could not run. Close the black window and open Realis again.",
+   "network": "Realis cannot be reached. If the black window is closed, open Realis again.",
+   "bad_request": "The request could not be completed. Please refresh the page and try again.",
+   "video": "Video checks are not open yet; they will be added in the spring term.",
+   "busy": "The site is busy right now. Please try again in a few seconds.",
+   "forbidden": "This request was blocked for security reasons. Please refresh the page and try again."
+  },
+  "slogan": "Real or AI?",
+  "theme": [
+   "Switch to dark theme",
+   "Switch to light theme"
+  ],
+  "download": "Download the result as an image",
+  "skipLink": "Skip to content",
+  "privacy": [
+   "Privacy",
+   "Realis collects no information about you.",
+   [
+    [
+     "Your photo",
+     "It is examined only in this computer’s memory. It is not saved to disk, not sent over the internet and not kept afterwards. The provenance record inside the file is also read here; even if it points to an online address, that address is not opened."
+    ],
+    [
+     "Accounts and tracking",
+     "There are no accounts, cookies, ads or visitor tracking."
+    ],
+    [
+     "What the browser remembers",
+     "Only your language and theme. These also stay on this computer."
+    ],
+    [
+     "Results you download",
+     "If you download a result, the image is saved only on your computer. It also contains the photo, so keep that in mind before sharing it."
+    ],
+    [
+     "Other people’s photos",
+     "Results are not certain. Do not use a result about someone else’s photo to accuse them."
+    ],
+    [
+     "If the site goes online",
+     "If the site is published on the internet, this page will be updated."
+    ]
+   ]
+  ],
+  "batch": [
+   "Batch check",
+   "{done} / {total} photos checked.",
+   "Up to {max} photos can be checked together; the first {max} were taken.",
+   "Waiting",
+   "Checking",
+   "Back to the list",
+   "Click a count above to show only that result, or a photo to see its full result.",
+   "You can choose up to {max} photos at once",
+   "An AI label was found in {n} of the photos; for those, the result follows the label."
+  ],
+  "scale": [
+   "The model’s chance that it is AI",
+   "This photo",
+   "The model gives the result of the coloured zone the chance falls in.",
+   "Below 1%",
+   "Above 99%"
+  ],
+  "batchLabel": [
+   "Label",
+   "Model",
+   "AI-edited"
+  ],
+  "batchFilter": [
+   "Filter by result",
+   "All"
+  ]
+ }
+}

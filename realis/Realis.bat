@@ -9,5 +9,5 @@ if not exist "realis\.venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-"realis\.venv\Scripts\python.exe" -m realis.sunucu %*
+"realis\.venv\Scripts\python.exe" -m realis.server %*
 if errorlevel 1 pause
