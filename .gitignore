@@ -28,3 +28,11 @@ configs/splits/v2_g2.csv
 
 # Sitenin kendi Python ortamı
 .venv/
+
+# Yerel yol ayarları, ortam bilgileri ve test çıktıları
+/configs/paths.local.yaml
+.env.*
+!.env.example
+.pytest_cache/
+.coverage
+htmlcov/
