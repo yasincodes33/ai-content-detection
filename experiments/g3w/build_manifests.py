@@ -103,7 +103,8 @@ def genimage():
     train = train.groupby(["generator", "label"]).sample(4000, random_state=SEED).sort_values("ix")
     val = pd.read_csv(SPLITS / "v2_val_sel.csv")
     val = val.groupby(["generator", "label"]).sample(250, random_state=SEED).sort_index()
-    assert not set(val.path) & set(train.path)
+    if set(val.path) & set(train.path):
+        raise ValueError("Eğitim ve doğrulama satırları çakışıyor.")
     finish(train, "genimage_64k", ["key", "path", "ix"])
     finish(val, "val_4k", ["key", "path"])
 

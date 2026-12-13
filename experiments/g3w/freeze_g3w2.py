@@ -27,12 +27,15 @@ def limits(real, still):
 
 
 def main():
-    sys.stdout.reconfigure(encoding="utf-8")
+    output = E.RESULTS / "zones_g3w2.json"
+    if output.exists():
+        raise FileExistsError(f"{output} zaten mevcut. Kayıtlı eşikler korunuyor.")
     dev, params = E.load_dev(), E.RESULTS / "params_g3w2.npz"
     scores = dev.score(load_ensemble(params))
     real, still = scores["reddit"][dev.real], scores["reddit"][dev.still]
     lower, upper = limits(real, still)
-    assert lower < upper
+    if not lower < upper:
+        raise ValueError("Alt eşik üst eşikten küçük olmalı.")
     rng = np.random.default_rng(42)
     boot = np.array([limits(rng.choice(real, len(real)), rng.choice(still, len(still))) for _ in range(BOOTSTRAP)])
     for name, x in zip(("a", "b"), boot.T):
@@ -46,9 +49,11 @@ def main():
                  probability=dict(slope=float(fit.coef_[0, 0]), intercept=float(fit.intercept_[0])),
                  source=f"Reddit geliştirme: b gerçeklerin %{100 * (1 - FALSE_ALARM):.0f}, a durağan YZ'nin "
                         f"%{100 * MISS:.0f} yüzdeliği", date=str(datetime.date.today()))
-    (E.RESULTS / "zones_g3w2.json").write_text(json.dumps(zones, ensure_ascii=False, indent=1), encoding="utf-8")
+    with output.open("x", encoding="utf-8") as stream:
+        json.dump(zones, stream, ensure_ascii=False, indent=1)
     print(json.dumps(zones, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

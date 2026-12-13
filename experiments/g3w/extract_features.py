@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import numpy as np  # noqa: E402
 from PIL import Image, ImageOps  # noqa: E402
 
+from experiments.g3w.own_photos import INDEX, photo_paths  # noqa: E402
 from experiments.g3w.paths import (FEATURES, FODB_ZIP, GENIMAGE, OPENFAKE_DIR, OWN_PHOTOS, REDDIT_PARQUET,  # noqa: E402
                                    RESULTS, ROOT)
 from src.features import transforms as T  # noqa: E402
@@ -120,22 +121,23 @@ def iter_parquet(path, wanted, id_column=None):
         for image, row_id in zip(images, ids):
             if row in wanted:
                 index, key = wanted[row]
-                assert id_column is None or row_id == key, (row_id, key)
+                if id_column is not None and row_id != key:
+                    raise ValueError(f"Beklenen satır: {key}, okunan: {row_id}")
                 yield index, image["bytes"], key
             row += 1
 
 
-def iter_images(name, rows, done):
+def iter_images(name, rows, done, photos=None):
     """(sıra, yol ya da bayt, anahtar); bitmiş satırlar atlanır."""
     todo = rows[~done]
     if name in GENIMAGE_SETS:
         for index, path, key in zip(todo.index, todo.path, todo.key):
             yield index, str(GENIMAGE / path), key
-    elif name == "own60":           # özgün dosya adları repoya yazılmaz; sıralı listeden eşlenir
-        files = sorted(str(p) for p in OWN_PHOTOS.glob("*"))
-        assert len(files) == len(rows)
+    elif name == "own60":
+        if photos is None:
+            photos = photo_paths(OWN_PHOTOS, INDEX, rows.key.tolist())
         for index, key in zip(todo.index, todo.key):
-            yield index, files[index], key
+            yield index, photos[index], key
     elif name.startswith("fodb"):
         with zipfile.ZipFile(FODB_ZIP) as z:
             for index, key in zip(todo.index, todo.key):
@@ -216,11 +218,18 @@ def main():
     os.chdir(ROOT)
     import pandas as pd
 
-    rows = pd.read_csv(RESULTS / f"{args.name}.csv")[:args.limit]
+    rows = pd.read_csv(RESULTS / f"{args.name}.csv")
+    # Deneme çalıştırmalarında da önce özgün 60 satırın tamamı doğrulanır.
+    photos = photo_paths(OWN_PHOTOS, INDEX, rows.key.tolist()) if args.name == "own60" else None
+    if args.limit is not None and args.limit <= 0:
+        parser.error("--limit pozitif olmalı")
+    rows = rows[:args.limit]
     views = (VIEWS if args.res == 256 else HIGH_RES_VIEWS)[args.name]
     folder = FEATURES if args.res == 256 else FEATURES.with_name(f"g3w_{args.res}")
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / (f"{args.name}_sample" if args.limit else args.name)     # deneme, asıl dosyanın üstüne yazmasın
+    if args.name == "own60" and Path(f"{target}.npy").exists():
+        raise FileExistsError("Tamamlanmış S1 özelliklerinin üzerine yazılmaz.")
     writer = Writer(target, len(rows), views, batch=32 if args.res == 256 else 8)
     total, start, errors = int((~writer.done).sum()), time.time(), []
     print(f"{args.name}: kalan {total}/{len(rows)}", flush=True)
@@ -228,7 +237,7 @@ def main():
     slots = threading.Semaphore(MAX_PENDING)
 
     def jobs():
-        for index, source, key in iter_images(args.name, rows, writer.done.copy()):
+        for index, source, key in iter_images(args.name, rows, writer.done.copy(), photos):
             slots.acquire()
             yield (index, source, key, int(rows.target_quality[index]), int(rows.target_subsampling[index]),
                    views, args.res)

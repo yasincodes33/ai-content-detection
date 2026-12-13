@@ -114,7 +114,7 @@ def indicators(models, s, clean):
     return np.c_[zone == REAL, zone == UNSURE, zone == AI, g3, zone != zone0, crossed, g3 != g3_clean].astype(np.float32)
 
 
-def test_views(models, checks):
+def test_views(models, checks, destination):
     rows = pd.read_csv(E.MAIN_FEATURES / "clean/test_official/rows.csv", usecols=["generator", "label", "path"])
     saved = np.load(R / "g6" / "scores.npz")
     exam = pd.read_csv(E.RESULTS / "exam_results.csv").query("set == 'S8'").set_index("group")
@@ -125,20 +125,23 @@ def test_views(models, checks):
     for view in views:
         folder = f"{view}/test_official"
         paths = pd.read_csv(E.MAIN_FEATURES / folder / "rows.csv", usecols=["path"]).path.values
-        assert (paths == rows.path.values).all(), f"{view}: satır sırası temizle aynı değil"
+        if not np.array_equal(paths, rows.path.values):
+            raise ValueError(f"{view}: satır sırası temizle aynı değil")
         s = models.score(E.MainFeatures(folder))
         clean = s if clean is None else clean
         scores[view] = s
         # Sağlama (ii): G3 skorları G6'nın kayıtlı skorlarıyla aynı
         gap = float(np.abs(s[:, 0] - saved[f"g3__{view}"]).max())
         checks.setdefault("g3_vs_saved_max", {})[view] = gap
-        assert gap < 1e-3, f"{view}: G3 skoru kayıtlıdan farklı ({gap})"
+        if not (gap < 1e-3):
+            raise ValueError(f"{view}: G3 skoru kayıtlıdan farklı ({gap})")
         # Sağlama (i): G3-W2'nin AUC'si büyük sınavın S8 satırıyla aynı
         auc_pooled = E.roc_auc_score(y, s[:, 1])
         if f"AUC {view}" in exam.index:
             gap = abs(100 * auc_pooled - exam.loc[f"AUC {view}", "auc_g3w2"])
             checks.setdefault("g3w2_auc_vs_exam", {})[view] = gap
-            assert gap < 1e-3, f"{view}: G3-W2 AUC'si sınavdakinden farklı ({gap})"
+            if not (gap < 1e-3):
+                raise ValueError(f"{view}: G3-W2 AUC'si sınavdakinden farklı ({gap})")
         means = boot.means(indicators(models, s, clean))
         if view == "clean":
             clean_means = means
@@ -175,24 +178,26 @@ def test_views(models, checks):
     # Sağlama (iii): boş karıştırma temizle aynı
     gap = float(np.abs(scores["t1_id"][:, 1] - scores["clean"][:, 1]).max())
     checks["t1_id_vs_clean_max"] = gap
-    assert gap < 1e-4, f"boş karıştırma temizden farklı ({gap})"
-    np.savez(OUT / "scores_test_views.npz",
+    if not (gap < 1e-4):
+        raise ValueError(f"boş karıştırma temizden farklı ({gap})")
+    np.savez(destination / "scores_test_views.npz",
              **{f"{m}__{v}": s[:, j].astype(np.float32) for v, s in scores.items() for j, m in enumerate(("g3", "g3w2"))})
-    pd.DataFrame(out).to_csv(OUT / "g6_t1.csv", index=False)
-    pd.DataFrame(cells).to_csv(OUT / "g6_t1_cells.csv", index=False)
+    pd.DataFrame(out).to_csv(destination / "g6_t1.csv", index=False)
+    pd.DataFrame(cells).to_csv(destination / "g6_t1_cells.csv", index=False)
     return pd.DataFrame(out).set_index(["view", "label"])
 
 
 # --- T2: ton eşitleme ---
 
-def t2(models):
+def t2(models, destination):
     rows = pd.read_csv(E.MAIN_FEATURES / "clean/t2/rows.csv", usecols=["generator", "cls", "stem"])
     rows["key"] = rows.generator + "/" + rows.stem
     s = models.score(E.MainFeatures("clean/t2"))
     views = list(dict.fromkeys(rows.cls))
     index = {v: rows[rows.cls == v].sort_values("key").index.values for v in views}
     keys = rows.key.values[index["R"]]
-    assert all((rows.key.values[index[v]] == keys).all() for v in views), "T2 görünümleri aynı çiftleri içermiyor"
+    if not (all((rows.key.values[index[v]] == keys).all() for v in views)):
+        raise ValueError("T2 görünümleri aynı çiftleri içermiyor")
     # Klasör tabakalı çekilişler (§8.25): her satır, 1.000 çiftin yeniden çekilmiş sırası
     rng, folders, blocks = np.random.default_rng(SEED), rows.generator.values[index["R"]], []
     for folder in sorted(set(folders)):
@@ -215,14 +220,14 @@ def t2(models):
                 zone = models.zone(sv[:, 1])
                 row |= {"unsure": (zone == UNSURE).mean(), "real": (zone == REAL).mean()}
             table.append(row)
-    pd.DataFrame(table).to_csv(OUT / "t2.csv", index=False)
+    pd.DataFrame(table).to_csv(destination / "t2.csv", index=False)
     diffs = []
     for a, b in (("F_kanal", "F"), ("F_b16", "R_b16F"), ("R_kanalF", "R"), ("R_b16F", "R")):
         for model in ("g3", "g3w2"):
             low, high = interval(rates[a, model] - rates[b, model])
             diffs.append(dict(comparison=f"{a} - {b}", model=model, est=points[a, model] - points[b, model],
                               lo=low, hi=high))
-    pd.DataFrame(diffs).to_csv(OUT / "t2_diffs.csv", index=False)
+    pd.DataFrame(diffs).to_csv(destination / "t2_diffs.csv", index=False)
     table, diffs = pd.DataFrame(table), pd.DataFrame(diffs)
     for model in ("g3", "g3w2"):
         t = table[table.model == model].set_index("view")
@@ -264,7 +269,7 @@ def calibration_metrics(p, y):
     return out
 
 
-def calibration(models, groups):
+def calibration(models, groups, destination):
     rows, curve = [], []
     for name, sub, s, y in groups:
         p = models.probability(s)
@@ -296,8 +301,8 @@ def calibration(models, groups):
                           for m, r in zip(("g3", "g3w2"), rows[-2:]))
         print(f"   {name:13s} {sub:16s} n {len(real):6d} + {len(ai):6d} | {text} | g3w2 ort. olasılık gerçek "
               f"{100 * rows[-1]['mean_p_real']:.1f} YZ {100 * rows[-1]['mean_p_ai']:.1f}", flush=True)
-    pd.DataFrame(rows).to_csv(OUT / "calibration.csv", index=False)
-    pd.DataFrame(curve).to_csv(OUT / "reliability.csv", index=False)
+    pd.DataFrame(rows).to_csv(destination / "calibration.csv", index=False)
+    pd.DataFrame(curve).to_csv(destination / "reliability.csv", index=False)
     return pd.DataFrame(rows).set_index(["set", "group", "model"])
 
 
@@ -312,7 +317,8 @@ def calibration_groups(models, coco_scores, coco_rows):
         keep = ~rows.path.isin(sel).values
         parts.append((models.score(E.MainFeatures(folder))[keep], rows[keep]))
     s, rows = np.concatenate([p[0] for p in parts]), pd.concat([p[1] for p in parts], ignore_index=True)
-    assert len(rows) == 183_862 and (rows.label == 1).sum() == 91_931, "val_rest boyutu §8.27'den farklı"
+    if not (len(rows) == 183_862 and (rows.label == 1).sum() == 91_931):
+        raise ValueError("val_rest boyutu §8.27'den farklı")
     groups.append(("val_rest", "all", s, rows.label.values))
     for gen in sorted(rows.generator.unique()):
         m = (rows.generator == gen).values
@@ -338,7 +344,7 @@ def calibration_groups(models, coco_scores, coco_rows):
 
 # --- G5 (b): ölçek eşleştirme ---
 
-def g5b(models, coco_scores, coco_rows):
+def g5b(models, coco_scores, coco_rows, destination):
     rows_b = pd.read_csv(E.MAIN_FEATURES / "clean/cocoai_test_scaled/rows.csv", usecols=["generator", "stem"])
     s_b = models.score(E.MainFeatures("clean/cocoai_test_scaled"))
     real = (coco_rows.label == 0).values
@@ -346,7 +352,8 @@ def g5b(models, coco_scores, coco_rows):
     for gen in sorted(rows_b.generator.unique()):
         ia = coco_rows[(coco_rows.generator == gen) & (coco_rows.label == 1)].sort_values("stem")
         ib = rows_b[rows_b.generator == gen].sort_values("stem")
-        assert (ia.stem.values == ib.stem.values).all(), f"{gen}: (a) ve (b) aynı görüntüler değil"
+        if not np.array_equal(ia.stem.values, ib.stem.values):
+            raise ValueError(f"{gen}: (a) ve (b) aynı görüntüler değil")
         row = dict(generator=gen, n_ai=len(ia), n_real=int(real.sum()))
         for j, m in enumerate(("g3", "g3w2")):
             pa = E.placements(coco_scores[ia.index.values, j], coco_scores[real, j])
@@ -359,7 +366,7 @@ def g5b(models, coco_scores, coco_rows):
         print(f"   G5 {gen:14s} g3 {100 * row['auc_a_g3']:.2f} → {100 * row['auc_b_g3']:.2f} | g3w2 "
               f"{100 * row['auc_a_g3w2']:.2f} → {100 * row['auc_b_g3w2']:.2f} "
               f"({E.ci_text(row['d_g3w2'], (row['d_g3w2_hi'] - row['d_g3w2']) / 1.96)})", flush=True)
-    pd.DataFrame(out).to_csv(OUT / "g5b.csv", index=False)
+    pd.DataFrame(out).to_csv(destination / "g5b.csv", index=False)
     return pd.DataFrame(out)
 
 
@@ -390,21 +397,21 @@ def expectations(views, t2_diffs, calib, g5):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    destination = E.new_run_dir(OUT)
     start, checks = time.time(), {}
     models = Models()
     print("G6 ve T1 (resmî test, 39 görünüm):", flush=True)
-    views = test_views(models, checks)
+    views = test_views(models, checks, destination)
     print("T2:", flush=True)
-    t2_table, t2_diffs = t2(models)
+    t2_table, t2_diffs = t2(models, destination)
     rules = t2_rules(t2_table, t2_diffs)
     print("   T2 kuralları (G3-W2):", rules, flush=True)
     coco_rows = pd.read_csv(E.MAIN_FEATURES / "clean/cocoai_test/rows.csv", usecols=["generator", "label", "stem"])
     coco_scores = models.score(E.MainFeatures("clean/cocoai_test"))
     print("G5 (b):", flush=True)
-    g5 = g5b(models, coco_scores, coco_rows)
+    g5 = g5b(models, coco_scores, coco_rows, destination)
     print("G7 kalibrasyon:", flush=True)
-    calib = calibration(models, calibration_groups(models, coco_scores, coco_rows))
+    calib = calibration(models, calibration_groups(models, coco_scores, coco_rows), destination)
     # G7'nin kayıtlı sonucuyla tutarlılık: G3'ün val_rest ECE'si (σ(s / T), havuz = dengeli, çünkü sınıflar eşit)
     saved = pd.read_csv(R / "g7" / "g7_calib.csv").query("group == 'val_rest' and set == 'havuz' and model == 'g3' "
                                                          "and line == 'kaynak' and metric == 'ece'").est.iloc[0]
@@ -412,7 +419,7 @@ def main():
     print("Beklentiler:", flush=True)
     result = expectations(views, t2_diffs, calib, g5)
     summary = dict(checks=checks, t2_rules=rules, expectations=result, seconds=round(time.time() - start))
-    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    (destination / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     print(f"Sağlamalar: {json.dumps({k: v for k, v in checks.items() if not isinstance(v, dict)}, default=float)}; "
           f"en büyük G3 farkı {max(checks['g3_vs_saved_max'].values()):.2e}, en büyük AUC farkı "
           f"{max(checks['g3w2_auc_vs_exam'].values()):.2e}. Süre {summary['seconds']} sn.")

@@ -43,13 +43,21 @@ def final_blocks():
 
 def final_targets():
     train = pd.read_csv(E.MAIN_FEATURES / "jpeg_only" / "train_v2" / "rows.csv", usecols=["label"]).label.values
-    second, n = second_copy_rows(), len(train)
-    ix, second_y = np.concatenate([r.ix for r in second]), np.concatenate([r.y for r in second])
-    assert len(set(ix)) == n and (train[ix] == second_y).all()
+    second_y = second_labels(train)
+    n = len(train)
     new = E.load_arm("A4")[0]
     w_genimage = np.full(n, (1 - E.PHI) / 2)
     w_new = E.new_data_weights(new.new_y, new.new_source, E.PHI, n) / 2
     return np.r_[train, second_y, new.new_y, new.new_y], np.r_[w_genimage, w_genimage, w_new, w_new]
+
+
+def second_labels(train):
+    """Her eğitim satırının ikinci kopyası bir kez ve doğru etiketle bulunmalı."""
+    second, n = second_copy_rows(), len(train)
+    ix, second_y = np.concatenate([r.ix for r in second]), np.concatenate([r.y for r in second])
+    if not np.array_equal(np.sort(ix), np.arange(n)) or not np.array_equal(train[ix], second_y):
+        raise ValueError("İkinci kopyanın sıra numaraları veya etiketleri eğitim verisiyle uyuşmuyor.")
+    return second_y
 
 
 def fill(blocks, n):
@@ -57,12 +65,18 @@ def fill(blocks, n):
     for block in blocks:
         X[row:row + len(block)] = block
         row += len(block)
-    assert row == n
+    if row != n:
+        raise ValueError(f"Beklenen {n} eğitim satırından {row} tanesi dolduruldu.")
     return X
 
 
 def main(mode):
     sys.stdout.reconfigure(encoding="utf-8")
+    if mode not in ("check", "final"):
+        raise ValueError("Kip check veya final olmalı.")
+    output = E.RESULTS / "params_g3w.npz"
+    if mode == "final" and output.exists():
+        raise FileExistsError(output)
     dev = E.load_dev()
     g3 = E.g3_result(dev)
     E.print_result("G3", g3)
@@ -83,8 +97,9 @@ def main(mode):
         old, new = dev.reddit @ np.load(E.RESULTS / "arm_A4.npz")["w"], dev.reddit @ w
         print(f"sklearn ile korelasyon {np.corrcoef(old, new)[0, 1]:.7f}")
     else:
-        np.savez(E.RESULTS / "params_g3w.npz", w=w, b=b, scaler_mean=mean, scaler_scale=std, coef=coef,
-                 intercept=intercept, phi=E.PHI, C=C)
+        with output.open("xb") as stream:
+            np.savez(stream, w=w, b=b, scaler_mean=mean, scaler_scale=std, coef=coef,
+                     intercept=intercept, phi=E.PHI, C=C)
         print(f"val kaybı {100 * (g3['val'] - result['val']):.3f} puan (sınır {100 * E.MAX_VAL_LOSS:.1f})")
 
 

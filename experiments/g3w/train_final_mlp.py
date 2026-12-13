@@ -15,7 +15,7 @@ import json  # noqa: E402
 
 import numpy as np  # noqa: E402
 
-from experiments.g3w.train_final import fill, final_blocks, second_copy_rows  # noqa: E402
+from experiments.g3w.train_final import fill, final_blocks, second_copy_rows, second_labels  # noqa: E402
 from experiments.g3w.train_mlp_arms import EPOCHS_FILE, MLP, load_new_copies, report  # noqa: E402
 from src.models.logistic import standardize_inplace  # noqa: E402
 from src.models.mlp import fit_mlp, load_ensemble, mlp_scores, save_ensemble  # noqa: E402
@@ -28,7 +28,7 @@ def training_data(arm):
     """(X, y, ağırlık). GenImage: JPEG kopyası 256 bin + ikinci kopya (kırpma / döndürme) 256 bin."""
     import pandas as pd
     train = pd.read_csv(E.MAIN_FEATURES / "jpeg_only" / "train_v2" / "rows.csv", usecols=["label"]).label.values
-    second = np.concatenate([r.y for r in second_copy_rows()])
+    second = second_labels(train)
     copies, n = load_new_copies(arm), len(train)
     new = copies[0]
     y = np.r_[train, second, new.new_y, new.new_y]
@@ -47,8 +47,8 @@ def _genimage_block_count(n):
 
 
 def main(arm):
-    sys.stdout.reconfigure(encoding="utf-8")
-    assert not OUTPUT.exists(), f"{OUTPUT.name} zaten var; üzerine yazılmaz"
+    if OUTPUT.exists():
+        raise FileExistsError(f"{OUTPUT.name} zaten var, üzerine yazılmaz.")
     dev, epochs = E.load_dev(), json.loads(EPOCHS_FILE.read_text(encoding="utf-8"))
     X, y, weight = training_data(arm)
     mean, std = standardize_inplace(X)
@@ -63,4 +63,5 @@ def main(arm):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main(sys.argv[1])

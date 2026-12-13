@@ -13,6 +13,13 @@ def build_mlp(dim, hidden, dropout=.3):
 
 def fit_mlp(X, y, sample_weight, hidden=256, epochs=4, lr=1e-3, weight_decay=.1, batch=1024, seed=0, device="cuda"):
     """X standartlaştırılmış float32 olmalı. Ağırlıklar ortalaması 1 olacak biçimde verilir."""
+    if len(X) == 0 or batch <= 0 or epochs <= 0:
+        raise ValueError("Eğitim kümesi boş olamaz. Batch ve tur sayısı pozitif olmalı.")
+    if len(y) != len(X) or len(sample_weight) != len(X):
+        raise ValueError("Özellik, etiket ve ağırlık sayıları eşleşmiyor.")
+    # §8.38: Tam gruplar varsa eski sıra ve öğrenme oranı takvimi korunur.
+    # Daha küçük kümelerde tüm örnekler tek adımda kullanılır.
+    batch = min(batch, len(X))
     torch.manual_seed(seed)
     net = build_mlp(X.shape[1], hidden).to(device)
     opt = torch.optim.AdamW(net.parameters(), lr, weight_decay=weight_decay)
@@ -49,7 +56,8 @@ def mlp_scores(net, X, mean, std):
 def save_ensemble(path, nets, mean, std, **info):
     """Aynı yapıdaki ağları tek npz'ye yazar; load_ensemble ile okunur."""
     state = {f"net{i}_{k}": v.cpu().numpy() for i, net in enumerate(nets) for k, v in net.state_dict().items()}
-    np.savez(path, n_nets=len(nets), mean=np.float32(mean), std=np.float32(std), **state, **info)
+    with open(path, "xb") as stream:
+        np.savez(stream, n_nets=len(nets), mean=np.float32(mean), std=np.float32(std), **state, **info)
 
 
 def load_ensemble(path, device="cpu"):

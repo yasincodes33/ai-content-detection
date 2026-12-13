@@ -8,6 +8,7 @@ import os
 for _var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_var, os.environ.get("NT", "8"))      # numpy içe aktarılmadan önce
 
+import itertools  # noqa: E402
 import json  # noqa: E402
 from dataclasses import dataclass  # noqa: E402
 
@@ -105,7 +106,8 @@ def _load_val_sel():
         if todo.any():
             X[todo] = MainFeatures(folder)[pos.loc[rows.path[todo]].values]
             filled |= todo
-    assert filled.all(), f"özelliği bulunamayan val_sel satırı: {(~filled).sum()}"
+    if not filled.all():
+        raise ValueError(f"özelliği bulunamayan val_sel satırı: {(~filled).sum()}")
     return X, rows.label.values
 
 
@@ -212,7 +214,8 @@ def load_new_data():
     """OpenFake + FODB eğitim görüntüleri (dışarıda bırakılanlar çıkarılmış)."""
     of_X, views, of_rows = load_set("openfake_train")
     fodb_X, fodb_views, fodb_rows = load_set("fodb_train")
-    assert views == fodb_views
+    if views != fodb_views:
+        raise ValueError("Telefon ve eğitim görünümleri uyuşmuyor.")
     excluded = RESULTS / "excluded_keys.json"
     excluded = set(json.loads(excluded.read_text(encoding="utf-8"))) if excluded.exists() else set()
     keep = ~pd.Series(np.r_[of_rows.key.values, fodb_rows.key.values]).isin(excluded).values
@@ -258,3 +261,17 @@ def stack_weights(copies, phi, n):
     return np.concatenate([
         part for c in copies
         for part in (np.full(n, (1 - phi) / k), new_data_weights(c.new_y, c.new_source, phi, n) / k)])
+
+
+def new_run_dir(folder):
+    """Kayıt varsa aynı dizinde numaralı bir alt klasör ayırır."""
+    for i in itertools.count():
+        path = folder if i == 0 else folder / f"run_{i:03d}"
+        try:
+            path.mkdir(parents=True)
+        except FileExistsError:
+            if not path.is_dir():
+                raise
+            continue
+        print(f"Sonuç klasörü: {path}")
+        return path

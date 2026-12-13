@@ -39,8 +39,10 @@ def train_extra(dev):
     frozen, epochs = np.load(FROZEN), json.loads(EPOCHS_FILE.read_text(encoding="utf-8"))
     print("sağlama (i): ortalama farkı", np.abs(mean - frozen["mean"]).max(), "std farkı", np.abs(std - frozen["std"]).max(),
           "tur", epochs, "/", int(frozen["epochs"]), flush=True)
-    assert np.allclose(mean, frozen["mean"], atol=1e-4) and np.allclose(std, frozen["std"], rtol=1e-4)
-    assert epochs == int(frozen["epochs"]) and len(y) == 552_634
+    if not (np.allclose(mean, frozen["mean"], atol=1e-4) and np.allclose(std, frozen["std"], rtol=1e-4)):
+        raise ValueError("Standartlaştırma değerleri donmuş modelle uyuşmuyor.")
+    if epochs != int(frozen["epochs"]) or len(y) != 552_634:
+        raise ValueError("Eğitim turu veya satır sayısı değişmiş.")
     nets, weight = [], weight / weight.mean()
     for seed in NEW_SEEDS:
         started = time.time()
@@ -119,23 +121,26 @@ def main():
     device = "cuda" if torch.cuda.is_available() else "cpu"
     frozen_nets, mean, std = load_nets(FROZEN, device)
     extra_nets, extra_mean, extra_std = load_nets(EXTRA, device)
-    assert np.array_equal(mean, extra_mean) or np.allclose(mean, extra_mean, atol=1e-4)
+    if not (np.allclose(mean, extra_mean, atol=1e-4) and np.allclose(std, extra_std, rtol=1e-4)):
+        raise ValueError("Ek ağların standartlaştırması donmuş modelle uyuşmuyor.")
     nets = frozen_nets + extra_nets
     net_scores = {p: np.stack([mlp_scores(n, getattr(dev, p), mean, std) for n in nets]) for p in PARTS}
     frozen_scores = dev.score(load_ensemble(FROZEN))
     check = max(np.abs(net_scores[p][:5].mean(0) - frozen_scores[p]).max() for p in PARTS)
     print("sağlama (ii): kayıtlı 5 ağın ortalaması − donmuş model, en büyük fark", check, flush=True)
-    assert check < 1e-4
+    if not (check < 1e-4):
+        raise ValueError("İlk beş ağın ortalaması donmuş skordan farklı.")
 
     subsets, stable = measure(dev, net_scores), stability(net_scores)
-    subsets.to_csv(OUT / "subsets.csv", index=False)
-    stable.to_csv(OUT / "stability.csv", index=False)
+    destination = E.new_run_dir(OUT) if any(OUT.glob("*.csv")) or (OUT / "summary.json").exists() else OUT
+    subsets.to_csv(destination / "subsets.csv", index=False)
+    stable.to_csv(destination / "stability.csv", index=False)
     columns = ["M", "val_sel", "still_catch", "fodb_false_alarm"]
     summary = subsets.groupby("k")[columns].agg(["mean", "min", "max"]).round(3)
     flips = stable.groupby("k")[["differ", "real_vs_ai"]].agg(["mean", "max"]).round(3)
     frozen_vs_new = stable[(stable.k == 5) & (stable.groups == "0-1-2-3-4 | 5-6-7-8-9")]
     print(summary.to_string(), "\n", flips.to_string(), "\n", frozen_vs_new.to_string(), flush=True)
-    (OUT / "summary.json").write_text(json.dumps({
+    (destination / "summary.json").write_text(json.dumps({
         "metrics_by_k": {str(k): {f"{c}_{s}": float(summary.loc[k, (c, s)]) for c in columns for s in ("mean", "min", "max")}
                          for k in summary.index},
         "decision_change_by_k": {str(k): {f"{c}_{s}": float(flips.loc[k, (c, s)]) for c in ("differ", "real_vs_ai")

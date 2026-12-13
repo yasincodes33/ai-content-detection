@@ -1,4 +1,4 @@
-"""Büyük sınav (§8.36, §8.38): TEK SEFER koşulur. Üç model yan yana: G3 (bugünkü site), G3-W, G3-W2.
+"""Büyük sınav (§8.36, §8.38): TEK SEFER koşulur. Üç model yan yana: G3, G3-W, G3-W2 (güncel site).
 
     python -I experiments/g3w/final_exam.py dry_run                     # yalnız geliştirme verisi; kod denetimi
     python -I experiments/g3w/final_exam.py exam S1 S3 S4 S5 S6 S7 S8 S9
@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from experiments.g3w import common as E  # noqa: E402, I001
+import itertools
 import hashlib  # noqa: E402
 import json  # noqa: E402
 
@@ -46,7 +47,8 @@ def frozen(params, zones):
     """Dondurulan modelin sınırları; dosya sonradan değişmişse durur."""
     zones = read_json(E.RESULTS / zones)
     digest = hashlib.sha256((E.RESULTS / params).read_bytes()).hexdigest()
-    assert digest == zones["sha256"], f"{params} dondurulduktan sonra değişmiş"
+    if digest != zones["sha256"]:
+        raise ValueError(f"{params} dondurulduktan sonra değişmiş")
     return zones
 
 
@@ -131,10 +133,17 @@ class Report:
         self.rows.append(dict(set=exam_set, group="mean AUC", **{f"auc_{m}": v for m, v in mean.items()}))
 
     def save(self):
-        path = E.RESULTS / "exam_results.csv"
-        if path.exists():
-            path = E.RESULTS / "exam_results_extra.csv"
-        pd.DataFrame(self.rows).to_csv(path, index=False)
+        """İlk iki dosya adını koru, sonraki koşuları numaralandır."""
+        table = pd.DataFrame(self.rows)
+        for run in itertools.count(1):
+            suffix = {1: "", 2: "_extra"}.get(run, f"_{run:03d}")
+            path = E.RESULTS / f"exam_results{suffix}.csv"
+            try:
+                table.to_csv(path, index=False, mode="x")
+            except FileExistsError:
+                continue
+            print(f"Sonuç dosyası: {path}")
+            return path
 
 
 class Exam:
@@ -233,7 +242,8 @@ class Exam:
         views = ["clean"] + sorted(k.removeprefix("g3__") for k in saved.files if k.startswith("g3__g6_"))
         for view in views:
             s = self.models.score(E.MainFeatures(f"{view}/test_official"), with_g4=False)
-            assert np.abs(s[:, G3] - saved[f"g3__{view}"]).max() < .01, view
+            if not np.abs(s[:, G3] - saved[f"g3__{view}"]).max() < .01:
+                raise ValueError(f"{view}: G3 skorları kayıtla uyuşmuyor.")
             result = self.out.auc("S8", view, s[y == 1], s[y == 0])
             if view != "clean":
                 pairs.append(result)
@@ -262,16 +272,21 @@ class Exam:
         self.out.auc("dev", "duran", s[still], s[real])
         self.out.balanced("dev", "duran", s[still], s[real])
         self.out.by_size("dev", "gerçek", s[real], rows.short_side.values[real])
-        assert len(E.MainFeatures("clean/test_official")) == TEST_ROWS
+        if len(E.MainFeatures("clean/test_official")) != TEST_ROWS:
+            raise ValueError("Resmî sınavın satır sayısı uyuşmuyor.")
 
 
 def main(mode, sections):
     sys.stdout.reconfigure(encoding="utf-8")
+    if mode not in ("exam", "dry_run"):
+        raise ValueError("Kip exam veya dry_run olmalı.")
+    available = {"S1", "S3", "S4", "S5", "S6", "S7", "S8", "S9"}
+    if mode == "exam" and (not sections or not set(sections) <= available):
+        raise ValueError("Mevcut sınav bölümlerinden en az birini belirtin (S1, S3–S9).")
     exam = Exam()
     if mode == "dry_run":
         exam.dry_run()
         return
-    assert mode == "exam", mode
     print("gerçek / kararsız / yapay zekâ (%)")
     for section in sections:
         print(f"\n{section}", flush=True)
