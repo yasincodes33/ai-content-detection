@@ -128,7 +128,8 @@ def interpret_store(store: dict, state: str | None) -> dict:
     kind = next((k for k in PRIORITY if k in found), "other")
     tool, issuer = found.get(kind, (generator_of(active), clean((active.get("signature_info") or {}).get("issuer"))))
     signed = state in VALID_STATES
-    return {"kind": kind if signed else "invalid", "method": "c2pa", "tool": tool, "issuer": issuer, "signed": signed}
+    return {"kind": kind if signed else "invalid", "method": "c2pa", "tool": tool, "issuer": issuer, "signed": signed,
+            "validation_state": state if signed else "Invalid"}
 
 
 def read_c2pa(data: bytes, file_format: str) -> dict | None:

@@ -12,7 +12,8 @@
     return r;
   };
   const post = (path, body) => fetchOk(path, { method: 'POST', headers: { 'X-Realis': '1', 'Content-Type': body.type || 'application/octet-stream' }, body: body });
-  const T = await (await fetchOk('/static/text.json')).json();
+  const [T, accuracy] = await Promise.all(['text', 'accuracy'].map(async name =>
+    (await fetchOk('/static/' + name + '.json')).json()));
   const loadSetting = (k, v, allowed) => { try { const x = localStorage.getItem(k); return allowed.includes(x) ? x : v; } catch { return v; } };
   const saveSetting = (k, v) => { try { localStorage.setItem(k, v); } catch { /* gizli pencere */ } };
 
@@ -29,7 +30,7 @@
   const icon = n => `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 
   let lang = new URLSearchParams(location.search).get('lang');
-  if (!T[lang]) lang = loadSetting('lang', 'tr', ['tr', 'en']);
+  if (!['tr', 'en'].includes(lang)) lang = loadSetting('lang', 'tr', ['tr', 'en']);
   let L = T[lang], samples = [], page = 'home', mode = 'photo';
   const percent = v => lang === 'tr' ? `%${Math.round(v)}` : `${Math.round(v)}%`;
   const formatNumber = n => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
@@ -42,12 +43,12 @@
   };
 
   /* ---------- sonuç ---------- */
-  const app = $('app'), st = [...$('steps').children], reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
-  let runId = 0, stepIndex = 0, current = null, skipWait = () => {}, objectUrl = null, waitingForModel = false, errorCode = '';
+  const app = $('app'), reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+  let runId = 0, current = null, objectUrl = null, waitingForModel = false, errorCode = '';
   const setState = s => { app.dataset.s = s; if (s !== 'p2') app.classList.remove('waiting'); };
 
   /* Olasılık ölçeği (§8.45): %0–%100 şerit, modelin karar bölgeleri ve bu fotoğrafın yeri. Puan grafiğinin yerine geldi. */
-  const probabilityText = p => p < .01 ? L.scale[3] : p > .99 ? L.scale[4] : percent(p * 100);
+  const probabilityText = p => p < .01 ? L.scale[3] : p >= .99 ? L.scale[4] : percent(p * 100);
   const scaleHtml = card => {
     const z = card.zones, edges = [0, z.unsure_from, z.ai_from, 1], p = probabilityText(card.p_ai);
     const zone = L.seg[DECISIONS.indexOf(card.model_decision)], width = i => (100 * (edges[i + 1] - edges[i])).toFixed(1);
@@ -77,7 +78,12 @@
     const n = m.dots;
     $('dots').style.display = n ? '' : 'none'; $('dots').innerHTML = n ? dotsHtml(n) : ''; applySizes($('panel')); $('dots').setAttribute('aria-label', n ? dotsLabel(n) : '');
     $('dotsKey').textContent = n ? L.dotsKey : '';
-    $('detailList').replaceChildren(...m.details.flatMap(([a, b]) => ['dt', 'dd'].map((e, i) => Object.assign(document.createElement(e), { textContent: i ? b : a }))));
+    $('area').textContent = L.area + ' · ' + m.display.area;
+    $('pixelDecision').textContent = L.seg[DECISIONS.indexOf(card.model_decision)];
+    $('fileRecord').textContent = m.display.source;
+    $('decisionBasis').textContent = card.reason === 'provenance' ? L.byRecord : L.byPixels;
+    $('context').hidden = card.reason === 'provenance';
+    $('detailList').replaceChildren(...m.display.photo_details.flatMap(([a, b]) => ['dt', 'dd'].map((e, i) => Object.assign(document.createElement(e), { textContent: i ? b : a }))));
     renderScale(card);
     [...$('strip').children].forEach((e, i) => { e.textContent = L.seg[i]; e.classList.toggle('hit', i === k); e.style.setProperty('--c', i === k ? 'var(--v)' : 'transparent'); });
   };
@@ -91,41 +97,48 @@
     setTimeout(() => { if (run === runId) app.classList.add('settled'); }, 2600);      /* arka plandaki sekmede yarım kalan geçişler tamamlanır */
     if (page === 'home') $('panel').focus({ preventScroll: true });
   };
-  const reset = () => { runId++; current = null; skipWait(); clearBatch(); app.classList.remove('settled'); setState('start'); showError(''); };
+  const reset = () => { runId++; current = null; clearPreview(); clearBatch(); app.classList.remove('settled'); setState('start'); showError(''); };
   const showError = code => { errorCode = code; $('msg').textContent = code ? L.errors[code] || L.errors.bad_request : ''; };
-  const renderStep = () => { $('stepText').textContent = waitingForModel ? L.preparing : L.steps[stepIndex]; };
+  const renderStep = () => { $('stepText').textContent = waitingForModel ? L.preparing : L.analyzing; };
 
-  const showImage = (url, fallback, run) => {
+  const showImage = (url, fallback) => {
     const p = $('pic');
-    const fit = () => { if (run !== runId || !p.naturalWidth) return; $('photo').style.setProperty('--r', p.naturalWidth / p.naturalHeight); $('photo').classList.toggle('tall', p.naturalHeight > p.naturalWidth); };
+    const fit = () => { if (!p.naturalWidth) return; $('photo').style.setProperty('--r', p.naturalWidth / p.naturalHeight); $('photo').classList.toggle('tall', p.naturalHeight > p.naturalWidth); };
     p.onload = fit;
-    p.onerror = fallback ? async () => { p.onerror = null; try { const u = await fallback(); if (run === runId) { setObjectUrl(u); p.src = u; } } catch { /* hata iletisini analiz isteği gösterir */ } } : null;
+    p.onerror = fallback ? async () => { p.onerror = null; try { const u = await fallback(); if (p.getAttribute('src') === url) { setObjectUrl(u); p.src = u; } else URL.revokeObjectURL(u); } catch { /* hata iletisini analiz isteği gösterir */ } } : null;
     p.src = url;
   };
   const setObjectUrl = u => { if (objectUrl) URL.revokeObjectURL(objectUrl); objectUrl = u; };
 
-  /* url: gösterilecek resim, pending: sonuç sözü (Promise), fallback: yedek resim, truth: örneğin doğru cevabı */
+  const clearPreview = () => {
+    const pic = $('pic');
+    pic.onload = pic.onerror = null;
+    pic.removeAttribute('src');
+    setObjectUrl(null);
+  };
   const start = async ({ url, pending, fallback, truth }) => {
-    const run = ++runId; skipWait(); clearBatch();
-    showError(''); app.classList.remove('settled'); showImage(url, fallback, run); scrollTo({ top: 0 });
-    let result = null, failure = null;
-    const settled = pending.then(r => { result = { ...r, truth }; }, e => { failure = e; });
-    const failed = new Promise(r => settled.then(() => failure && r()));
-    const skipped = new Promise(r => { skipWait = r; });
-    const wait = ms => Promise.race([new Promise(r => setTimeout(r, reducedMotion.matches ? 0 : ms)), skipped, failed]);
-    const setStep = i => { stepIndex = i; waitingForModel = false; setState('p' + (i + 1)); renderStep(); st.forEach((e, j) => { e.className = j < i ? 'ok' : j === i ? 'on' : ''; }); };
-    const stale = () => run !== runId;
-    const fail = () => { reset(); showError(failure.code || 'bad_request'); };
-    setStep(0); await wait(600); if (stale()) return; if (failure) return fail();
-    setStep(1); await wait(1300); if (stale()) return;
-    if (!result && !failure) {
-      app.classList.add('waiting');
-      fetchOk(`${API}/health`).then(r => r.json()).then(d => { if (!stale() && !d.ready && !d.failed && !result) { waitingForModel = true; renderStep(); } }, () => {});
-      await settled; if (stale()) return;
+    const run = ++runId;
+    clearBatch(); showError(''); app.classList.remove('settled');
+    showImage(url, fallback); scrollTo({ top: 0 });
+    waitingForModel = false; setState('p2'); app.classList.add('waiting'); renderStep();
+    const checkReady = async () => {
+      try {
+        const state = await (await fetchOk(API + '/health')).json();
+        if (run !== runId) return;
+        waitingForModel = !state.ready && !state.failed;
+        renderStep();
+        if (waitingForModel) timer = setTimeout(checkReady, 1000);
+      } catch { /* Analysis reports its own connection errors. */ }
+    };
+    let timer = setTimeout(checkReady, 400);
+    try {
+      const result = await pending;
+      if (run === runId) showResult({ ...result, truth });
+    } catch (error) {
+      if (run === runId) { reset(); showError(error.code || 'bad_request'); $('drop').focus({ preventScroll: true }); }
+    } finally {
+      clearTimeout(timer);
     }
-    if (failure) return fail();
-    setStep(2); await wait(800); if (stale()) return;
-    showResult(result);
   };
   const analyzeFile = f => {
     if (!f) return;
@@ -138,7 +151,7 @@
     if (page !== 'home') location.hash = 'home';
     start({ url: u, pending: post(`${API}/analyses`, f).then(r => r.json()), fallback: async () => URL.createObjectURL(await (await post(`${API}/previews`, f)).blob()) });
   };
-  const analyzeSample = x => start({ url: `${API}/samples/${x.id}/image`, pending: post(`${API}/samples/${x.id}/analyses`, '').then(r => r.json()), truth: x.truth });
+  const analyzeSample = x => { clearPreview(); return start({ url: `${API}/samples/${x.id}/image`, pending: post(`${API}/samples/${x.id}/analyses`, '').then(r => r.json()), truth: x.truth }); };
 
   /* ---------- toplu inceleme: en çok MAX_BATCH fotoğraf; sunucuya sırayla, tek tek gönderilir ---------- */
   const MAX_BATCH = 10;
@@ -223,7 +236,7 @@
       batchPreparing = false; renderBatch();
     }
   };
-  const openItem = it => { $('back').hidden = false; showResult({ ...it.result }); showImage(it.url, null, runId); };
+  const openItem = it => { $('back').hidden = false; showResult({ ...it.result }); showImage(it.url, null); };
   const analyzeFiles = list => { const files = [...list]; if (files.length > 1) analyzeBatch(files); else analyzeFile(files[0]); };
 
   /* ---------- sayfalar ---------- */
@@ -244,14 +257,19 @@
     s('how').innerHTML = `<section class="sec"><div class="wrap steps4">${N[2].map(([h, p], i) => `<div class="st"><svg viewBox="0 0 320 200" aria-hidden="true">${sv[i]}</svg><div><h3 aria-level="2">${h}</h3><p>${p}</p></div></div>`).join('')}</div></section>` + b('s', N[4], '', `<div class="body two"><p>${N[5]}</p><p>${N[6]}</p></div>`);
     const barHtml = ([h, caption, r]) => `<div class="br"><div><b>${h}</b><small>${caption}</small></div><div class="bb" role="img" aria-label="${r.map((v, i) => L.seg[i] + ' ' + percent(v)).join(', ')}">${r.map((v, i) => v ? `<i data-w="${v}" data-c="${COLORS[i]}">${v >= 6 ? percent(v) : ''}</i>` : '').join('')}</div></div>`;
     const caption = (n, t, source) => `${formatNumber(n)} ${t}${source ? ', ' + source : ''}`;
-    /* G3-W2, büyük sınav (12 Aralık, §8.40; results/g3w/exam_results.csv): gerçek / kararsız / yapay zekâ yüzdeleri.
-       OpenFake: DOCCI gerçekleri ve durağan görüntüler (video kareleri hariç); MS COCOAI SD satırı sd21, sd3, sdxl ortalaması */
-    const G = [[50000, 'GenImage', [98.3, 1.1, 0.6]], [864, 'FODB', [96.2, 2.5, 1.3]], [1179, 'OpenFake (DOCCI)', [91.4, 5.7, 2.9]],
-      [638, 'WildAIGC-Bench', [71.9, 14.1, 14.0]]];
-    const Z = [[49989, 'GenImage', [0.2, 0.6, 99.2]], [22500, 'MS COCOAI', [2.2, 3.5, 94.3]], [7500, 'MS COCOAI', [2.8, 3.3, 93.9]],
-      [7500, 'MS COCOAI', [9.9, 11.2, 78.9]], [3024, 'OpenFake', [9.8, 8.4, 81.8]], [261, 'frontier-image-video-bench', [18.4, 10.3, 71.3]],
-      [600, 'WildAIGC-Bench', [28.3, 13.8, 57.8]]];
-    s('accuracy').innerHTML = `<section class="sec"><div class="wrap"><div class="leg">${D[2].map((x, i) => `<span data-c="${COLORS[i]}">${x}</span>`).join('')}</div><h2 class="grp">${D[3]}</h2><div class="bars">${G.map(([n, k, r], i) => barHtml([D[5][i], caption(n, D[7], k), r])).join('')}</div><h2 class="grp">${D[4]}</h2><div class="bars">${Z.map(([n, k, r], i) => barHtml([D[6][i], caption(n, D[8], k), r])).join('')}</div><p class="note">${D[9]}</p></div></section>`;
+    const {real: G, generated: Z, s2} = accuracy;
+    const s2Text = L.examResult.replace(/\{(\w+)\}/g, (_, key) => s2[key]);
+    const decimalPercent = value => new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en-GB', {style:'percent', maximumFractionDigits:2}).format(value);
+    const values = [s2.hits / s2.ai_total, s2.false_alarms / s2.real_total, s2.auc];
+    const countRows = [s2.ai_counts, s2.real_counts].map((counts, i) => {
+      const total = counts.reduce((sum, n) => sum + n, 0);
+      return `<div class="exam-row"><h3>${L.s2Rows[i]}</h3><div class="bb" aria-hidden="true">${counts.map((n, j) => n ? `<i data-c="${COLORS[j]}" data-w="${100*n/total}">${n}</i>` : '').join('')}</div>
+        <ul>${counts.map((n,j) => `<li><span>${L.s2Counts[j]}</span><b>${n}</b></li>`).join('')}</ul></div>`;
+    }).join('');
+    const overview = `<section class="sec exam"><div class="wrap"><h2>${L.s2Title}</h2><p>${L.s2Intro}</p>
+      <div class="exam-metrics">${values.map((v,i) => `<div><h3>${L.metricTitles[i]}</h3><b>${decimalPercent(v)}</b><p>${L.metricNotes[i]}</p></div>`).join('')}</div>
+      <div class="exam-results">${countRows}</div><div class="exam-note"><h3>${L.s2Original}</h3><p>${s2Text}</p><p>${L.s2Limit}</p></div></div></section>`;
+    s('accuracy').innerHTML = overview + `<section class="sec"><div class="wrap"><h2>${L.allTests}</h2><div class="leg">${D[2].map((x, i) => `<span data-c="${COLORS[i]}">${x}</span>`).join('')}</div><h2 class="grp">${D[3]}</h2><div class="bars">${G.map(([n, k, r], i) => barHtml([D[5][i], caption(n, D[7], k), r])).join('')}</div><h2 class="grp">${D[4]}</h2><div class="bars">${Z.map(([n, k, r], i) => barHtml([D[6][i], caption(n, D[8], k), r])).join('')}</div><p class="note">${D[9]}</p></div></section>`;
     s('faq').innerHTML = `<section class="sec"><div class="wrap"><div class="q">${L.faq[2].map(([h, p], i) => `<details${i ? '' : ' open'}><summary>${h}</summary><p>${p}</p></details>`).join('')}</div></div></section>`;
     const twoColumns = x => `<section class="sec"><div class="wrap two">${x.map(([h, p]) => `<div><h3 aria-level="2">${h}</h3><p>${p}</p></div>`).join('')}</div></section>`;
     s('about').innerHTML = twoColumns([H[2], H[3], ...H[4]]);
@@ -331,7 +349,7 @@
   $('drop').onclick = () => { if (mode === 'photo') $('file').click(); };
   $('file').onchange = e => { const files = [...e.target.files]; e.target.value = ''; analyzeFiles(files); };
   $('batchList').onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) openItem(batch[+b.dataset.i]); };
-  $('back').onclick = () => { runId++; skipWait(); current = null; app.classList.remove('settled'); setState('batch'); scrollTo({ top: 0 }); $('batch').focus({ preventScroll: true }); };
+  $('back').onclick = () => { runId++; current = null; app.classList.remove('settled'); setState('batch'); scrollTo({ top: 0 }); $('batch').focus({ preventScroll: true }); };
   $('batchCounts').innerHTML = FILTERS.map(f => `<button type="button" data-f="${f}"${f === 'all' ? '' : ` data-c="${COLORS[DECISIONS.indexOf(f)]}"`}></button>`).join('');
   $('batchCounts').onclick = e => {
     const b = e.target.closest('button');
@@ -342,7 +360,6 @@
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', renderTheme);
   $('skipLink').onclick = e => { e.preventDefault(); $(page === 'home' ? 'app' : 'title').focus(); };
   $('download').onclick = () => downloadResult().catch(() => {});
-  $('skip').onclick = () => skipWait();
   $('again').onclick = () => { reset(); scrollTo({ top: 0 }); $('drop').focus({ preventScroll: true }); };
   for (const a of [$('logo'), $('nav').children[0]]) a.addEventListener('click', () => { if (page === 'home') reset(); });
   let dragDepth = 0;

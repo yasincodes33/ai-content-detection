@@ -8,7 +8,7 @@
    "Hakkında"
   ],
   "navLabel": "Sayfalar",
-  "intro": "Fotoğrafı yükleyin, Realis yapay zekâ izi arasın. Sonucu, ne kadar güvenilir olduğuyla birlikte görün.",
+  "intro": "Fotoğrafınızı seçin. Realis, görüntünün kendisini ve dosyadaki kaynak bilgilerini inceler. Sonucun ne anlama geldiğini adım adım açıklar.",
   "modes": [
    "Fotoğraf",
    "Video",
@@ -20,21 +20,15 @@
   "drop": "Fotoğrafı buraya bırakın ya da yapıştırın (Ctrl+V)",
   "choose": "Fotoğraf seç",
   "private": "Fotoğraf bu bilgisayardan çıkmaz ve kaydedilmez",
-  "samples": "Ya da üç sonucu gösteren örneklerden birini deneyin",
-  "skip": "Animasyonu geç",
-  "steps": [
-   "Fotoğraf hazırlanıyor",
-   "Model 256 parçayı inceliyor",
-   "Puan hesaplanıyor"
-  ],
+  "samples": "Örnek fotoğraflarla deneyin",
   "seg": [
    "Gerçek",
    "Kararsız",
    "Yapay zekâ"
   ],
-  "reliability": "Bu sonuç ne kadar güvenilir?",
-  "details": "Ayrıntılar",
-  "advice": "Şimdi ne yapılabilir?",
+  "reliability": "Model benzer görüntülerde ne sıklıkla yanıldı?",
+  "details": "Modelin puanı ve dosya bilgileri",
+  "advice": "Sonucu nasıl doğrulayabilirsiniz?",
   "again": "Başka fotoğraf dene",
   "dotsKey": "İşaretli noktalar modelin yanıldıkları",
   "headlines": [
@@ -43,12 +37,12 @@
    "Büyük olasılıkla yapay zekâ"
   ],
   "meanings": [
-   "Üç sonuç, üç anlam",
-   "Sonuç şeridi, modelin kararına göre renk alır.",
+   "Sonuçlar ne anlama geliyor?",
+   "Realis görüntüleri üç gruba ayırır.",
    [
-    "Model fotoğrafta yapay zekâ izi bulamadı. Çok yeni araçların izini kaçırmış olabilir.",
-    "Puan iki sonucun arasındaki belirsiz bölgede kaldı. Bu bir suçlama değildir.",
-    "Model yapay zekâ izi buldu. Puan karar sınırına yakınsa başlık “Yapay zekâ olabilir” olur."
+    "Model yapay zekâ izi bulamadı. Bazı üretimler gözden kaçabilir.",
+    "Model güvenle bir karar veremedi. Başka kaynaklara bakmanız yararlı olabilir.",
+    "Model yapay zekâ üretimine benzeyen özellikler buldu. Gerçek fotoğraflar bazen bu gruba girebilir."
    ]
   ],
   "mistakes": [
@@ -89,8 +83,8 @@
      "yapay zekâ modeli tanıtıldı"
     ],
     [
-     "8",
-     "sınav kümesiyle sınandı"
+     "9",
+     "sınav grubunda ölçüm"
     ]
    ]
   ],
@@ -146,12 +140,12 @@
     "Puan"
    ],
    "Neden ısı haritası yok?",
-   "Pek çok araç, fotoğrafın “şüpheli” yerlerini renklendirir. Bu projede de böyle bir harita yapıldı ve dört testten geçirildi. Harita dört testin üçünde başarısız oldu: Yapıştırılan sahte bir parçayı rastgele tahminden daha iyi gösteremedi.",
-   "Yanlış yeri gösteren bir harita, hiç harita olmamasından daha yanıltıcıdır. Bu yüzden siteye konmadı; onun yerine modelin ölçülmüş hata oranı gösteriliyor."
+   "İlk doğrusal modelin haritası dört kontrolden yalnız birini geçti. Güncel modelde de 200 fotoğrafta bir bölge değiştirip haritanın o yeri bulmasını sınadık.",
+   "Haritanın yer bulma başarısı hedefin altında kaldı. Realis bu nedenle incelediği alanı ve modelin ölçülen hata oranlarını gösterir."
   ],
   "accuracy": [
    "Ne kadar doğru?",
-   "Model tanıdığı türden görüntülerde çok başarılı; internette dolaşan ve en yeni araçlardan gelen görüntülerde daha zayıf. Hepsi burada.",
+   "Başarı görüntünün kaynağına göre değişir. Aşağıdaki sonuçlar modelin yakalayabildiği, kaçırdığı ve kararsız kaldığı örnekleri gösterir.",
    [
     "Model “gerçek” dedi",
     "Model kararsız kaldı",
@@ -176,7 +170,7 @@
    ],
    "fotoğraf",
    "görüntü",
-   "Sayılar yüzdedir ve yuvarlanmıştır. Hepsi 12 Aralık’taki tek seferlik sınavdan: Model ve karar sınırları bu sınav görüntüleri kullanılmadan seçildi."
+   "Yüzdeler yuvarlanmıştır. Bu tablolar 12 Aralık sınavına aittir. Bazı dış veri kaynakları geliştirmede daha önce incelenmiştir."
   ],
   "faq": [
    "Sık sorulan sorular",
@@ -208,7 +202,7 @@
     ],
     [
      "Dosyadaki yapay zekâ etiketine de bakıyor mu?",
-     "Evet. Birçok araç ürettiği dosyaya imzalı bir kaynak kaydı (C2PA) ya da etiket ekler: ChatGPT, Gemini, Adobe Firefly, Microsoft Designer, Dreamina ve Grok imzalı kayıt; Meta AI ve Midjourney etiket; Kling, Qwen ve Tencent Yuanbao gibi Çin araçları zorunlu Çin etiketini yazar. Stable Diffusion, ComfyUI ve benzeri programların notları da tanınır. Realis bunları bu bilgisayarda okur. Yapay zekâ etiketi varsa sonuç ona göre verilir, modelin kendi sonucu da yazılır. WhatsApp, Instagram ve ekran görüntüsü bu kaydı siler; etiket olmaması görüntünün gerçek olduğu anlamına gelmez."
+     "Evet. Realis, dosyada yapay zekâ kullanımını belirten imzalı kayıtları ve imzasız etiketleri okur. Etiket varsa mevcut karar kuralı sonucu ona göre verir. İmzasız bilgiler sonradan eklenebilir. Mesajlaşma uygulamaları ve ekran görüntüleri kaynak bilgilerini kaybettirebilir. Etiketi bulunmayan görüntüler de yapay zekâ ile üretilmiş olabilir."
     ],
     [
      "Hangi dosyalar yüklenebilir?",
@@ -270,7 +264,7 @@
    "busy": "Site şu anda yoğun. Birkaç saniye sonra yeniden deneyin.",
    "forbidden": "Bu istek güvenlik nedeniyle engellendi. Sayfayı yenileyip yeniden deneyin."
   },
-  "slogan": "Gerçek mi, yapay zekâ mı?",
+  "slogan": "Bu görüntü yapay zekâ ile mi üretildi?",
   "theme": [
    "Koyu temaya geç",
    "Açık temaya geç"
@@ -319,11 +313,11 @@
    "{n} fotoğrafta yapay zekâ etiketi bulundu; bunlarda sonuç etikete göre verildi."
   ],
   "scale": [
-   "Modelin yapay zekâ olasılığı",
-   "Bu fotoğraf",
-   "Olasılık hangi renkli bölgeye düşerse model o sonucu verir.",
-   "%1'in altında",
-   "%99'un üzerinde"
+   "Modelin yapay zekâ puanı",
+   "Bu görüntü",
+   "Puanın yeri modelin kararını gösterir. Yüksek puan her görüntüde aynı güvenilirliği sağlamaz.",
+   "%1’in altında",
+   "%99’un üzerinde"
   ],
   "batchLabel": [
    "Etiket",
@@ -333,7 +327,40 @@
   "batchFilter": [
    "Sonuca göre süz",
    "Tümü"
-  ]
+  ],
+  "analyzing": "Görüntü inceleniyor",
+  "area": "İncelenen alan",
+  "pixelLabel": "Görüntü incelemesi",
+  "recordLabel": "Dosyadaki kaynak bilgisi",
+  "byRecord": "Sonuç, dosyada bulunan yapay zekâ etiketine göre verildi.",
+  "byPixels": "Sonuç, modelin görüntü incelemesine dayanıyor.",
+  "examResult": "Dosya etiketleri kapalıyken {ai_total} Seedream üretiminin {hits} tanesi yakalandı. {real_total} gerçek fotoğrafta {false_alarms} yanlış alarm görüldü. Özgün dosyalarda piksel modeli {original_hits}/{ai_total}, dosya kaydı desteğiyle {with_record}/{ai_total} üretimi yakaladı.",
+  "heroHint": "JPG, PNG, WebP ve HEIC desteklenir.",
+  "resultNote": "Bu sonuç bir tahmindir. Görüntünün kaynağını doğrulamak için başka bilgilerden de yararlanın.",
+  "s2Title": "Yeni görüntülerde model nasıl çalıştı?",
+  "s2Intro": "14 Aralık 2026 sınavında model daha önce eğitimde kullanılmamış 40 gerçek fotoğraf ve 78 Seedream üretimi üzerinde ölçüldü. Ana ölçümde dosyadaki etiketler kullanılmadı.",
+  "metricTitles": [
+   "Yapay zekâ yakalama",
+   "Yanlış alarm",
+   "Ayırt etme puanı (AUC)"
+  ],
+  "metricNotes": [
+   "78 yapay zekâ görüntüsünden 49’u yakalandı.",
+   "40 gerçek fotoğraftan 2’si yanlışlıkla yapay zekâ sayıldı.",
+   "Bir gerçek ve bir yapay zekâ görüntüsü seçtiğimizi düşünün. Model yaklaşık 100 karşılaştırmanın 94’ünde yapay zekâ görüntüsüne daha yüksek puan verdi. Kesin kararları ölçen bir oran değildir."
+  ],
+  "s2Rows": [
+   "78 yapay zekâ görüntüsü",
+   "40 gerçek fotoğraf"
+  ],
+  "s2Counts": [
+   "Gerçek dendi",
+   "Kararsız kalındı",
+   "Yapay zekâ dendi"
+  ],
+  "s2Original": "Özgün dosyalar ve etiketler",
+  "s2Limit": "Bu sınav tek telefon ve bir üretici ailesini kapsar. Başka kaynaklarda sonuçlar değişebilir.",
+  "allTests": "Diğer veri kümelerindeki sonuçlar"
  },
  "en": {
   "nav": [
@@ -344,7 +371,7 @@
    "About"
   ],
   "navLabel": "Pages",
-  "intro": "Upload a photo and Realis will look for signs of AI. You also see how far you can trust the result.",
+  "intro": "Choose a photo. Realis examines the image itself and any source information in the file, then explains what the result means.",
   "modes": [
    "Photo",
    "Video",
@@ -354,23 +381,17 @@
   "videoDrop": "Video checks are coming soon",
   "videoNote": "They will open here in the spring term",
   "drop": "Drop your photo here or paste it (Ctrl+V)",
-  "choose": "Choose a photo",
+  "choose": "Choose photo",
   "private": "Your photo stays on this computer and is not saved",
-  "samples": "Or try an example of each result",
-  "skip": "Skip animation",
-  "steps": [
-   "Preparing the photo",
-   "The model is examining 256 patches",
-   "Calculating the score"
-  ],
+  "samples": "Try an example photo",
   "seg": [
    "Real",
    "Undecided",
    "AI"
   ],
-  "reliability": "How far can you trust this?",
-  "details": "Details",
-  "advice": "What can you do now?",
+  "reliability": "How often did the model get similar images wrong?",
+  "details": "Model score and file details",
+  "advice": "How can you verify the result?",
   "again": "Try another photo",
   "dotsKey": "Marked dots are the model’s mistakes",
   "headlines": [
@@ -379,12 +400,12 @@
    "Likely AI-generated"
   ],
   "meanings": [
-   "Three results, three meanings",
-   "The result strip takes its colour from the model’s decision.",
+   "What do the results mean?",
+   "Realis places images into three groups.",
    [
-    "The model found no signs of AI. It may have missed traces left by very new tools.",
-    "The score fell in the uncertain zone between the two answers. This is not an accusation.",
-    "The model found signs of AI. If the score is close to the decision line, the heading becomes “Possibly AI-generated”."
+    "The model found no signs of AI. Some AI images can be missed.",
+    "The model could not make a confident decision. Checking other sources may help.",
+    "The model found features associated with AI generation. Real photos can sometimes fall into this group."
    ]
   ],
   "mistakes": [
@@ -425,8 +446,8 @@
      "AI models learned"
     ],
     [
-     "8",
-     "test sets"
+     "9",
+     "evaluation groups"
     ]
    ]
   ],
@@ -482,12 +503,12 @@
     "Score"
    ],
    "Why is there no heat map?",
-   "Many tools colour the “suspicious” parts of a photo. This project built such a map too, and put it through four tests. It failed three of them: it could not point to a pasted fake patch any better than chance.",
-   "A map that points to the wrong place is more misleading than no map at all. So it was left out, and the model’s measured error rate is shown instead."
+   "The original linear model’s map passed only one of four checks. We also changed a region in 200 photos to see whether the current model’s map could find it.",
+   "The map fell short of the localization target. Realis shows the area examined and the measured model error rates."
   ],
   "accuracy": [
    "How accurate is it?",
-   "The model does very well on the kinds of images it knows, and worse on images found online or made by the newest tools. All of it is here.",
+   "Performance varies with the source of an image. These results show detections, missed images and undecided cases.",
    [
     "Model said “real”",
     "Model was undecided",
@@ -512,7 +533,7 @@
    ],
    "photos",
    "images",
-   "Figures are rounded percentages. All come from a one-off test on 12 December: The model and its decision lines were chosen without using these test images."
+   "Percentages are rounded. These charts are from the 12 December evaluation. Some external sources had been examined earlier during development."
   ],
   "faq": [
    "Frequently asked questions",
@@ -544,7 +565,7 @@
     ],
     [
      "Does it also check the file’s AI label?",
-     "Yes. Many tools add a signed provenance record (C2PA) or a label to the files they make: ChatGPT, Gemini, Adobe Firefly, Microsoft Designer, Dreamina and Grok add a signed record; Meta AI and Midjourney add a label; Chinese tools such as Kling, Qwen and Tencent Yuanbao write China’s required label. Notes left by Stable Diffusion, ComfyUI and similar programs are recognised too. Realis reads these on this computer. If there is an AI label, the result follows it, and the model’s own result is shown too. WhatsApp, Instagram and screenshots remove this record; a missing label does not mean the image is real."
+     "Yes. Realis reads signed records and unsigned labels that declare AI use. When an AI label is present, the current decision rule follows it. Unsigned information can be added later. Messaging apps and screenshots can remove source information. An image without a label may still be AI-generated."
     ],
     [
      "Which files can I upload?",
@@ -606,7 +627,7 @@
    "busy": "The site is busy right now. Please try again in a few seconds.",
    "forbidden": "This request was blocked for security reasons. Please refresh the page and try again."
   },
-  "slogan": "Real or AI?",
+  "slogan": "Was this image made with AI?",
   "theme": [
    "Switch to dark theme",
    "Switch to light theme"
@@ -655,9 +676,9 @@
    "An AI label was found in {n} of the photos; for those, the result follows the label."
   ],
   "scale": [
-   "The model’s chance that it is AI",
-   "This photo",
-   "The model gives the result of the coloured zone the chance falls in.",
+   "Model AI score",
+   "This image",
+   "The position of the score shows the model’s decision. A high score can have different reliability across images.",
    "Below 1%",
    "Above 99%"
   ],
@@ -669,6 +690,39 @@
   "batchFilter": [
    "Filter by result",
    "All"
-  ]
+  ],
+  "analyzing": "Analyzing image",
+  "area": "Area examined",
+  "pixelLabel": "Image analysis",
+  "recordLabel": "Source information in the file",
+  "byRecord": "The AI label found in the file determined this result.",
+  "byPixels": "The model’s image analysis determined this result.",
+  "examResult": "With file labels excluded, the model detected {hits} of {ai_total} Seedream images and raised {false_alarms} false alarms across {real_total} real photos. On the original files it detected {original_hits}/{ai_total} from pixels and {with_record}/{ai_total} with file records.",
+  "heroHint": "JPG, PNG, WebP and HEIC supported.",
+  "resultNote": "This result is an estimate. Use other information to help verify the origin of the image.",
+  "s2Title": "How did the model perform on new images?",
+  "s2Intro": "On 14 December 2026, the model was tested on 40 real photos and 78 Seedream images that were not used for training. File labels were excluded from the main evaluation.",
+  "metricTitles": [
+   "AI detection",
+   "False alarms",
+   "Ranking score (AUC)"
+  ],
+  "metricNotes": [
+   "49 of 78 AI images were detected.",
+   "2 of 40 real photos were mistaken for AI.",
+   "Imagine choosing one real and one AI image. The model scored the AI image higher in about 94 out of 100 comparisons. This differs from the share of correct decisions."
+  ],
+  "s2Rows": [
+   "78 AI images",
+   "40 real photos"
+  ],
+  "s2Counts": [
+   "Called real",
+   "Undecided",
+   "Called AI"
+  ],
+  "s2Original": "Original files and labels",
+  "s2Limit": "This test covers one phone and one generator family. Results can vary on other sources.",
+  "allTests": "Results on other datasets"
  }
 }

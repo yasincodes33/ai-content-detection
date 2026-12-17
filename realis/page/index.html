@@ -32,21 +32,23 @@
           <span id="dropText"></span><i data-t="choose"></i><em id="dropNote"></em><em id="dropLimit"></em>
         </button>
         <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
-        <p class="msg" id="msg" role="status"></p>
+        <p class="upload-meta"><span data-t="heroHint"></span></p><p class="msg" id="msg" role="status"></p>
       </div>
       <div id="samples" hidden><p class="lead" data-t="samples"></p><div class="pick" id="pick"></div></div>
     </div>
     <div class="work">
       <div class="left">
         <div class="photo" id="photo"><img id="pic" alt=""><div class="sq"><div class="cells"></div><div class="beam"></div></div></div>
-        <div class="prog"><div class="steps" id="steps"><i></i><i></i><i></i></div>
-          <div class="say"><b id="stepText" role="status"></b><button type="button" id="skip" data-t="skip"></button></div></div>
+        <p class="area" id="area"></p>
+        <div class="prog"><b id="stepText" role="status"></b></div>
       </div>
       <div class="panel" id="panel" tabindex="-1" role="region" aria-labelledby="headline">
         <div class="ans"><span class="ic" id="icon"></span><div class="in i1"><h2 id="headline"></h2><p id="subtitle"></p></div></div>
+        <dl class="evidence"><dt data-t="pixelLabel"></dt><dd id="pixelDecision"></dd><dt data-t="recordLabel"></dt><dd id="fileRecord"></dd></dl>
+        <p id="decisionBasis"></p>
         <div class="in i2"><div class="ptr" id="ptr" aria-hidden="true"></div><div class="strip" id="strip" aria-hidden="true"><span></span><span></span><span></span></div></div>
-        <div class="blk in i3"><h3 data-t="reliability"></h3><p id="reliability"></p><div class="dots" id="dots" role="img"></div><p class="key" id="dotsKey"></p></div>
-        <div class="blk in i4"><h3 data-t="details"></h3><div id="scale"></div><dl id="detailList"></dl></div>
+        <div class="blk in i3" id="context"><h3 data-t="reliability"></h3><p id="reliability"></p><div class="dots" id="dots" role="img"></div><p class="key" id="dotsKey"></p></div>
+        <div class="blk in i4"><h3 data-t="details"></h3><div id="scale"></div><dl id="detailList"></dl></div><p class="result-note" data-t="resultNote"></p>
       </div>
       <div class="side"><div class="in i5"><h3 data-t="advice"></h3><p id="advice"></p><p class="truth" id="truth"></p></div><button class="again in i6" type="button" id="back" hidden></button><button class="again in i6" type="button" id="again" data-t="again"></button><button class="again secondary in i7" type="button" id="download" data-t="download"></button></div>
     </div>

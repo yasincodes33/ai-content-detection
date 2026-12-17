@@ -89,17 +89,13 @@ PHRASES = {
         "signed_by": "Kaydı imzalayan: {issuer}.",
         "some_tool": "bir yapay zekâ aracı",
         "label_model": {
-            "ai": "Model de pikselleri inceledi ve yapay zekâ izi buldu.",
-            "unsure": "Model pikselleri inceledi ama kararsız kaldı. Etiket, modelin sonucundan daha güçlü bir kanıttır.",
-            "real": (
-                "Model pikselde yapay zekâ izi bulamadı. Model her aracı tanımıyor; etiket, modelin sonucundan daha "
-                "güçlü bir kanıttır."
-            ),
+            "ai": "Model piksellerde yapay zekâ izi buldu.",
+            "unsure": "Piksel incelemesinde model kararsız kaldı.",
+            "real": "Model piksellerde yapay zekâ izi bulamadı.",
         },
-        "label_advice": (
-            "Bu etiketi aracın kendisi ekler. Görüntüyü paylaşan kişinin yapay zekâ ile yapıldığını belirtip "
-            "belirtmediğine bakın."
-        ),
+        "label_advice": "Görüntünün ilk paylaşımını ve paylaşan kişinin kaynak açıklamasını kontrol edin.",
+        "valid_record": "C2PA imzası geçerli.",
+        "trusted_record": "C2PA okuyucusu etkin kaydı güvenilir olarak doğruladı.",
         "provenance": "Dosya kaynağı",
         "provenance_value": {
             "ai": "Yapay zekâ etiketi: {who}",
@@ -184,16 +180,13 @@ PHRASES = {
         "signed_by": "The record was signed by {issuer}.",
         "some_tool": "an AI tool",
         "label_model": {
-            "ai": "The model also examined the pixels and found signs of AI.",
-            "unsure": "The model examined the pixels but was undecided. The label is stronger evidence than the model's result.",
-            "real": (
-                "The model found no signs of AI in the pixels. The model does not know every tool; the label is "
-                "stronger evidence than the model's result."
-            ),
+            "ai": "The model found signs of AI in the pixels.",
+            "unsure": "The pixel analysis was inconclusive.",
+            "real": "The model found no signs of AI in the pixels.",
         },
-        "label_advice": (
-            "The tool itself adds this label. Check whether the person who shared the image said it was made with AI."
-        ),
+        "label_advice": "Check the original publication and the source information provided by the person who shared it.",
+        "valid_record": "The C2PA signature is valid.",
+        "trusted_record": "The C2PA reader verified the active record as trusted.",
         "provenance": "File provenance",
         "provenance_value": {
             "ai": "AI label: {who}",
@@ -239,6 +232,9 @@ def label_text(card: dict, lang: str) -> tuple[str, list[str], list[str]]:
     kind = provenance["kind"]
     subtitle = text["label_subtitle"][f"{kind}_{'signed' if provenance['signed'] else 'unsigned'}"]
     subtitle = subtitle.format(tool=provenance["tool"] or text["some_tool"])
+    validation = provenance.get("validation_state")
+    if validation in ("Valid", "Trusted"):
+        subtitle += " " + text["trusted_record" if validation == "Trusted" else "valid_record"]
     if provenance["signed"] and provenance["issuer"]:
         subtitle += " " + end_sentence(text["signed_by"].format(issuer=provenance["issuer"]))
     return text["label_headline"][kind], [subtitle, text["label_model"][card["model_decision"]]], [text["label_advice"]]
@@ -261,15 +257,24 @@ def explain(card: dict, lang: str = "tr") -> dict:
     by_label = card["reason"] == "provenance"
     details = [[text["main_model" if decision == "unsure" or by_label else "probability"], probability]]
     provenance = card.get("provenance")
+    source = text["provenance_value"][provenance["kind"] if provenance else "none"].format(
+        who=who(provenance, lang) if provenance else "")
     if provenance:
-        details.append([text["provenance"], text["provenance_value"][provenance["kind"]].format(who=who(provenance, lang))])
+        if provenance.get("validation_state") == "Trusted":
+            source += ". " + text["trusted_record"]
+        elif provenance.get("validation_state") == "Valid":
+            source += ". " + text["valid_record"]
+        details.append([text["provenance"], source])
     details.append([text["size"], text["size_value"].format(w=image["width"], h=image["height"])])
     if image.get("format") in ("WebP", "HEIC"):
         details.append([text["format"], text[image["format"]]])
     share = round(100 * image["unseen_share"])
-    details.append([text["area"], text["area_value"].format(share=share) if share else text["area_full"]])
+    area = text["area_value"].format(share=share) if share else text["area_full"]
+    photo_details = details[2 if provenance else 1:]
+    details.append([text["area"], area])
+    display = {"area": area, "source": source, "photo_details": photo_details}
     if by_label:
         headline, body, advice = label_text(card, lang)
-        return {"headline": headline, "body": body, "advice": advice, "dots": None, "details": details}
+        return {"headline": headline, "body": body, "advice": advice, "dots": None, "details": details, "display": display}
     return {"headline": headline, "body": [subtitle, text["reliability"][rate]], "advice": [text["advice"][decision]],
-            "dots": dots, "details": details}
+            "dots": dots, "details": details, "display": display}

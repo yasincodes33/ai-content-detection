@@ -77,6 +77,19 @@ def test_page_keys_exist():
 
 
 
+def test_accuracy_s2_totals():
+    """Public S2 charts and headline figures use the same counts."""
+    metrics = json.loads((PAGE / "accuracy.json").read_text(encoding="utf-8"))
+    s2 = metrics["s2"]
+    assert metrics["model"] == "G3-W2"
+    assert sum(s2["ai_counts"]) == s2["ai_total"]
+    assert sum(s2["real_counts"]) == s2["real_total"]
+    assert s2["ai_counts"][2] == s2["hits"]
+    assert s2["real_counts"][2] == s2["false_alarms"]
+    assert 0 <= s2["auc"] <= 1
+    assert s2["original_hits"] <= s2["with_record"] <= s2["ai_total"]
+
+
 def test_batch_limit():
     """Toplu incelemenin sınırı tek yerde (site.js); SSS aynı sayıyı söyler, metinler sayıyı yer tutucudan alır."""
     t = json.loads((PAGE / "text.json").read_text(encoding="utf-8"))
@@ -406,7 +419,7 @@ def test_provenance_signed_record():
     data = signed_jpeg([{"action": "c2pa.created", "softwareAgent": "Example Image AI/2.0",
                          "digitalSourceType": IPTC + "trainedAlgorithmicMedia"}])
     assert read_provenance(data, "JPEG") == {"kind": "ai", "method": "c2pa", "tool": "Example Image AI 2.0",
-                                             "issuer": "Realis Test", "signed": True}
+                                             "issuer": "Realis Test", "signed": True, "validation_state": "Valid"}
     camera = signed_jpeg([{"action": "c2pa.created", "digitalSourceType": IPTC + "digitalCapture"}])
     assert read_provenance(camera, "JPEG")["kind"] == "camera"
     changed = bytearray(data)
@@ -419,9 +432,10 @@ def test_provenance_chain():
     transcode = manifest([{"action": "c2pa.opened"}, {"action": "c2pa.transcoded"}], generator="Transcode Service")
     created = manifest([{"action": "c2pa.created", "softwareAgent": "Dreamina/7.5.0"}])
     assert interpret_store(store(transcode, created), "Valid") == {
-        "kind": "ai", "method": "c2pa", "tool": "Dreamina 7.5.0", "issuer": "Example Org", "signed": True}
+        "kind": "ai", "method": "c2pa", "tool": "Dreamina 7.5.0", "issuer": "Example Org", "signed": True, "validation_state": "Valid"}
     edited = manifest([{"action": "c2pa.created", "digitalSourceType": IPTC + "digitalCapture"},
                        {"action": "c2pa.edited", "digitalSourceType": IPTC + "compositeWithTrainedAlgorithmicMedia"}])
+    assert interpret_store(store(edited), "Trusted")["validation_state"] == "Trusted"
     assert interpret_store(store(edited), "Trusted")["kind"] == "ai_edited"
     photo_edit = manifest([{"action": "c2pa.edited"}], generator="Photo Editor/25.0")
     assert interpret_store(store(photo_edit), "Valid")["kind"] == "other"
