@@ -71,7 +71,7 @@ Aşağıdaki sonuçlar [exam_results.csv](../results/g3w/exam_results.csv) dosya
 
 S1'deki %3,33 yalnız iki hataya karşılık gelir. Küme küçük olduğu için %95 Wilson aralığı yaklaşık %0,9–11,4'tür. S5'te gerçek görüntülerin %13,95'inde yanlış alarm olması, tek bir kişisel koleksiyondan tüm internete sonuç taşınamayacağını gösterir.
 
-**S2 henüz ölçülmedi.** Planlanan çalışma 40 yeni gerçek fotoğraf ve 78 Seedream görüntüsüyle piksel modellerini karşılaştırır. Etiket okuma ayrı raporlanır. İki kabul koşulu açık kalmıştır. S2'de YZ yakalama G3'ten düşük olmamalı ve S1 ile S2 gerçekleri birlikte ele alındığında kararsızlık artışı 10 yüzde puanını aşmamalıdır. [Mevcut sınav betiği](../experiments/g3w/final_exam.py) S2 seçeneğini desteklemez.
+**14 Aralık 2026 S2 sınavı.** G3-W2, siteye geçişten sonra 40 gerçek fotoğraf ve 78 Seedream görüntüsünde sınandı. Ana piksel koşulunda 49/78 üretimi yakaladı (G3 27/78) ve 2/40 yanlış alarm verdi. S1 ve S2 gerçeklerinde kararsızlık 23/100’den 2/100’e indi. İki açık kabul koşulu sağlandı, ek %70 yakalama hedefine ulaşılamadı. Özgün dosyalarda piksel ile 50/78, dosya kaydı desteğiyle 78/78 üretim yakalandı. Örneklem tek telefon ve tek üretici ailesini kapsar. [S2 sınav betiği](../experiments/g3w/s2_exam.py)
 
 ### Neden beş ağ?
 

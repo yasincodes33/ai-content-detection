@@ -110,6 +110,6 @@ Bu değerler tek bir fotoğrafın yanılma olasılığı değildir. Örneğin Wi
 - Ağır bulanıklık, yeniden boyutlandırma ve gürültü kararı etkiler. Güçlü bulanıklıkta gerçek fotoğrafların yaklaşık dörtte biri yanlış alarm aldı.
 - Kısmen düzenlenmiş gerçek bir fotoğraf, tamamen üretilmiş bir görüntüden farklı bir problemdir. Piksel modeli düzenleme yapılan alanı bulmaz.
 - Bir üretim aracı adının dosyada geçmesiyle o aracı piksel izlerinden tanımak ayrı görevlerdir. G4-W ailesi sınıflandırıcısı Realis kararına katılmaz.
-- Bağımsız S2 sınaması bekliyor. G3-W2 bu sınama tamamlanmadan siteye alındı. İlgili iki kabul koşulu henüz doğrulanmadı.
+- G3-W2, siteye geçişten sonra 40 gerçek fotoğraf ve 78 Seedream görüntüsünde sınandı. Ana piksel koşulunda 49/78 üretimi yakaladı (G3 27/78) ve 2/40 yanlış alarm verdi. S1 ve S2 gerçeklerinde kararsızlık 23/100’den 2/100’e indi. İki açık kabul koşulu sağlandı, ek %70 yakalama hedefine ulaşılamadı. Özgün dosyalarda piksel ile 50/78, dosya kaydı desteğiyle 78/78 üretim yakalandı. Örneklem tek telefon ve tek üretici ailesini kapsar. [S2 sınav betiği](../experiments/g3w/s2_exam.py)
 
 [Deneylerin gerekçeleri ve açık sorular](experiments.md) · [Denetimleri çalıştırma](testing.md)
