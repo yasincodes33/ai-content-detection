@@ -1,0 +1,32 @@
+{
+  "historical_train_real_rows": 1281167,
+  "historical_train_real_unique_md5": 1275232,
+  "legacy_manifest_md5": 1018642,
+  "legacy_real_stems": 436838,
+  "quality_flags": {
+    "k1_label_error": 0,
+    "k2_degenerate": 0,
+    "k3_leak": 895,
+    "k5_train_duplicate": 5935
+  },
+  "after_quality_flags": 1274374,
+  "after_md5_dedup": 1274374,
+  "legacy_exclusion_counts": {
+    "legacy_md5": 436742,
+    "legacy_stem": 436613,
+    "legacy_path": 436613
+  },
+  "legacy_exclusion_union": 436742,
+  "after_legacy_exclusions": 837632,
+  "physically_present": 837632,
+  "fingerprints_joined": 837632,
+  "missing_fingerprints": 0,
+  "eligible_384_before_stem_dedup": 174591,
+  "same_stem_reserve": 0,
+  "candidate_pool": 174591,
+  "candidate_classes": 1000,
+  "protected_reference_unique_md5": 973648,
+  "candidate_md5_overlap": 0,
+  "candidate_stem_overlap": 0,
+  "candidate_pool_sha256": "84b384dcc79b94e1bd2b0655ef3d807bd93926309beb5a084b184a6cc77a030e"
+}

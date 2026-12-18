@@ -1,0 +1,13 @@
+pool,side_bucket,count
+test,1024+,1427
+test,384-511,25676
+test,512-767,5678
+test,768-1023,1520
+train,1024+,4913
+train,384-511,77020
+train,512-767,16963
+train,768-1023,4604
+validation,1024+,1842
+validation,384-511,25675
+validation,512-767,5662
+validation,768-1023,1521

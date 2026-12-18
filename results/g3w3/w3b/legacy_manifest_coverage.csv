@@ -1,0 +1,16 @@
+manifest,rows,has_md5,real_path_refs
+fitdev_v1.csv,80000,True,80000
+fitdev_v1_excluded.csv,38,False,5
+g5_cocoai.csv,82500,True,0
+g7c_wildaigc.csv,1238,False,0
+g7d_olcek.csv,10064,False,0
+mini_v2.csv,96000,True,96000
+mini_v2_sd14fit.csv,8000,True,8000
+s1_tiny.csv,26810,False,0
+t2_sample.csv,1000,False,0
+t2_views.csv,14000,False,0
+v2_g1.csv,413379,True,313390
+v2_g1_valpng.csv,49989,False,0
+v2_g2.csv,256000,True,256000
+v2_val.csv,216736,True,216736
+v2_val_sel.csv,64000,True,64000

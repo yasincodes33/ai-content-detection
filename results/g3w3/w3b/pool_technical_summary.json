@@ -1,0 +1,32 @@
+{
+  "test": {
+    "total": 34301,
+    "wnid": 1000,
+    "short_side_median": 464.0,
+    "min_class_support": 4,
+    "q96": 13436,
+    "q95": 390,
+    "gray": 558,
+    "cmyk": 3
+  },
+  "train": {
+    "total": 103500,
+    "wnid": 1000,
+    "short_side_median": 464.0,
+    "min_class_support": 11,
+    "q96": 40756,
+    "q95": 1160,
+    "gray": 1590,
+    "cmyk": 3
+  },
+  "validation": {
+    "total": 34700,
+    "wnid": 1000,
+    "short_side_median": 465.0,
+    "min_class_support": 4,
+    "q96": 13696,
+    "q95": 387,
+    "gray": 535,
+    "cmyk": 3
+  }
+}

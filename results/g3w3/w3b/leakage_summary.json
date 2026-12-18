@@ -1,0 +1,43 @@
+{
+  "radius": 6,
+  "initial_candidates": 174591,
+  "reference_counts": {
+    "fodb_local": 1884,
+    "genimage_protected": 973648,
+    "openfake_local": 15004,
+    "qwen": 18000,
+    "reddit_local": 7146,
+    "s1_local": 60,
+    "s2_local": 118
+  },
+  "exact_md5_candidates": 398,
+  "qwen_vs_legacy_exact_md5": 0,
+  "qwen_vs_legacy_phash_pairs": 160,
+  "qwen_vs_legacy_flagged_images": 82,
+  "cross_phash_pairs": 3317,
+  "cross_candidates_unique": 1921,
+  "cross_pairs_by_source": {
+    "genimage_protected": 2844,
+    "openfake_local": 424,
+    "reddit_local": 28,
+    "qwen": 19,
+    "fodb_local": 2
+  },
+  "after_cross_reserve": 172670,
+  "internal_phash_pairs": 169,
+  "internal_component_reserve": 169,
+  "final_pool_candidates": 172501,
+  "pool_counts": {
+    "train": 103500,
+    "validation": 34700,
+    "test": 34301
+  },
+  "pool_wnid_counts": {
+    "test": 1000,
+    "train": 1000,
+    "validation": 1000
+  },
+  "final_md5_unique": 172501,
+  "final_stem_unique": 172501,
+  "final_components_unique": 172501
+}

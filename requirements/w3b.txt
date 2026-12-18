@@ -1,0 +1,3 @@
+# G3-W3 W3-B research environment. The Realis serving environment is separate.
+-r train.txt
+numba==0.60.0

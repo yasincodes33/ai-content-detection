@@ -1,0 +1,385 @@
+path,generator,md5_matches,phash_matches,bytes_matches
+ADM_jpeg96/train/nature/n01728572_5831.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n01797886_17264.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n01924916_14732.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n01981276_10998.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02006656_7738.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02086079_7898.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02087394_643.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02107574_2142.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02108551_9917.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02110958_12129.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02124075_4679.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02133161_3877.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02138441_8391.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02226429_21250.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02268443_18428.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02280649_6076.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02319095_3666.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02500267_15127.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02797295_6625.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n02892201_17392.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03000247_69019.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03100240_1711.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03208938_25734.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03297495_2028.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03388043_3502.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03388549_8498.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03450230_9676.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03476684_21492.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03530642_26328.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03709823_12820.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03764736_4609.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03841143_6148.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n03982430_30131.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04086273_12265.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04116512_52180.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04120489_5855.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04192698_59.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04204238_13596.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04310018_12404.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04371774_967.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04380533_2845.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04380533_544.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n04443257_10755.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n07715103_910.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n09193705_5311.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n09332890_26941.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n12267677_23639.jpg,adm,True,True,True
+ADM_jpeg96/train/nature/n12998815_7648.jpg,adm,True,True,True
+BigGan_jpeg96/train/nature/n01514859_6976.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n01631663_5074.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n01644373_5170.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n01735189_10431.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n01917289_417.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02027492_2820.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02092339_2607.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02098286_6133.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02102480_11592.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02108089_2780.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02114548_884.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02116738_22161.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02123597_29513.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02138441_75.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02417914_6353.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02442845_19700.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02447366_3949.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02488702_1247.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02606052_7315.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02814533_81275.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02843684_3865.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02870880_3466.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02951585_881.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n02977058_2739.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03041632_23639.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03201208_864.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03208938_20845.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03223299_5858.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03297495_1689.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03379051_4976.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03425413_14539.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03452741_5297.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03478589_5416.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03532672_11120.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03538406_7319.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03673027_19732.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03717622_7487.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03793489_2338.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03868863_3460.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03876231_27198.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n03958227_1991.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n04041544_53581.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n04118538_6237.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n04133789_2360.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n04399382_10579.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n04562935_15483.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n07583066_4201.jpg,biggan,True,True,True
+BigGan_jpeg96/train/nature/n09193705_5536.jpg,biggan,True,True,True
+Glide_jpeg96/train/nature/n01669191_11165.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n01685808_6094.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n01728572_17224.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n01773157_6511.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n01847000_6630.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02002724_3646.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02013706_6768.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02056570_7237.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02106662_57413.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02107142_11077.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02112018_97.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02112350_8857.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02114712_15850.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02128385_23815.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02165456_2097.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02280649_1441.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02410509_3548.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02441942_29585.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n02606052_785.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03095699_7546.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03126707_6237.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03240683_13003.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03492542_26154.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03534580_5398.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03584829_10528.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03770439_7409.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03775071_11001.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03777568_2188.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03791053_6661.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03902125_29278.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n03942813_1537.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04026417_1726.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04037443_54321.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04116512_13770.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04120489_11987.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04133789_17350.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04179913_14548.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04238763_7449.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04243546_12376.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04380533_4759.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04409515_5885.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04525305_9478.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n04591157_6694.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n07614500_64065.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n07742313_11454.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n12985857_4495.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n12998815_19550.jpg,glide,True,True,True
+Glide_jpeg96/train/nature/n13037406_3364.jpg,glide,True,True,True
+Midjourney_jpeg96/train/nature/n01514859_5968.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01630670_121.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01632458_219.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01685808_765.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01734418_498.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01773797_2595.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01796340_20317.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n01882714_7027.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02085936_16562.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02088466_3230.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02098105_158.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02106382_9231.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02134084_6783.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02167151_11226.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02190166_11903.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02206856_3244.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02403003_10828.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02415577_21372.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02484975_882.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02782093_2868.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02877765_8332.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02948072_502.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n02966193_13671.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03014705_7260.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03291819_3759.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03372029_20321.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03388183_21380.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03485407_11274.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03599486_19264.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03680355_15252.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03724870_26816.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03769881_6365.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03794056_1021.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03895866_31398.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03902125_5037.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03942813_1735.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n03992509_11328.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04099969_5397.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04120489_662.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04200800_7637.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04296562_2472.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04404412_18928.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04423845_6122.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04485082_10124.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n04560804_5965.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n07583066_6842.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n07742313_648.jpg,midjourney,True,True,True
+Midjourney_jpeg96/train/nature/n09468604_9996.jpg,midjourney,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01514668_13092.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01514668_7855.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01537544_4374.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01687978_3455.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01798484_13335.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n01798484_2711.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02011460_4382.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02018207_16298.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02086240_4620.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02086910_4301.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02087394_11035.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02106662_58102.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02108089_5301.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02129604_7675.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02277742_36324.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02277742_677.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02279972_12676.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02317335_12487.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02361337_9741.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02504013_358.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02607072_650.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02783161_5894.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n02883205_28164.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03208938_22919.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03250847_24538.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03384352_2147.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03529860_11404.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03584829_6799.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03717622_4374.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03841143_333.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03920288_2643.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03937543_4259.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n03950228_6139.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04209133_2010.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04209133_91.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04258138_1114.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04310018_8724.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04347754_23610.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04456115_6821.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04487081_35577.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04548362_9303.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04597913_4302.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n04597913_6270.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n07579787_2078.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n07579787_9025.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n07716358_8119.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n09468604_2595.jpg,sd14,True,True,True
+Stable Diffusion V1.4_jpeg96/train/nature/n12998815_12394.jpg,sd14,True,True,True
+VQDM_jpeg96/train/nature/n01669191_8054.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01728572_17110.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01742172_4498.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01797886_6791.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01820546_3670.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01833805_12274.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01882714_10361.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n01914609_10612.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02009229_1479.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02037110_654.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02099267_1242.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02110341_149.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02123159_3520.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02127052_8067.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02277742_17513.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02328150_3770.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02443484_870.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02483708_116.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02494079_8723.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02641379_2270.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02776631_46409.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02791124_5099.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02804414_2705.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02906734_512.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02951585_21333.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02963159_3460.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n02965783_5430.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03032252_49315.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03201208_8108.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03355925_3517.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03482405_27104.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03584829_8811.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03627232_27707.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03825788_19750.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03868242_10837.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03916031_64561.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n03976657_20019.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04037443_16110.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04039381_22459.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04041544_462.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04067472_14986.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04141327_6263.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04179913_962.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04509417_1229.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n04548280_4042.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n07693725_1175.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n09193705_5278.jpg,vqdm,True,True,True
+VQDM_jpeg96/train/nature/n13037406_3397.jpg,vqdm,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01608432_7734.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01667114_4367.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01693334_8364.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01774384_4094.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01860187_8015.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01871265_5177.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n01955084_328.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02091244_3165.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02093991_1532.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02098286_281.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02102040_4228.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02105855_3476.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02106030_15139.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02107908_651.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02108000_5074.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02109961_66605.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02110958_1569.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02120079_3990.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02489166_5518.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02494079_5370.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02655020_1701.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02676566_4697.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02815834_1383.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n02843684_18444.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03042490_4675.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03065424_2922.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03126707_4396.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03250847_2628.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03291819_861.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03444034_6862.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03492542_23310.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03724870_12882.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03777568_2386.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03785016_14972.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03908714_2180.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03929855_4461.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n03980874_19440.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04090263_10938.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04133789_674.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04141076_13746.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04252225_3184.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04389033_12664.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04465501_3545.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04476259_2527.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04501370_8746.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n04523525_10718.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n07718472_37412.jpg,sd15,True,True,True
+stable_diffusion_v_1_5_jpeg96/train/nature/n09229709_35277.jpg,sd15,True,True,True
+wukong_jpeg96/train/nature/n01534433_14677.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01592084_786.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01632458_4798.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01685808_6945.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01729977_7989.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01742172_5873.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n01749939_1250.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02085620_9353.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02086079_4931.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02087394_2248.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02088094_4598.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02088094_732.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02094114_4506.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02100236_7758.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02100735_12821.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02111129_3123.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02389026_5427.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02437616_8641.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02480495_5514.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02494079_2384.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02655020_18742.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n02894605_77480.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03014705_13034.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03014705_4073.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03208938_8326.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03290653_2484.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03314780_283.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03461385_107418.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03461385_25039.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03496892_23377.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03527444_1764.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03595614_9711.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03599486_5042.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03630383_3812.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03733805_10292.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n03935335_13768.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04141327_8356.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04147183_13863.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04326547_6617.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04335435_20844.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04355933_1021.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04371774_1481.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04380533_4243.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04398044_174.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04399382_752.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n04525038_3514.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n07579787_5676.jpg,wukong,True,True,True
+wukong_jpeg96/train/nature/n07714571_11868.jpg,wukong,True,True,True

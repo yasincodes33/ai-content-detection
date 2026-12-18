@@ -1,0 +1,7 @@
+source,rows,successful,failed
+qwen,18000,18000,0
+s2_local,118,118,0
+fodb_local,1884,1884,0
+openfake_local,15007,15007,0
+reddit_local,7209,7209,0
+s1_local,60,60,0

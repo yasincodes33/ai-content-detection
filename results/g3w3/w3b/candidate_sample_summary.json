@@ -1,0 +1,8 @@
+{
+  "sample_size": 384,
+  "seed": 42,
+  "per_generator": 48,
+  "md5_mismatches": 0,
+  "phash_mismatches": 0,
+  "bytes_mismatches": 0
+}

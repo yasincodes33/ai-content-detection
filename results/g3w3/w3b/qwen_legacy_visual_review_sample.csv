@@ -1,0 +1,22 @@
+review_id,qwen_path,source,reference,hamming,exact_md5
+1,images/FLUX.2-pro/000999_0c17db1b.png,genimage_protected,Midjourney_jpeg96/train/ai/943_midjourney_62.jpg,2,False
+2,images/FLUX.2_max/000589_d2dc473a.jpg,genimage_protected,stable_diffusion_v_1_5_jpeg96/val/ai/652_sdv5_00027.jpg,6,False
+3,images/GLM-Image/000120_f9518830.jpg,genimage_protected,Stable Diffusion V1.4_jpeg96/train/nature/n04023962_7535.jpg,2,False
+4,images/GPT-Image-1/000449_4479a1db.png,genimage_protected,wukong_jpeg96/val/ai/168_wukong_image61.jpg,6,False
+5,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030702.jpg,6,False
+6,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Glide_jpeg96/train/ai/GLIDE_1000_200_08_862_glide_00167.jpg,0,False
+7,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Midjourney_jpeg96/train/ai/417_midjourney_12.jpg,2,False
+8,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Midjourney_jpeg96/train/nature/n03729826_2777.jpg,0,False
+9,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Midjourney_jpeg96/val/ai/862_midjourney_34.jpg,4,False
+10,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Stable Diffusion V1.4_jpeg96/train/ai/852_sdv4_00048.jpg,2,False
+11,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Stable Diffusion V1.4_jpeg96/val/ai/805_sdv4_00020.jpg,6,False
+12,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,wukong_jpeg96/train/ai/141_wukong_image155.jpg,2,False
+13,images/Imagen-4.0/000120_c5da3243.png,genimage_protected,Glide_jpeg96/val/ai/GLIDE_1000_200_07_701_glide_00035.jpg,6,False
+14,images/Imagen-4.0/000857_e4c701b6.jpg,genimage_protected,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038641.jpg,6,False
+15,images/Seedream-4.0/000711_42b81b83.jpg,genimage_protected,VQDM_jpeg96/val/ai/VQDM_1000_200_02_234_vqdm_00074.jpg,6,False
+16,images/kling_v2_1/000956_d702f2d7.png,genimage_protected,Stable Diffusion V1.4_jpeg96/val/ai/737_sdv4_00127.jpg,6,False
+17,images/kling_v2_1/000993_81e1d092.png,genimage_protected,BigGan_jpeg96/val/ai/245_biggan_00020.jpg,6,False
+18,images/nano-banana-2.0/000066_b44ba587.jpg,genimage_protected,Glide_jpeg96/val/ai/GLIDE_1000_200_05_512_glide_00035.jpg,6,False
+19,images/nano-banana-2.0/000120_759bfb2f.jpg,genimage_protected,Midjourney_jpeg96/val/ai/862_midjourney_34.jpg,4,False
+20,images/nano-banana-2.0/000361_809ae9d9.jpg,genimage_protected,Stable Diffusion V1.4_jpeg96/val/ai/644_sdv4_00074.jpg,6,False
+21,images/nano-banana-2.0/000951_4945bca4.png,genimage_protected,Glide_jpeg96/val/ai/GLIDE_1000_200_08_862_glide_00020.jpg,6,False
