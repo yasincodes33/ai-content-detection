@@ -1,0 +1,5 @@
+split,real_world_scene,virtual_scene,creative,fidelity,text_rendering
+calibration,20,7,64,48,20
+select,20,7,64,48,20
+test,40,13,126,95,39
+train,118,37,376,284,119

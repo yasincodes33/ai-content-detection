@@ -1,0 +1,2 @@
+metric,dino_minus_clip,ci_low,ci_high,resampling
+capacity_one_same_class,0.09175,0.076,0.10775,"ImageNet class, 5000 seed 42"

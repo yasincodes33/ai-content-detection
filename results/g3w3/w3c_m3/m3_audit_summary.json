@@ -1,0 +1,45 @@
+{
+  "chosen": "soft",
+  "rows": 36000,
+  "sha256": "71a23a9d976ac3965fea80da6d67d6db302b9c3cbbfcb120387089c171fac255",
+  "original_input_hashes": {
+    "dataset_M0.csv": "d01535404ac2dc82d231d0a2bbec609d43f2f1870a0806de850a8e641c049374",
+    "dataset_M1.csv": "5d51d25cc6015bccb6b638c535aa12f4597f35e2c1881d20deb69182ab399b61",
+    "dataset_M2.csv": "5546aedbccaae875203030be18c2dd98e69cc4b1fa258e010e2f3f7e18588c06",
+    "matching_variants.csv": "8b790a61f065a3146bc5c530eb7073f679ed1373ef1175eea7f8f88546847af3",
+    "semantic_real_reserve.csv": "185f243396f7e7bbd7bf4b5b475451b31f864e84dc5580f4c422fd43c3524bc9",
+    "class_proxy_top10.csv": "f4388816a45e6b94b3afe531ecc034aca14134e28026fd86aee9e29a23342f21"
+  },
+  "splits": {
+    "calibration": 3600,
+    "select": 3600,
+    "test": 7200,
+    "train": 21600
+  },
+  "common_fixed_development_test": true,
+  "semantic": {
+    "legacy_threshold": 0.95,
+    "cross_split_threshold": 0.985,
+    "unique_new_paths": 52086,
+    "previously_checked": 190501,
+    "new_queries": 0,
+    "legacy_current_pairs": 612,
+    "new_real_reserve": 0,
+    "total_real_reserve": 24694,
+    "qwen_legacy_candidates": 612,
+    "qwen_cross_split_candidates": 0,
+    "semantic_cross_split_pairs": 0
+  },
+  "canonical": {
+    "selected_unique_real": 34086,
+    "cached_real": 48477,
+    "new_verified": 881,
+    "ai": 18000,
+    "changed_real": 0,
+    "canonical_cross_split_pairs": 0,
+    "canonical_cross_split_exact_rows": 0,
+    "new_real_reserve": 0,
+    "qwen_only_cross_pairs": 0
+  },
+  "added_reserve": 0
+}

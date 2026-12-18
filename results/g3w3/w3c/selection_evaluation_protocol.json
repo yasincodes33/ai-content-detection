@@ -1,0 +1,6 @@
+{
+  "split": "select only",
+  "independent_proxy": "CLIP B/32 image projection; architecturally related to M1 and text proxy of M0, not manual truth",
+  "bootstrap": "5000 prompt-cluster draws seed 42",
+  "blind_visual_n": 36
+}

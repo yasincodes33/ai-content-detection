@@ -1,0 +1,7 @@
+{
+  "M0": "CLIP B32 ImageNet-class proxy with seeded random capacity-one class sample",
+  "M1": "CLIP L14 final CLS cosine sparse assignment",
+  "M2": "DINOv3 L16 final CLS cosine sparse assignment",
+  "fixed_development_and_test_real_method": "M2 (predeclared based on previous GenImage pilot)",
+  "own_cosine_comparable": false
+}

@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "ai_counts": {
+    "train": 10800,
+    "test": 3600,
+    "calibration": 1800,
+    "select": 1800
+  },
+  "prompt_counts": {
+    "train": 600,
+    "test": 200,
+    "select": 100,
+    "calibration": 100
+  },
+  "real_pool_counts": {
+    "train": 103500,
+    "test": 34301,
+    "select": 17350,
+    "calibration": 17350
+  },
+  "group_count": 975,
+  "prompt_split_sha256": "20e2a783877773d52aa7f4faf7a715eb2b27e2367199d041fda38191d58de802",
+  "status": "candidate assignment; final test real matches not yet selected"
+}

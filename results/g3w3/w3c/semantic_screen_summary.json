@@ -1,0 +1,13 @@
+{
+  "legacy_threshold": 0.95,
+  "cross_split_threshold": 0.985,
+  "unique_new_paths": 50688,
+  "previously_checked": 190501,
+  "new_queries": 0,
+  "legacy_current_pairs": 612,
+  "new_real_reserve": 0,
+  "total_real_reserve": 24694,
+  "qwen_legacy_candidates": 612,
+  "qwen_cross_split_candidates": 0,
+  "semantic_cross_split_pairs": 0
+}

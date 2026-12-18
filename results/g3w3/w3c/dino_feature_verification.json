@@ -1,0 +1,24 @@
+{
+  "cls": {
+    "shape": [
+      190501,
+      1024
+    ],
+    "dtype": "float16",
+    "nonfinite_rows": 0,
+    "norm_min": 0.9997577667236328,
+    "norm_median": 1.0,
+    "norm_max": 1.000244140625
+  },
+  "avg": {
+    "shape": [
+      190501,
+      1024
+    ],
+    "dtype": "float16",
+    "nonfinite_rows": 0,
+    "norm_min": 0.9998785853385925,
+    "norm_median": 0.9999999403953552,
+    "norm_max": 1.0001275539398193
+  }
+}

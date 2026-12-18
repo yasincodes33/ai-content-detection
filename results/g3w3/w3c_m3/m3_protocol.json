@@ -1,0 +1,8 @@
+{
+  "strict": "Only top10 proxy WNID",
+  "soft": "DINO cosine + 0.1 if top10 class",
+  "candidate_k": 150,
+  "capacity_one": true,
+  "feasibility": "Add unique legal M0 edges to candidate graph",
+  "selection": "select only; report class and independent B32, visual comparison; common M2 validation/calibration/test preserved"
+}

@@ -1,0 +1,37 @@
+{
+  "preferred_content_matching": "M2",
+  "final_detector_training_selection": "W3-F validation",
+  "fixed_select_calibration_test": "M2",
+  "manifests": {
+    "M0": {
+      "rows": 36000,
+      "splits": {
+        "calibration": 3600,
+        "select": 3600,
+        "test": 7200,
+        "train": 21600
+      },
+      "sha256": "d01535404ac2dc82d231d0a2bbec609d43f2f1870a0806de850a8e641c049374"
+    },
+    "M1": {
+      "rows": 36000,
+      "splits": {
+        "calibration": 3600,
+        "select": 3600,
+        "test": 7200,
+        "train": 21600
+      },
+      "sha256": "5d51d25cc6015bccb6b638c535aa12f4597f35e2c1881d20deb69182ab399b61"
+    },
+    "M2": {
+      "rows": 36000,
+      "splits": {
+        "calibration": 3600,
+        "select": 3600,
+        "test": 7200,
+        "train": 21600
+      },
+      "sha256": "5546aedbccaae875203030be18c2dd98e69cc4b1fa258e010e2f3f7e18588c06"
+    }
+  }
+}

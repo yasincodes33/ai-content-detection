@@ -1,0 +1,13 @@
+{
+  "rubric": {
+    "0": "No meaningful shared subject or scene",
+    "1": "Partially related object, element, theme, setting or medium",
+    "2": "Similar principal subject or scene"
+  },
+  "sample": 36,
+  "slots": 108,
+  "reviewer": "one Codex visual reviewer",
+  "blind": "Method labels randomized and revealed only after scores recorded",
+  "content_balance": "9 AI examples per CLIP B32 exploratory category, 2 per generator",
+  "limitations": "Small exploratory sample, subjective single reviewer and thumbnail-scale; no detector performance measured."
+}

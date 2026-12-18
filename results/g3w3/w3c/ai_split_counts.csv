@@ -1,0 +1,5 @@
+split,images,prompts,groups,png
+calibration,1800,100,98,1009
+select,1800,100,98,1023
+test,3600,200,195,2002
+train,10800,600,584,5971

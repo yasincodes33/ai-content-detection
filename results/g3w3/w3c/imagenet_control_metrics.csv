@@ -1,0 +1,3 @@
+method,ai,real_candidates,top1,top5,top10,top30,capacity_one_same_class
+M1_clip,4000,8000,0.4405,0.64975,0.7305,0.8125,0.4555
+M2_dino,4000,8000,0.53575,0.71975,0.78425,0.86,0.54725
