@@ -1,0 +1,37 @@
+{
+  "arms": [
+    "A0",
+    "A1",
+    "A2",
+    "A1R"
+  ],
+  "train_rows_per_method": 21600,
+  "planned_rows": 345600,
+  "rendered_images": 2304,
+  "common_ai_hashes": true,
+  "paired_sync": true,
+  "calibration_test_opened": false,
+  "render_ms_mean": 17.326844270883157,
+  "gpu_views": 144,
+  "gpu_seconds": 2.9209782000034465,
+  "gpu_views_per_second": 49.29855347767747,
+  "features_shape": [
+    144,
+    3072
+  ],
+  "feature_recipe": [
+    "L18_avg",
+    "L23_avg",
+    "L24_avg"
+  ],
+  "backbone_revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "baseline_for_w3f": "A0",
+  "data": "D1 manifests; D2 pilot does not overwrite data",
+  "d1_manifests_sha256": {
+    "M0": "ba6463d3bcd3ae30c4b6692fa609c61a0c4c99bb6d53e102b79b3e9c19fc1563",
+    "M1": "863ef2d7e157004bf373315b1b91a2d411205f3c39fefe6b345c39d154b518d9",
+    "M2": "1b427da872c41fcc18b02f693cfcbccff2fbed3c9dd48d17b79065318dcf07db",
+    "M3": "dcb235c12ae8f6d6aea1ef9a8c57eeb4590df772937de379c8715d850595a518"
+  },
+  "augmentation_seed": 42
+}
