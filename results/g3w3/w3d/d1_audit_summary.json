@@ -1,0 +1,9 @@
+{
+  "derived_verified": 8003,
+  "unique_effective_paths": 49654,
+  "cross_split_exact": 0,
+  "cross_split_phash_candidates": 0,
+  "test_unchanged": true,
+  "test_image_files_opened": 0,
+  "source_unchanged_at_conversion": true
+}

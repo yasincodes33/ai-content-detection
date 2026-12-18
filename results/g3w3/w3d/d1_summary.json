@@ -1,0 +1,41 @@
+{
+  "pillow": "10.4.0",
+  "seed": 20261218,
+  "real_train_unique_profiles": 24454,
+  "real_train_known_profiles": 23756,
+  "converted": 8003,
+  "split_counts": {
+    "calibration": 1009,
+    "select": 1023,
+    "train": 5971
+  },
+  "derived_bytes": 3029793951,
+  "original_dimensions_preserved": true,
+  "test_rows_preserved": true,
+  "manifests": {
+    "M0": {
+      "rows": 36000,
+      "converted": 8003,
+      "input_sha256": "d01535404ac2dc82d231d0a2bbec609d43f2f1870a0806de850a8e641c049374",
+      "manifest_sha256": "ba6463d3bcd3ae30c4b6692fa609c61a0c4c99bb6d53e102b79b3e9c19fc1563"
+    },
+    "M1": {
+      "rows": 36000,
+      "converted": 8003,
+      "input_sha256": "5d51d25cc6015bccb6b638c535aa12f4597f35e2c1881d20deb69182ab399b61",
+      "manifest_sha256": "863ef2d7e157004bf373315b1b91a2d411205f3c39fefe6b345c39d154b518d9"
+    },
+    "M2": {
+      "rows": 36000,
+      "converted": 8003,
+      "input_sha256": "5546aedbccaae875203030be18c2dd98e69cc4b1fa258e010e2f3f7e18588c06",
+      "manifest_sha256": "1b427da872c41fcc18b02f693cfcbccff2fbed3c9dd48d17b79065318dcf07db"
+    },
+    "M3": {
+      "rows": 36000,
+      "converted": 8003,
+      "input_sha256": "71a23a9d976ac3965fea80da6d67d6db302b9c3cbbfcb120387089c171fac255",
+      "manifest_sha256": "dcb235c12ae8f6d6aea1ef9a8c57eeb4590df772937de379c8715d850595a518"
+    }
+  }
+}

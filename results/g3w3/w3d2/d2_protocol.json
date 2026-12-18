@@ -1,0 +1,21 @@
+{
+  "methods": [
+    "M2",
+    "M3"
+  ],
+  "train_prompts": 60,
+  "select_prompts": 40,
+  "train_rows_per_method": 2160,
+  "select_rows_per_method": 1440,
+  "unique_pair_path_reencodes": 4210,
+  "quality_min": 30,
+  "profile": "joint training-only D1 pool with Q>=30; paired draws across methods",
+  "dimensions_preserved": true,
+  "test_and_calibration_opened": false,
+  "derived_files_written": false,
+  "selection_rule": "Compare codec and RC256 technical probe, paired uncertainty and fidelity; no detector performance assertion.",
+  "d1_manifests_sha256": {
+    "M2": "1b427da872c41fcc18b02f693cfcbccff2fbed3c9dd48d17b79065318dcf07db",
+    "M3": "dcb235c12ae8f6d6aea1ef9a8c57eeb4590df772937de379c8715d850595a518"
+  }
+}
