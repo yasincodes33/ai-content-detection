@@ -1,0 +1,20 @@
+{
+  "rows": 13096,
+  "counts": {
+    "train": 3848,
+    "calibration": 3600,
+    "select": 3600,
+    "oldval": 2048
+  },
+  "features": [
+    "L18_avg",
+    "L23_avg",
+    "L24_avg",
+    "L24_cls"
+  ],
+  "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "seconds": 279.6869999999981,
+  "roster_sha256": "aaba9422c127b8da74048142f02fb03d9883b5496592c943058ed5b992d5a10d",
+  "feature_sha256": "011231f2160490e16ad218b81ce24165c04364e897bb693985be8f0d1df3bc22",
+  "view": "clean anchor only; no old extras or augmentation in feature comparison"
+}

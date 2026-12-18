@@ -1,0 +1,143 @@
+{
+  "epochs": 8,
+  "epochs_file": "D:\\Bitirme Projesi\\ai-content-detection\\results\\g3w\\mlp_epochs.json",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "no_test": true,
+  "arms": {
+    "R0": {
+      "qwen_share": 0.0725,
+      "old_share": 0.9275,
+      "seeds": {
+        "0": {
+          "model_path": "D:\\Bitirme Projesi\\ai-content-detection\\features\\g3w3\\w3g\\candidate_models\\A2_seed0.npz",
+          "reused": true,
+          "evaluated": true,
+          "has_result": true
+        },
+        "1": {
+          "model_path": "D:\\Bitirme Projesi\\ai-content-detection\\features\\g3w3\\w3g\\candidate_models\\A2_seed1.npz",
+          "reused": true,
+          "evaluated": true,
+          "has_result": true
+        },
+        "2": {
+          "model_path": "D:\\Bitirme Projesi\\ai-content-detection\\features\\g3w3\\w3g\\candidate_models\\A2_seed2.npz",
+          "reused": true,
+          "evaluated": true,
+          "has_result": true
+        }
+      }
+    },
+    "R1": {
+      "qwen_share": 0.15,
+      "old_share": 0.85,
+      "seeds": {
+        "0": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R1_seed0.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "1": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R1_seed1.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "2": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R1_seed2.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        }
+      }
+    },
+    "R2": {
+      "qwen_share": 0.25,
+      "old_share": 0.75,
+      "seeds": {
+        "0": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R2_seed0.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "1": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R2_seed1.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "2": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R2_seed2.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        }
+      }
+    },
+    "R3": {
+      "qwen_share": 0.35,
+      "old_share": 0.65,
+      "seeds": {
+        "0": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R3_seed0.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "1": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R3_seed1.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        },
+        "2": {
+          "model_path": "C:\\Users\\Yasin\\Documents\\Codex\\2026-12-13\\bu-sohbet-claude-code-daki-bitirme-4\\work\\w3h\\weights\\features\\candidate_models\\R3_seed2.npz",
+          "reused": false,
+          "evaluated": true,
+          "has_result": true
+        }
+      }
+    }
+  },
+  "g3w2_reference": {
+    "source": "D:\\Bitirme Projesi\\ai-content-detection\\results\\g3w\\params_g3w2.npz",
+    "evaluated": true,
+    "result": {
+      "run": "G3W2_seed-1",
+      "threshold": -0.09441097080707549,
+      "cal_fpr": 0.05,
+      "select_fpr": 0.058333333333333334,
+      "macro_ai_recall": 0.8855555555555554,
+      "balanced_accuracy": 0.9136111111111112,
+      "auc": 0.9759503086419753,
+      "pauc10": 0.9198667966211826,
+      "oracle_tpr5": 0.87,
+      "swap_macro": 0.8944444444444444,
+      "arm": "G3W2",
+      "seed": -1,
+      "condition": "D1",
+      "old_M": 0.980644388200365,
+      "old_genimage_auc": 0.9997235302734375,
+      "old_reddit_still_auc": 0.9852094487090195,
+      "old_reddit_video_auc": 0.9704663656044326,
+      "old_photo_auc": 0.986257350287643,
+      "old_fodb_fpr": 0.0,
+      "old_genimage_fpr": 0.0089375,
+      "old_reddit_fpr": 0.058231488138030196
+    }
+  },
+  "r0_parity": {
+    "checked_seeds": [
+      0,
+      1,
+      2
+    ],
+    "all_close": true
+  }
+}

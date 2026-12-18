@@ -1,0 +1,6 @@
+{
+  "winner": "R3",
+  "share": 0.35,
+  "guard_passed": true,
+  "rule": "highest clean recall among old-val/FPR guard passing; lower FPR tie"
+}

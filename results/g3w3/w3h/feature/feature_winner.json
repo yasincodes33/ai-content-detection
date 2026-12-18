@@ -1,0 +1,5 @@
+{
+  "winner": "CLIP18CLS",
+  "guard_passed": true,
+  "scope": "small clean local-only pilot; no legacy extras, no deployment or final selection"
+}

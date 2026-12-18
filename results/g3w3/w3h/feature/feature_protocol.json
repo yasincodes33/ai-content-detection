@@ -1,0 +1,19 @@
+{
+  "scope": "auxiliary common clean local pilot; no legacy extras, no augmentation; feature families compared on exact same paths",
+  "train_genimage": 2048,
+  "train_qwen_pairs": 900,
+  "select": 3600,
+  "calibration": 3600,
+  "old_genimage_val": 2048,
+  "seed": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 8,
+  "batch": 128,
+  "weight_source": "R3 .35 Qwen / .65 GenImage because no old extra raw in this pilot",
+  "primary": "macro AI recall at independent cal 5% FPR",
+  "guard": "old GenImage AUC no more than .003 below DINO3AVG and select FPR <=.075; else provisional",
+  "test_opened": false
+}

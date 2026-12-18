@@ -1,0 +1,18 @@
+{
+  "rows": 13096,
+  "counts": {
+    "train": 3848,
+    "calibration": 3600,
+    "select": 3600,
+    "oldval": 2048
+  },
+  "features": [
+    "L18_cls"
+  ],
+  "revision": null,
+  "seconds": 248.86000000000058,
+  "roster_sha256": "aaba9422c127b8da74048142f02fb03d9883b5496592c943058ed5b992d5a10d",
+  "feature_sha256": "6a095ca4ea333de99f744b8a35b99689d9a5ef17e5b4689de1a7c799a72ba3cc",
+  "view": "clean anchor only; no old extras or augmentation in feature comparison",
+  "local_cache_ref_main": "32bd64288804d66eefd0ccbe215aa642df71cc41"
+}
