@@ -1,0 +1,13 @@
+{
+  "winner": "M2",
+  "guard_passed": true,
+  "selection": "highest three-seed mean macro AI recall among guard-passing candidates; if none, provisional highest; partial AUC tie-break",
+  "guard": "GenImage AUC loss <=.003, old M loss <=.01, select FPR <=.075; G3-W2 full model reference",
+  "baseline": {
+    "macro_ai_recall": 0.8855555555555554,
+    "select_fpr": 0.0583333333333333,
+    "auc": 0.9759503086419752,
+    "old_M": 0.980644388200365,
+    "old_genimage_auc": 0.9997235302734376
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source_path_cross_split": 0,
+  "source_sha256_cross_split": 0,
+  "sha256_cross_split": 0,
+  "pair_id_cross_split": 0,
+  "prompt_id_cross_split": 0,
+  "common_ai_paths": 3600,
+  "unique_train_paths": 13561,
+  "test_files_opened": 0,
+  "source_manifest_hashes": {
+    "M0": "ba6463d3bcd3ae30c4b6692fa609c61a0c4c99bb6d53e102b79b3e9c19fc1563",
+    "M1": "863ef2d7e157004bf373315b1b91a2d411205f3c39fefe6b345c39d154b518d9",
+    "M2": "1b427da872c41fcc18b02f693cfcbccff2fbed3c9dd48d17b79065318dcf07db",
+    "M3": "dcb235c12ae8f6d6aea1ef9a8c57eeb4590df772937de379c8715d850595a518"
+  },
+  "g3w2_baseline_sha256": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a"
+}

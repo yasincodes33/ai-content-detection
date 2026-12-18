@@ -1,0 +1,10 @@
+{
+  "winner": "M2",
+  "preferred_preparation": "D1",
+  "d2_accept": false,
+  "delta_macro": 0.0,
+  "ci_low": -0.0035185185185184764,
+  "ci_high": 0.003148148148148233,
+  "decision": "D2 requires positive paired lower CI plus old-val and FPR guards; otherwise retain D1",
+  "primary": "common fixed D1 select/cal; D2 degraded and raw original are sensitivity only"
+}

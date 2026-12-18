@@ -1,0 +1,28 @@
+{
+  "pilot_train_prompts": 200,
+  "all_generators": 18,
+  "selection_prompts": 100,
+  "calibration_prompts": 100,
+  "old_genimage_pilot": "existing 64k E.load_arm A4 copies",
+  "old_extras": "B2t fixed",
+  "epochs": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "qwen_weight": 0.0725,
+  "genimage_weight": 0.46375,
+  "old_extra_weight": 0.46375,
+  "primary": "macro AI recall at 5% false alarm threshold on independent calibration",
+  "guards": {
+    "genimage_auc_loss": 0.003,
+    "old_M_loss": 0.01,
+    "select_fpr_max": 0.075
+  },
+  "tie_break": "partial AUC at 10% FPR",
+  "if_no_guard_pass": "highest recall provisional only",
+  "D2": "winner only, paired re-encode D1 training, Q>=30 profile from fixed real training only; common D1 validation primary plus raw and D2 stress; retain D1 unless bootstrap lower >0 and old/FPR guards pass",
+  "bootstrap": "500 paired cal and select prompt-cluster draws, fixed three seeds",
+  "test_opened": false
+}

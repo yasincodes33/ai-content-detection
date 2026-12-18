@@ -1,0 +1,14 @@
+{
+  "rows": 14400,
+  "total_views": 21600,
+  "elapsed_seconds": 764.25,
+  "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "rows_sha256": "49d50b4639f5614a7689d509b233755db35afefaed6ad5b452fde337fe4df984",
+  "feature_keys": [
+    "L18_avg",
+    "L23_avg",
+    "L24_avg"
+  ],
+  "mode": "D2",
+  "feature_sha256": "7afb6ee2eb9356b90e1271bf2724a069b95a8d37c73a7e3dad0f6f6af8a60f64"
+}
