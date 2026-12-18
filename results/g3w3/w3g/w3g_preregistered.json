@@ -1,0 +1,28 @@
+{
+  "data": "exact W3-F M2 D1 200-prompt pilot; old 64k GenImage and all 20317 old extras",
+  "A0": "exact three saved W3-F M2 D1 weights",
+  "epochs": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "arms": [
+    "A0",
+    "A1",
+    "A2",
+    "A1R"
+  ],
+  "primary": "D1 select macro AI recall at 5% clean calibration real FPR",
+  "guards": {
+    "genimage_auc_loss": 0.003,
+    "old_M_loss": 0.01,
+    "select_fpr_max": 0.075
+  },
+  "guard_reference": "G3-W2 full model, same as W3-F",
+  "tie_policy": "Highest guard-passing clean recall establishes reference. Candidates with paired 95% CI including zero vs reference considered indistinguishable; among these select highest mean balanced accuracy on D2/JPEG50/scale384 stress at clean-transferred threshold; tie higher clean recall. If no guard passes, highest clean recall provisional.",
+  "bootstrap": "500 paired cal and select prompt-cluster draws, fixed three seeds; robust paired differences at common clean threshold estimated separately",
+  "stress": "D2 paired re-encode full shared W3-F val; JPEG50 and scale384 fixed 50 prompts per split; original full sensitivity",
+  "test_opened": false,
+  "production_change": false
+}

@@ -1,0 +1,12 @@
+{
+  "conditions": [
+    "jpeg50",
+    "scale384"
+  ],
+  "rows": 3600,
+  "prompts_per_split": 50,
+  "total_views": 7200,
+  "elapsed_this_run_seconds": 183.73400000000038,
+  "feature_sha256": "fd33cbc5f84739704b369059c199587b5c1d52cbd1b632346467b3fc1012ed03",
+  "rows_sha256": "cb6733305cf0106b3e5c1bd4fb25be2c8f9e1ce71020b52dd494343f681a27fa"
+}

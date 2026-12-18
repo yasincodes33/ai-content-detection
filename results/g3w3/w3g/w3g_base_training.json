@@ -1,0 +1,28 @@
+{
+  "genimage_rows": 128000,
+  "extra_rows": 40634,
+  "genimage_share": 0.46375,
+  "extra_share": 0.46375,
+  "qwen_share": 0.0725,
+  "extra_sources": {
+    "modern_ai": 6280,
+    "openfake_ai": 3255,
+    "reddit_photo": 2477,
+    "reddit_ai": 2389,
+    "phone": 2248,
+    "pexels": 1654,
+    "laion": 1534,
+    "fodb": 480
+  },
+  "epochs": 8,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "architecture": {
+    "hidden": 256,
+    "lr": 0.001,
+    "weight_decay": 0.1
+  }
+}

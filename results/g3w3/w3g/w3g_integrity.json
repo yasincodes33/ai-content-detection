@@ -1,0 +1,14 @@
+{
+  "train_rows": 7200,
+  "select_rows": 3600,
+  "calibration_rows": 3600,
+  "prompt_overlap": 0,
+  "test_opened": false,
+  "source_hashes": {
+    "w3f_train_M2.csv": "9b85400f3181c6bf41fe0eb4dfaa72ff742ce709eb28df0e9b2d7c523592d2ca",
+    "w3f_dev_D1.csv": "4036a4d611191d0132c70fb2924de7c9924c5986a29f71d09e2755141af622b2",
+    "w3f_dev_original.csv": "e72797900b59f17bf543e642d5a77b2a82b2aeb1f910f63acadd47f002a9187a",
+    "w3f_dev_D2.csv": "8daade4bf024fbce07322d852d885925e501c6f8cf3cb546f3d446f53cf1e288"
+  },
+  "g3w2_sha256": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a"
+}

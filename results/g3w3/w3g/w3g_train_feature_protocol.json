@@ -1,0 +1,11 @@
+{
+  "rows": 7200,
+  "requested_views": 43200,
+  "new_views": 18954,
+  "A0_reused_views": 7686,
+  "shared_new_views": 16560,
+  "elapsed_this_run_seconds": 603.030999999999,
+  "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "feature_sha256": "d3ff1d8c796aa4b1eb6d5640e27250e09dc0c86785c6304323c131a418a206fd",
+  "rows_sha256": "19df7b1c1e0ce819344407e4e66ede68e39fd3e80ed544197f72ef9d8a15f91b"
+}

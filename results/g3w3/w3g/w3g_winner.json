@@ -1,0 +1,13 @@
+{
+  "winner": "A2",
+  "highest_clean": "A0",
+  "clean_tie": [
+    "A0",
+    "A1",
+    "A2",
+    "A1R"
+  ],
+  "guard_passed": true,
+  "reason": "Guard then highest clean recall; statistically indistinguishable candidates compared by mean transferred-threshold stress balanced accuracy; tie by clean recall.",
+  "production_changed": false
+}
