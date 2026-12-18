@@ -1,0 +1,12 @@
+set,count,real,ai,unique_keys,excluded_training,comparable_sha256,qwen_sha256_overlap
+openfake_train,6470,3188,3282,6470,0,6470,0
+openfake_dev,1145,562,583,1145,0,1145,0
+openfake_test,7006,3542,3464,7006,0,7006,0
+reddit_train,4873,2482,2391,4873,7,4873,0
+reddit_dev,2497,1391,1106,2497,0,2497,0
+fodb_train,480,480,0,480,0,0,0
+fodb_dev,540,540,0,540,0,0,0
+fodb_test,864,864,0,864,0,0,0
+modern_train,6282,0,6282,6282,2,0,0
+phone_train,2250,2250,0,2250,2,0,0
+frontier_test,2976,1932,1044,2976,0,0,0

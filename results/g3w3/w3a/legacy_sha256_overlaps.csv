@@ -1,0 +1,11 @@
+set_a,set_b,sha256_overlap
+openfake_train,openfake_dev,0
+openfake_train,openfake_test,0
+openfake_train,reddit_train,0
+openfake_train,reddit_dev,0
+openfake_dev,openfake_test,0
+openfake_dev,reddit_train,0
+openfake_dev,reddit_dev,0
+openfake_test,reddit_train,0
+openfake_test,reddit_dev,0
+reddit_train,reddit_dev,0

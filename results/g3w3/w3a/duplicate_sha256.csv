@@ -1,0 +1,1 @@
+path,model,prompt_id,expected_bytes,expected_sha256,bytes,sha256,integrity_ok,format,mode,width,height,exif,icc,xmp,c2pa_marker,alpha,jpeg_subsampling,jpeg_qtables,pixel_sha256,gray_mean,gray_std,dominant_fraction,black_fraction,white_fraction,gray_range,phash,dhash,extension_ok,decode_ok

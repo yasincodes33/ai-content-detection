@@ -1,0 +1,2 @@
+prompt_a,prompt_b,en_cosine,cn_cosine,exact_en,exact_cn
+59,250,0.536172,0.788885,False,False

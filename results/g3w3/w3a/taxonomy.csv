@@ -1,0 +1,57 @@
+dimension,prompt_count
+Aesthetics / Anatomical Portraiture / Anatomical Fidelity,103
+Aesthetics / Color Harmony / Color Harmony,153
+Aesthetics / Composition / Composition,380
+Aesthetics / Emotional Expression / Emotional Expression,176
+Aesthetics / Lighting / Lighting & Atmosphere,353
+Aesthetics / Style Control / Style Control,77
+Alignment / Actions / Contact Interaction,102
+Alignment / Actions / Full-body Action,134
+Alignment / Actions / Non-contact Interaction,34
+Alignment / Attributes / Color,56
+Alignment / Attributes / Facial Expression,48
+Alignment / Attributes / Material Properties,179
+Alignment / Attributes / Quantity,28
+Alignment / Attributes / Shape,38
+Alignment / Attributes / Size,24
+Alignment / Layout / 2D Space,160
+Alignment / Layout / 3D Space,185
+Alignment / Relations / Composition Relationship,53
+Alignment / Relations / Containment,14
+Alignment / Relations / Difference/Similarity,23
+Alignment / Scene / Real-world Scene,198
+Alignment / Scene / Virtual Scene,64
+Creative Generation / Design Applications / Art Design,89
+Creative Generation / Design Applications / Fashion Styling,35
+Creative Generation / Design Applications / Game Design,36
+Creative Generation / Design Applications / Graphic Design,85
+Creative Generation / Design Applications / Product Design,29
+Creative Generation / Design Applications / Spatial Design,58
+Creative Generation / Feature Matching / Feature Matching,22
+Creative Generation / Imagination / Imagination,52
+Creative Generation / Logical Resolution / Logical Resolution,51
+Creative Generation / Text Rendering / Cross-lingual Generation,38
+Creative Generation / Text Rendering / Font,32
+Creative Generation / Text Rendering / Text Accuracy,122
+Creative Generation / Text Rendering / Text Layout,78
+Creative Generation / Visual Storytelling / Angles,36
+Creative Generation / Visual Storytelling / Camera / Lens Style,37
+Creative Generation / Visual Storytelling / Cinematic Style,45
+Creative Generation / Visual Storytelling / Comic Creation,20
+Creative Generation / Visual Storytelling / Composition,14
+Creative Generation / Visual Storytelling / Shot Sizes,27
+Creative Generation / Visual Storytelling / Storyboard Creation,30
+Quality / Detail / Edge Clarity,384
+Quality / Detail / Naturalness,57
+Quality / Detail / Noise,39
+Quality / Realism / Material Texture,175
+Quality / Realism / Physical Logic,301
+Quality / Resolution / Resolution,152
+Real-world Fidelity / Fairness / Cultural Fairness,24
+Real-world Fidelity / Fairness / Social Bias,36
+Real-world Fidelity / Safety & Compliance / Safety & Compliance,53
+Real-world Fidelity / World Knowledge / Animals,85
+Real-world Fidelity / World Knowledge / Cultural Elements,122
+Real-world Fidelity / World Knowledge / Information Visualization,51
+Real-world Fidelity / World Knowledge / Objects,105
+Real-world Fidelity / World Knowledge / Temporal Characteristics,67

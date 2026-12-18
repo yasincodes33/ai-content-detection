@@ -1,0 +1,7 @@
+path_a,path_b,prompt_a,prompt_b,phash_distance,dhash_distance,same_prompt,exact_pixels
+images/FLUX.2-pro/000431_be0528e5.png,images/nano-banana-2.0/000431_c58846b6.jpg,431,431,6,21,True,False
+images/FLUX.2-pro/000977_c97d1e40.jpg,images/Seedream-4.0/000977_439beeab.png,977,977,6,25,True,False
+images/Imagen-4.0/000120_c5da3243.png,images/nano-banana-2.0/000120_759bfb2f.jpg,120,120,6,16,True,False
+images/Qwen-Image-2.0-pro/000710_2d48f60c.png,images/Seedream-5.0/000710_14890129.jpg,710,710,4,13,True,False
+images/Seedream-4.5/000993_fabec44f.png,images/nano-banana-2.0/000993_ececbfb9.png,993,993,6,8,True,False
+images/nano-banana-2.0/000710_1ccd516f.jpg,images/nano-banana-pro/000710_d655b09f.png,710,710,6,13,True,False

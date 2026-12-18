@@ -1,0 +1,7 @@
+prompt_id,path_a,path_b,observed,decision
+431,images/FLUX.2-pro/000431_be0528e5.png,images/nano-banana-2.0/000431_c58846b6.jpg,Equestrian scenes with different background and horse pose,keep_same_prompt_group
+977,images/FLUX.2-pro/000977_c97d1e40.jpg,images/Seedream-4.0/000977_439beeab.png,Similar sale typography with different letter rendering and background,keep_same_prompt_group
+120,images/Imagen-4.0/000120_c5da3243.png,images/nano-banana-2.0/000120_759bfb2f.jpg,Jellyfish with different shape and background,keep_same_prompt_group
+710,images/Qwen-Image-2.0-pro/000710_2d48f60c.png,images/Seedream-5.0/000710_14890129.jpg,Korean sale text with different letters and spacing,keep_same_prompt_group
+993,images/Seedream-4.5/000993_fabec44f.png,images/nano-banana-2.0/000993_ececbfb9.png,Chinese lettering with different calligraphy and decorative details,keep_same_prompt_group
+710,images/nano-banana-2.0/000710_1ccd516f.jpg,images/nano-banana-pro/000710_d655b09f.png,Korean multi-line lettering with different size and rendering,keep_same_prompt_group

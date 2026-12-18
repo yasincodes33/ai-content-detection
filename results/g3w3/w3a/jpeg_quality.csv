@@ -1,0 +1,14 @@
+model,ijg_quality,jpeg_subsampling,count
+FLUX.2-pro,95,2.0,236
+FLUX.2_max,95,2.0,764
+GLM-Image,95,2.0,764
+HunyuanImage-3.0,95,2.0,234
+Imagen-4.0,95,2.0,236
+Imagen-4.0-Ultra,95,2.0,236
+Qwen-Image,95,2.0,764
+Qwen-Image-2512,95,2.0,1000
+Seedream-4.0,95,2.0,764
+Seedream-4.5,95,2.0,764
+Seedream-5.0,95,2.0,764
+kling_v2_1,95,2.0,764
+nano-banana-2.0,95,2.0,705

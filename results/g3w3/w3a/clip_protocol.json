@@ -1,0 +1,25 @@
+{
+  "model": "openai/clip-vit-base-patch32",
+  "snapshot": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "descriptions": {
+    "photo": [
+      "a natural photograph taken with a camera",
+      "a realistic documentary photograph"
+    ],
+    "illustration": [
+      "a hand drawn illustration or painting",
+      "a cartoon or anime drawing"
+    ],
+    "render": [
+      "a computer generated 3D render",
+      "a digitally rendered fantasy scene"
+    ],
+    "design": [
+      "a graphic design poster with typography",
+      "a logo or infographic design"
+    ]
+  },
+  "device": "cuda",
+  "threshold": 0.95,
+  "nearest_cross_prompt": 3
+}

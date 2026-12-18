@@ -1,0 +1,11 @@
+flag,flag_value,design,illustration,photo,render
+real_world_scene,False,2012,1955,7724,2745
+real_world_scene,True,132,219,2656,557
+virtual_scene,False,2130,1883,10252,2583
+virtual_scene,True,14,291,128,719
+creative,False,188,413,5291,768
+creative,True,1956,1761,5089,2534
+fidelity,False,1202,1435,4756,2057
+fidelity,True,942,739,5624,1245
+text_rendering,False,841,1636,9004,2955
+text_rendering,True,1303,538,1376,347

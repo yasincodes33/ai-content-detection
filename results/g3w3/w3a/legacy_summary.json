@@ -1,0 +1,11 @@
+{
+  "excluded_keys": 11,
+  "fodb_scene_overlaps": [
+    0,
+    0,
+    0
+  ],
+  "fodb_test_phone_overlap": 0,
+  "fodb_test_phones": 3,
+  "limitations": "Only stored comparable SHA-256 IDs, not raw pixel comparison; other ID types and semantic overlaps remain W3-B."
+}

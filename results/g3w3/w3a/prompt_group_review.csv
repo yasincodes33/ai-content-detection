@@ -1,0 +1,30 @@
+prompt_a,prompt_b,representative_observation,decision
+59,250,Perfume ads with similar composition and text but different bottle and lighting,group_conservatively
+93,406,Scuba divers and coral with different actions,group_conservatively
+93,540,Scuba divers over coral with different pose,group_conservatively
+93,855,Scuba divers over coral with different pose,group_conservatively
+106,425,Owl in moonlit forest with different position and prey,group_conservatively
+114,537,Rice planting with different fields and farmers,group_conservatively
+114,932,Rice planting with different fields and farmers,group_conservatively
+120,935,Glowing jellyfish with different lighting and structure,group_conservatively
+129,519,Glass of water with different backgrounds and shape,group_conservatively
+137,444,Bee macro on flowers with different species of flower and composition,group_conservatively
+215,983,Sunset silhouettes with different actions,group_conservatively
+224,544,Subway rush scenes with different viewpoints,group_conservatively
+225,643,Pandas with different surroundings,group_conservatively
+319,931,Ballet pose with different dancer and studio,group_conservatively
+381,447,Penguins sliding with very similar framing but distinct details,group_conservatively
+406,540,Scuba divers and coral with different pose,group_conservatively
+406,855,Scuba divers and coral with different pose,group_conservatively
+446,650,Wolves in snow with different pack arrangement,group_conservatively
+452,508,Peacock fan with different design and feather details,group_conservatively
+453,656,Breaching whale with very similar framing but different background and water,group_conservatively
+457,645,Polar bears on ice with different position and framing,group_conservatively
+481,938,Gym interiors with different equipment and arrangement,group_conservatively
+537,932,Rice planting with different fields and farmers,group_conservatively
+540,855,Scuba divers and coral with different pose,group_conservatively
+648,857,Dolphin jumping with different counts and framing,group_conservatively
+707,993,East Asian calligraphy designs with different text and border,group_conservatively
+720,794,Subway wayfinding signs with different content and position,group_conservatively
+733,749,Upward skyscraper views with different architecture and distortion,group_conservatively
+774,862,Dragonfly macro with different action and background,group_conservatively

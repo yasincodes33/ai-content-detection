@@ -1,0 +1,32 @@
+{
+  "container_png_text": 0,
+  "container_png_cabx": 0,
+  "container_jpeg_app11": 0,
+  "container_jpeg_jumbf": 0,
+  "jpeg_unique_profiles": 1,
+  "jpeg_quality_counts": {
+    "95": 7995
+  },
+  "png_per_prompt_distribution": {
+    "9": 705,
+    "10": 59,
+    "13": 234,
+    "14": 2
+  },
+  "clip_top_category": {
+    "photo": 10380,
+    "render": 3302,
+    "illustration": 2174,
+    "design": 2144
+  },
+  "clip_photo_margin_median": 0.0072595,
+  "candidate_prompt_edges": 29,
+  "proposed_groups": 975,
+  "prompts_in_multi_groups": 47,
+  "group_sizes": {
+    "1": 953,
+    "2": 20,
+    "3": 1,
+    "4": 1
+  }
+}
