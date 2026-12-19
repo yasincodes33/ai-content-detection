@@ -33,3 +33,5 @@ Her eğitim görüntüsünün iki görünümü var. Kaynak payları R3 ile aynı
 ## Yeniden üretim
 
 `wide_roster.py`, `wide_extract.py` (önce `dino`, sonra `clip`) ve `wide_train.py` sırayla çalışır. Betikler `roster.csv` dosyasını ve ham görüntü önbelleğini Git dışındaki bir çalışma klasöründe bekler. Görüntü listesi ve tahminler depoda sıkıştırılmış olarak durur: `roster.csv.gz`, `wide_predictions.csv.gz`.
+
+Depodaki listede yerel klasör yolları önbellek adlarıyla değiştirildi. Bu yüzden özeti, `wide_integrity.json` içindeki özgün listenin özetiyle aynı değildir.
