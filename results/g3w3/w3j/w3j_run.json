@@ -1,0 +1,9 @@
+{
+  "script_sha256": "833c158c37af9440fb69147cbb62525567ea50e7f8c423c515e7df940ab0f600",
+  "commit": "a1ca391ab4a169ccb93666dd4efc2e1f121c3d30",
+  "models": {
+    "g3w2": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a",
+    "g3w3": "0786f00bdde42506522b2afb16ac18330eadaa11224701a15fde903fd48deaae"
+  },
+  "started": "2026-12-19 04:47:26"
+}
