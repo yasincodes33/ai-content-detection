@@ -1,9 +1,10 @@
 from pathlib import Path
-import hashlib
 import json
 import numpy as np
 import pandas as pd
 import pytest
+
+from tests.checksums import same_text
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -31,8 +32,8 @@ def test_m3_manifest_keeps_common_holdouts_and_original_hashes():
     source=ROOT/'results/g3w3/w3c'; m3=ROOT/'results/g3w3/w3c_m3'
     audit=json.loads((m3/'m3_audit_summary.json').read_text())
     for name,digest in audit['original_input_hashes'].items():
-        assert hashlib.sha256((source/name).read_bytes()).hexdigest()==digest
-    assert hashlib.sha256((m3/'dataset_M3.csv').read_bytes()).hexdigest()==audit['sha256']
+        assert same_text(source/name,digest)
+    assert same_text(m3/'dataset_M3.csv',audit['sha256'])
     old=pd.read_csv(source/'dataset_M2.csv'); new=pd.read_csv(m3/'dataset_M3.csv')
     assert len(new)==36000 and new.path.is_unique and new.sha256.is_unique and new.pixel_sha256.is_unique
     pd.testing.assert_frame_equal(old[old.split.ne('train')].reset_index(drop=True),new[new.split.ne('train')].reset_index(drop=True))

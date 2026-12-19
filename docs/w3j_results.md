@@ -1,6 +1,6 @@
 # W3-J — Kilitli sınavın sonuçları
 
-**19 Aralık 2026.** Sınav bir kez koşuldu. Betik, protokol, beklentiler ve eşikler önce GitHub'a gönderildi (`a1ca391`). Sonuçlardan sonra model, eşik veya beklenti değişmedi. Protokol: [w3j_protocol.md](w3j_protocol.md).
+**19 Aralık 2026.** Sınav bir kez koşuldu. Betik, protokol, beklentiler ve eşikler önce GitHub'a gönderildi (`a1ca391`). Sonuçlardan sonra model, eşik veya beklenti değişmedi. Protokol: [w3j_protocol.md](w3j_protocol.md). Şekiller: `results/g3w3/figures/` (`python experiments/g3w3/w3l_figures.py`).
 
 ## Beklentiler
 

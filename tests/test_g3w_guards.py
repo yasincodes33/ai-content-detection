@@ -5,8 +5,10 @@ import json
 import numpy as np
 import pytest
 
-from experiments.g3w import common, final_exam
-from experiments.g3w.own_photos import photo_paths
+pytest.importorskip("torch")          # GitHub'daki hafif ortamda torch yok
+
+from experiments.g3w import common, final_exam  # noqa: E402
+from experiments.g3w.own_photos import photo_paths  # noqa: E402
 
 
 def test_reports_never_replace_previous_runs(tmp_path, monkeypatch):

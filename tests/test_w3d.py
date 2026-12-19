@@ -1,9 +1,10 @@
 from pathlib import Path
 from types import SimpleNamespace
-import hashlib
 import json
 import pandas as pd
 from PIL import Image, JpegImagePlugin
+
+from tests.checksums import same_text
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -27,8 +28,8 @@ def test_d1_manifest_preserves_test_and_cross_method_ai():
     repo=ROOT;out=repo/'results/g3w3/w3d';summary=json.loads((out/'d1_summary.json').read_text());reference=None
     for method in ('M0','M1','M2','M3'):
         previous=repo/'results/g3w3'/('w3c_m3' if method=='M3' else 'w3c')/f'dataset_{method}.csv';current=out/f'dataset_{method}_D1.csv'
-        assert hashlib.sha256(previous.read_bytes()).hexdigest()==summary['manifests'][method]['input_sha256']
-        assert hashlib.sha256(current.read_bytes()).hexdigest()==summary['manifests'][method]['manifest_sha256']
+        assert same_text(previous,summary['manifests'][method]['input_sha256'])
+        assert same_text(current,summary['manifests'][method]['manifest_sha256'])
         old=pd.read_csv(previous);new=pd.read_csv(current);assert len(new)==36000 and new.path.is_unique and new.sha256.is_unique and new.pixel_sha256.is_unique
         pd.testing.assert_frame_equal(old[old.split.eq('test')].reset_index(drop=True),new[new.split.eq('test')][old.columns].reset_index(drop=True))
         assert new[new.split.ne('test')].format.eq('JPEG').all()
