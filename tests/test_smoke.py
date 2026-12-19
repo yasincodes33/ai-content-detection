@@ -194,24 +194,24 @@ def test_evidence_card():
     import xml.etree.ElementTree as ET
     from src.explain.card import WARNINGS, decide, density, explain, gauge_svg, load_thresholds, make_card, percent
     e = load_thresholds()
-    assert abs(e.a + 1.4007) < 1e-4 and abs(e.b - 1.0013) < 1e-4                       # G3-W2 sınırları (§8.38)
+    assert abs(e.a + 0.9291) < 1e-4 and abs(e.b - 1.9804) < 1e-4                       # G3-W3 sınırları (docs/w3i_results.md)
     assert decide(e.b, e) == ("ai", "model") and decide((e.a + e.b) / 2, e) == ("unsure", "boundary")
     assert decide(e.a, e) == ("real", "model") and decide(e.a + 1e-6, e) == ("unsure", "boundary")
     assert [percent(v) for v in (0.001, 0.034, 0.97, 0.995)] == ["%1'in altında", "%3", "%97", "%99'un üzerinde"]
     assert abs(make_card(0.0, (300, 300), e)["p_ai"] - 1 / (1 + np.exp(-e.intercept))) < 1e-6
     z = make_card(0.0, (300, 300), e)["zones"]                                       # olasılık ölçeğindeki bölgeler kararla aynı
-    assert abs(z["unsure_from"] - 0.2384) < 1e-3 and abs(z["ai_from"] - 0.5223) < 1e-3
+    assert abs(z["unsure_from"] - 0.2433) < 1e-3 and abs(z["ai_from"] - 0.5675) < 1e-3
     for s in np.linspace(-6, 6, 241):
         k = make_card(s, (300, 300), e)
         assert k["decision"] == ("ai" if k["p_ai"] >= z["ai_from"] else "unsure" if k["p_ai"] > z["unsure_from"] else "real")
     x = np.arange(-24.0, 48.01, 0.5)
     ref = {"x": x.tolist(), **{n: density(np.random.default_rng(0).normal(m, 4, 500), x, 1.0).tolist()
                                for n, m in (("real", -9), ("ai", 12))}}
-    for s, wh, decision, warning in ((9.0, (4000, 3000), "ai", "CROP"), (1.5, (500, 375), "ai", "CROP"),
+    for s, wh, decision, warning in ((9.0, (4000, 3000), "ai", "CROP"), (2.5, (500, 375), "ai", "CROP"),
                                      (-9.0, (500, 375), "real", "SCOPE"), (0.0, (300, 300), "unsure", "NOT_ACCUSATION"),
-                                     (-1.0, (4000, 3000), "unsure", "NOT_ACCUSATION")):
+                                     (-0.5, (4000, 3000), "unsure", "NOT_ACCUSATION")):
         k = make_card(s, wh, e)
-        assert json.loads(json.dumps(k)) == k and (k["decision"], k["model"], k["version"]) == (decision, "g3w2", 6)
+        assert json.loads(json.dumps(k)) == k and (k["decision"], k["model"], k["version"]) == (decision, "g3w3", 7)
         assert {warning, "OVERCONFIDENT", "ESTIMATE"} <= set(k["warnings"]) <= set(WARNINGS)
         assert "g4" not in k and "large" not in k["image"] and "family" not in k    # G4, büyük boy kuralı ve "En yakın araç" yok
         m = explain(k)

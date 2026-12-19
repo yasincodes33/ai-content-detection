@@ -3,21 +3,19 @@
 Kurallar (kullanıcı kararları): Özne modeldir, birinci tekil kişi kullanılmaz. Bölge adı ve görsel ayrıntı (el, yüz,
 gölge …) söylenmez (§8.28 KX1–2). İki dilin metni aynı sayıları taşır (realis/test_realis.py denetler).
 
-Hata oranları (100 görüntüde; G3-W2, büyük sınav, 12 Aralık, §8.40; sınırlar sınavdan önce seçildi):
-  14 / 3   yanlış alarm: internette dolaşan gerçekler (WildAIGC, 638 görüntü; %13,9) / doğrudan fotoğraf makinesinden ya
-           da telefondan gelen gerçekler (OpenFake DOCCI 1.179 görüntü %2,9; frontier özgün 486 %3,1; FODB 864 %1,3;
+Hata oranları (100 görüntüde; G3-W3, W3-J sınavı, 19 Aralık, docs/w3j_results.md; sınırlar sınavdan önce donduruldu):
+  11 / 3   yanlış alarm: internette dolaşan gerçekler (WildAIGC, 638 görüntü; %11,4) / doğrudan fotoğraf makinesinden ya
+           da telefondan gelen gerçekler (OpenFake DOCCI 1.179 görüntü %2,0; frontier özgün 486 %2,9; FODB 864 %0,2;
            büyüğü yuvarlandı)
-  28 / 18  "gerçek" denen yapay zekâ görüntüsü: WildAIGC (600; %28,3) / en yeni araçların (2025–2026) doğrudan
-           çıktıları (frontier özgün, 261; %18,4)
-  14       kararsız kalınan gerçek: WildAIGC (638; %14,1)
-Büyük görüntüye ayrı oran ve uyarı yok: G3-W2'de büyük gerçeklerde yanlış alarm küçüklerdekinden yüksek değil
-(WildAIGC kısa kenar ≥ 1.024: %14,9, 382 görüntü; DOCCI %2,9).
+  26 / 10  "gerçek" denen yapay zekâ görüntüsü: WildAIGC (600; %25,8) / en yeni araçların (2025–2026) doğrudan
+           çıktıları (frontier özgün, 261; %10,3)
+  18       kararsız kalınan gerçek: WildAIGC (638; %17,6)
 
 Dosyada yapay zekâ etiketi varsa (kart nedeni "provenance") başlık ve ilk cümle etiketi, ikinci cümle modelin kendi
 sonucunu söyler; hata oranı gösterilmez (etiket ölçülmüş bir model kararı değildir). Kaynak satırı her kartta durur.
 """
 
-ERROR_RATES = {"ai": 14, "real": 28, "unsure": 14}
+ERROR_RATES = {"ai": 11, "real": 26, "unsure": 18}
 
 PHRASES = {
     "tr": {
@@ -39,15 +37,15 @@ PHRASES = {
         },
         "reliability": {
             "ai": (
-                "Model, internette dolaşan 100 gerçek fotoğraftan yaklaşık 14’ünü yapay zekâ sandı. Doğrudan "
+                "Model, internette dolaşan 100 gerçek fotoğraftan yaklaşık 11’ini yapay zekâ sandı. Doğrudan "
                 "fotoğraf makinesinden ya da telefondan gelen fotoğraflarda bu sayı 3."
             ),
             "real": (
-                "Model, internette dolaşan 100 yapay zekâ görüntüsünden yaklaşık 28’ini gerçek sandı. En yeni "
-                "araçların (2025–2026) doğrudan çıktılarında bu sayı 18."
+                "Model, internette dolaşan 100 yapay zekâ görüntüsünden yaklaşık 26’sını gerçek sandı. En yeni "
+                "araçların (2025–2026) doğrudan çıktılarında bu sayı 10."
             ),
             "unsure": (
-                "Bu bir suçlama değildir. Model, internette dolaşan 100 gerçek fotoğraftan yaklaşık 14’ünde "
+                "Bu bir suçlama değildir. Model, internette dolaşan 100 gerçek fotoğraftan yaklaşık 18’inde "
                 "kararsız kaldı."
             ),
         },
@@ -130,16 +128,16 @@ PHRASES = {
         },
         "reliability": {
             "ai": (
-                "Out of 100 real photos found online, the model mistook about 14 for AI. For photos straight from "
+                "Out of 100 real photos found online, the model mistook about 11 for AI. For photos straight from "
                 "a camera or phone, it mistook 3."
             ),
             "real": (
-                "Out of 100 AI images found online, the model mistook about 28 for real. For images straight from"
-                " the newest AI tools (2025–2026), it mistook 18."
+                "Out of 100 AI images found online, the model mistook about 26 for real. For images straight from"
+                " the newest AI tools (2025–2026), it mistook 10."
             ),
             "unsure": (
                 "This is not an accusation. Out of 100 real photos found online, the model was undecided about "
-                "roughly 14."
+                "roughly 18."
             ),
         },
         "advice": {

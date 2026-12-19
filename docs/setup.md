@@ -8,7 +8,7 @@ Depo kökünde PowerShell açın. Aşağıdaki denetim paket kurmaz, internet ku
 realis\.venv\Scripts\python.exe -B scripts\check_setup.py --smoke
 ```
 
-Hızlı denetim için `--smoke` seçeneğini kaldırın. Denetim paket sürümlerini karşılaştırır, G3-W2 ağırlığını eşik dosyasındaki SHA-256 ile doğrular ve DINOv3 dosyalarının özetlerini kontrol eder. `--smoke` ayrıca CPU üzerinde yapay bir gri görüntüden kart üretir. Bu işlem sınıflandırma başarısını ölçmez.
+Hızlı denetim için `--smoke` seçeneğini kaldırın. Denetim paket sürümlerini karşılaştırır, G3-W3 ağırlığını eşik dosyasındaki SHA-256 ile doğrular ve DINOv3 dosyalarının özetlerini kontrol eder. `--smoke` ayrıca CPU üzerinde yapay bir gri görüntüden kart üretir. Bu işlem sınıflandırma başarısını ölçmez.
 
 ## İkinci bilgisayara taşıma
 
@@ -26,11 +26,11 @@ realis\.venv\Scripts\python.exe -B scripts\check_setup.py --smoke
 
 Çalışan referans ortamı Python 3.12.7, PyTorch 2.6.0+cu124 ve torchvision 0.21.0+cu124 kullanıyor. Aynı CUDA kurulumunu hedefliyorsanız CPU paketleri yerine uygun donanımda `https://download.pytorch.org/whl/cu124` dizinini kullanın.
 
-`requirements/model.txt` ortak model paketlerini, `requirements/realis.txt` siteyi, `requirements/train.txt` G3-W2 deneylerinde kullanılan temel paketleri listeler. Eğitim ve site ayrı ortamlarda tutulur. Pillow sürümleri farklıdır. Bunlar doğrudan bağımlılıkların sürüm kayıtlarıdır. Tüm dolaylı bağımlılıklar ve geçmiş notebook ortamları kapsam dışındadır.
+`requirements/model.txt` ortak model paketlerini, `requirements/realis.txt` siteyi, `requirements/train.txt` G3-W2 ve G3-W3 deneylerinde kullanılan temel paketleri listeler. Eğitim ve site ayrı ortamlarda tutulur. Pillow sürümleri farklıdır. Bunlar doğrudan bağımlılıkların sürüm kayıtlarıdır. Tüm dolaylı bağımlılıklar ve geçmiş notebook ortamları kapsam dışındadır.
 
 ## Gerekli dosyalar
 
-- **G3-W2** için özgün `params_g3w2.npz` dosyasını güvenilir proje yedeğinden `results/g3w/` altına kopyalayın. Git içindeki `zones_g3w2.json` dosyasını aynı klasörde koruyun. Başka bir eğitim çalışmasının dosyalarıyla karıştırmayın. Tek başına Git kopyası bu ağırlığı içermez.
+- **G3-W3** için özgün `params_g3w3.npz` dosyasını güvenilir proje yedeğinden `results/g3w3/w3i/` altına kopyalayın. Git içindeki `zones_g3w3.json` dosyasını aynı klasörde koruyun. Başka bir eğitim çalışmasının dosyalarıyla karıştırmayın. Tek başına Git kopyası bu ağırlığı içermez.
 - **DINOv3** için `facebook/dinov3-vitl16-pretrain-lvd1689m` modelinin `ea8dc2863c51be0a264bab82070e3e8836b02d51` revizyonu kullanılır. Erişiminiz olan Hugging Face önbelleğini kullanın. Varsayılan konum deponun üstünde `modeller/hf_hub` klasörüdür. Aktarımda `models--facebook--dinov3-vitl16-pretrain-lvd1689m` klasörünü, varsa `blobs` ve `snapshots` bağlantılarını koruyarak taşıyın. İlgili revizyon klasöründe `config.json` ve `model.safetensors` okunabilmelidir. Realis otomatik indirme yapmaz.
 - **Örnekler** için GenImage isteğe bağlıdır. Örnekler eksik olsa da kendi fotoğraflarınızı inceleyebilirsiniz. Eğitim veri setlerini, kişisel fotoğrafları ve özellik matrislerini site için kopyalamanız gerekmez.
 

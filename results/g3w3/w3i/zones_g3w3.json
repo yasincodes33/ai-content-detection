@@ -1,0 +1,13 @@
+{
+ "model": "params_g3w3.npz",
+ "sha256": "0786f00bdde42506522b2afb16ac18330eadaa11224701a15fde903fd48deaae",
+ "lower": -0.9290954303741454,
+ "upper": 1.9804313898086523,
+ "rule": "s >= upper: yapay zekâ; s <= lower: gerçek; arası kararsız",
+ "probability": {
+  "slope": 0.48332123807563065,
+  "intercept": -0.6856429448135386
+ },
+ "source": "Reddit geliştirme: üst sınır gerçeklerin %97, alt sınır durağan YZ'nin %3 yüzdeliği (w3i_frozen.json)",
+ "date": "2026-12-19"
+}

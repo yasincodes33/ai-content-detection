@@ -1,16 +1,17 @@
 # Sonuçları doğrulama ve yeniden üretim
 
-[Proje](../README.md) · [Deneylerin yorumu](experiments.md) · [Model kartı](model_card_g3w2.md)
+[Proje](../README.md) · [Deneylerin yorumu](experiments.md) · [Model kartı](model_card_g3w3.md)
 
 ## Hangi dosyalara ihtiyacım var?
 
 | Hedef | Gerekli kaynaklar | İşlem |
 |---|---|---|
 | Raporlanan sayıları kontrol etmek | Git'teki CSV ve JSON dosyaları, Python | Aşağıdaki kısa örnek |
-| Tek fotoğrafı incelemek | Realis ortamı, DINOv3 ve G3-W2 ağırlıkları | [Kurulum](setup.md) |
+| Tek fotoğrafı incelemek | Realis ortamı, DINOv3 ve G3-W3 ağırlıkları | [Kurulum](setup.md) |
 | Üç referans görüntüyü API'den doğrulamak | Yukarıdakilere ek olarak üç GenImage dosyası ve test paketleri | [Test rehberi](testing.md) |
 | Hazır özelliklerle sınavı yeniden hesaplamak | G3, G4, G3-W ve G3-W2 ağırlıkları, kalibrasyonlar, ilgili özellik matrisleri ve satır listeleri | [Sınav betiği](../experiments/g3w/final_exam.py) |
 | G3-W2'yi yeniden eğitmek | Eğitim ortamı, yerel ve uzak veri kaynakları veya önceden çıkarılmış özellikler, bölme listeleri | Aşağıdaki eğitim sırası |
+| G3-W3'ü yeniden eğitmek ve sınavını okumak | Yukarıdakilere ek olarak Qwen-Image-Bench özellikleri | [Tam eğitim](w3i_results.md) · [Sınav](w3j_results.md) |
 
 **Git kopyasının sınırı.** Depo, kayıtlı sonuçların incelenmesine yeter. Tam eğitim için ham veri, büyük bölme listeleri, model ağırlıkları ve özellik dosyaları ayrıca gerekir. S1 kişisel fotoğrafları dağıtılmadığından farklı bir koleksiyonla elde edilen sonuç yeni bir ölçüm olur. Baştan sona sıfırdan kurulum ve yeniden eğitim doğrulanmış değildir.
 

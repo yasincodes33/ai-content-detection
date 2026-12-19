@@ -18,7 +18,7 @@ from src.explain.card import load_thresholds, make_card, with_provenance
 from src.explain.provenance import interpret_store, read_provenance
 
 PAGE = HERE / "page"
-SCORES = (-9.0, -2.0, 0.0, 2.0, 9.0)      # G3-W2: gerçek, sınıra yakın gerçek, kararsız, sınıra yakın yapay zekâ, yapay zekâ
+SCORES = (-9.0, -2.0, 0.0, 2.0, 9.0)      # G3-W3: gerçek, sınıra yakın gerçek, kararsız, sınıra yakın yapay zekâ, yapay zekâ
 
 
 def image_bytes(w=300, h=200, mode="RGB", fmt="JPEG", **k):
@@ -81,7 +81,10 @@ def test_accuracy_s2_totals():
     """Public S2 charts and headline figures use the same counts."""
     metrics = json.loads((PAGE / "accuracy.json").read_text(encoding="utf-8"))
     s2 = metrics["s2"]
-    assert metrics["model"] == "G3-W2"
+    assert metrics["model"] == "G3-W3"
+    texts = json.loads((PAGE / "text.json").read_text(encoding="utf-8"))
+    for language in texts.values():                                             # her çubuğun bir adı olmalı
+        assert [len(names) for names in language["accuracy"][5:7]] == [len(metrics["real"]), len(metrics["generated"])]
     assert sum(s2["ai_counts"]) == s2["ai_total"]
     assert sum(s2["real_counts"]) == s2["real_total"]
     assert s2["ai_counts"][2] == s2["hits"]
@@ -595,7 +598,7 @@ def test_provenance_texts():
                 assert [len(tr[a]) for a in ("body", "advice")] == [2, 1]
                 everything = json.dumps(tr, ensure_ascii=False)
                 assert not re.search(r"\b\w+(adım|edim|ıyorum|iyorum)\b|[Ss]ahte|kesinlikle", everything)
-                assert k["model_decision"] == base["decision"] and k["version"] == 6
+                assert k["model_decision"] == base["decision"] and k["version"] == 7
                 assert [a for a, _ in tr["details"]][:2] == ["Modele göre yapay zekâ olasılığı" if base["decision"] ==
                                                              "unsure" or kind in ("ai", "ai_edited") else
                                                              "Yapay zekâ olasılığı", "Dosya kaynağı"]

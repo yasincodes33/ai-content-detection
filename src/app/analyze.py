@@ -1,8 +1,8 @@
-"""Görüntü → kanıt kartı (§8.32, §8.43). Sitenin modele tek giriş noktası: DINOv3-L/16, rc256 ve G3-W2 (dondurulmuş,
+"""Görüntü → kanıt kartı (§8.32, §8.43). Sitenin modele tek giriş noktası: DINOv3-L/16, rc256 ve G3-W3 (dondurulmuş,
 5 ağlık MLP topluluğu).
 
 Hat eğitim ve değerlendirmedekiyle aynı: RGB'ye çevrilir, ICC uygulanmaz, kısa kenar 256, merkez kırpma. EXIF yönü
-siteye gelen fotoğrafta realis/photo.py'de uygulanır (G3-W2 düz okunmuş telefon fotoğraflarıyla da eğitildi).
+siteye gelen fotoğrafta realis/photo.py'de uygulanır (G3-W3 düz okunmuş telefon fotoğraflarıyla da eğitildi).
 """
 import hashlib
 import json
@@ -17,11 +17,11 @@ from src.features.preprocess import Preprocess, to_tensor
 from src.models.mlp import load_ensemble
 
 KEYS = ["L18_avg", "L23_avg", "L24_avg"]
-PARAMS_FILE = ZONES_FILE.parent / "params_g3w2.npz"
+PARAMS_FILE = ZONES_FILE.parent / "params_g3w3.npz"
 
 
 def load_head(device: str):
-    """Dondurulmuş G3-W2: dosyanın SHA256'sı bölge dosyasındakiyle aynı olmalı."""
+    """Dondurulmuş G3-W3: dosyanın SHA256'sı bölge dosyasındakiyle aynı olmalı."""
     expected = json.loads(ZONES_FILE.read_text(encoding="utf-8"))["sha256"]
     if hashlib.sha256(PARAMS_FILE.read_bytes()).hexdigest() != expected:
         raise ValueError(f"{PARAMS_FILE.name} değişmiş: SHA256 bölge dosyasındakiyle aynı değil")
@@ -37,7 +37,7 @@ class Analyzer:
 
     @torch.inference_mode()
     def score(self, img: Image.Image) -> float:
-        """G3-W2 skoru s."""
+        """G3-W3 skoru s."""
         x = to_tensor(self.prep.geometry(img.convert("RGB")))[None]
         out = self.backbone(x)
         v = np.concatenate([out[k][0].float().cpu().numpy() for k in KEYS])

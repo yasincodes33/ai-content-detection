@@ -1,4 +1,4 @@
-"""G3-W2 eğitim çıktısının ve Realis kararlarının tutarlılığı."""
+"""G3-W modellerinin eğitim çıktısının ve Realis kararlarının tutarlılığı."""
 import io
 import json
 import math
@@ -109,7 +109,7 @@ def test_offline_realis_api(monkeypatch):
     from src.app.analyze import Analyzer, PARAMS_FILE
     from src.model_assets import DINO_REVISION
 
-    references = {"balloon": ("ai", 18.926199), "lakeside": ("real", -8.726152), "coral": ("unsure", 0.130192)}
+    references = {"balloon": ("ai", 20.0857), "lakeside": ("real", -10.5161), "coral": ("unsure", 0.5383)}
     samples = load_samples()
     assert {row["id"] for row in samples} == set(references), "Üç GenImage örneği gerekli."
     with np.load(PARAMS_FILE) as params:
@@ -122,6 +122,6 @@ def test_offline_realis_api(monkeypatch):
                                headers={"X-Realis": "1", "Content-Type": "application/octet-stream"})
         assert response.status_code == 200
         card = response.get_json()["card"]
-        assert card["model"] == "g3w2"
+        assert card["model"] == "g3w3"
         assert card["decision"] == card["model_decision"] == decision
         assert card["score"] == pytest.approx(score, abs=0.01)

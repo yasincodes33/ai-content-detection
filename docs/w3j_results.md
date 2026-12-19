@@ -41,7 +41,7 @@ Qwen testinde en zayıf üretken model FLUX.2 Max %72,0'dan %91,5'e çıktı; G3
 |---|---:|---:|
 | Qwen testi YZ | %87,6 / 6,1 / 6,4 | **%93,8 / 4,1 / 2,2** |
 | Frontier YZ | %72,4 / 9,1 / 18,5 | **%77,4 / 12,1 / 10,5** |
-| OpenFake durağan YZ | %81,8 / 8,4 / 9,8 | %82,1 / 10,8 / 7,1 |
+| OpenFake durağan YZ | %81,8 / 8,4 / 9,8 | %82,1 / 10,7 / 7,1 |
 | WildAIGC YZ | %57,8 / 13,8 / 28,3 | %54,0 / 20,2 / 25,8 |
 | COCOAI YZ | %91,1 / 5,0 / 3,9 | **%86,7 / 8,2 / 5,1** |
 | GenImage YZ | %99,2 / 0,5 / 0,2 | %98,5 / 1,1 / 0,4 |

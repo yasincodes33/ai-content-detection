@@ -1,8 +1,8 @@
 """Kanıt kartı, şablon açıklama metni ve puan göstergesi (§8.32). torch gerekmez.
 
-Sitenin modeli G3-W2'dir (12 Aralık, kullanıcı kararıyla S2 sınavından önce; §8.43). s: G3-W2 skoru.
+Sitenin modeli G3-W3'tür (19 Aralık, kilitli sınavdan sonra; docs/w3j_results.md). s: G3-W3 skoru.
   s ≥ b → ai;  a < s < b → unsure (sınırda);  s ≤ a → real.  Olasılık σ(eğim · s + kesişim).
-Sınırlar ve olasılık doğrusu results/g3w/zones_g3w2.json'dan (Reddit geliştirme kümesinde, sınavdan önce seçildi).
+Sınırlar ve olasılık doğrusu results/g3w3/w3i/zones_g3w3.json'dan (Reddit geliştirme kümesinde, sınavdan önce seçildi).
 Eski kural (G3 + ikinci model G4, büyük görüntüye ayrı uyarı; §8.27–8.32) git geçmişinde.
 
 Kart piksellerden gelen skoru, görüntünün boyutunu ve (sitede) dosyanın kendi kaynak bilgisini taşır; metin yalnız
@@ -22,8 +22,8 @@ import numpy as np
 from src.config import load_config
 from src.explain.wording import explain, percent  # noqa: F401
 
-ZONES_FILE = load_config()["paths"]["results"] / "g3w" / "zones_g3w2.json"
-DISTRIBUTION_FILE = load_config()["paths"]["results"] / "card" / "score_distribution_g3w2.json"
+ZONES_FILE = load_config()["paths"]["results"] / "g3w3" / "w3i" / "zones_g3w3.json"
+DISTRIBUTION_FILE = load_config()["paths"]["results"] / "card" / "score_distribution_g3w3.json"
 NEAR_RANGE = (0.10, 0.90)   # yalnız metnin tonunu değiştirir, kararı değiştirmez
 CROP_WARNING = 0.05         # görüntünün en az bu kadarı kırpıldıysa uyarılır
 
@@ -80,7 +80,7 @@ def warning_codes(decision: str, unseen_share: float) -> list[str]:
 def make_card(s: float, size: tuple[int, int], t: Thresholds, file_format: str | None = None) -> dict:
     """JSON'a yazılabilir kanıt kartı.
 
-    s: G3-W2 skoru; size: (genişlik, yükseklik); file_format: yüklenen dosyanın biçimi (yalnız uyarı için, kararı
+    s: G3-W3 skoru; size: (genişlik, yükseklik); file_format: yüklenen dosyanın biçimi (yalnız uyarı için, kararı
     etkilemez).
     """
     s, (w, h) = float(s), size
@@ -91,8 +91,8 @@ def make_card(s: float, size: tuple[int, int], t: Thresholds, file_format: str |
     if file_format:
         image["format"] = file_format
     return {
-        "version": 6,              # 4: "En yakın araç" kaldırıldı (§8.42); 5: G3-W2 (§8.43); 6: zones (§8.45)
-        "model": "g3w2",
+        "version": 7,              # 5: G3-W2 (§8.43); 6: zones (§8.45); 7: G3-W3
+        "model": "g3w3",
         "decision": decision,
         "reason": reason,
         "model_decision": decision,

@@ -11,7 +11,7 @@ Realis, fotoğrafın piksellerinden bir tahmin üretir ve varsa dosyanın üreti
 | Amacım | İlk bakacağım yer |
 |---|---|
 | Realis'i bilgisayarımda çalıştırmak | [Kurulum ve model dosyaları](docs/setup.md) |
-| Bir fotoğrafın nasıl değerlendirildiğini anlamak | [G3-W2 model kartı](docs/model_card_g3w2.md) |
+| Bir fotoğrafın nasıl değerlendirildiğini anlamak | [G3-W3 model kartı](docs/model_card_g3w3.md) |
 | Deneylerin hangi soruları cevapladığını görmek | [Deney rehberi](docs/experiments.md) |
 | Sonuçları dosyalardan kontrol etmek veya yeniden üretmek | [Yeniden üretim rehberi](docs/reproduction.md) |
 | GenImage havuzunun nasıl hazırlandığını incelemek | [Veri kartı](docs/data_card.md) |
@@ -20,7 +20,7 @@ Realis, fotoğrafın piksellerinden bir tahmin üretir ve varsa dosyanın üreti
 
 ## Realis'i çalıştırma
 
-**İlk kurulumda** [kurulum rehberini](docs/setup.md) izleyin. Git kopyası DINOv3 ağırlıklarını ve eğitilmiş `params_g3w2.npz` dosyasını içermez. İki dosya grubuna da erişim gerekir. Yalnız sonuç tablolarını okumak için model kurmanız gerekmez.
+**İlk kurulumda** [kurulum rehberini](docs/setup.md) izleyin. Git kopyası DINOv3 ağırlıklarını ve eğitilmiş `params_g3w3.npz` dosyasını içermez. İki dosya grubuna da erişim gerekir. Yalnız sonuç tablolarını okumak için model kurmanız gerekmez.
 
 **Kurulu Windows ortamında** depo kökünde PowerShell açın.
 
@@ -47,22 +47,23 @@ flowchart TD
     G --> H
 ```
 
-Kartta model tahminiyle dosya kaydı farklı olabilir. Örneğin model gerçek yönünde karar verse bile desteklenen bir yapay zekâ üretim veya düzenleme etiketi ana kararı değiştirebilir. İmzasız bilgiler sonradan eklenebilir. [Örnek kararlar ve güven sınırları](docs/model_card_g3w2.md) bu ayrımı açıklar.
+Kartta model tahminiyle dosya kaydı farklı olabilir. Örneğin model gerçek yönünde karar verse bile desteklenen bir yapay zekâ üretim veya düzenleme etiketi ana kararı değiştirebilir. İmzasız bilgiler sonradan eklenebilir. [Örnek kararlar ve güven sınırları](docs/model_card_g3w2.md#model-ve-dosya-kaydı-çelişirse) bu ayrımı açıklar.
 
 ## Öne çıkan bulgu
 
-G3-W2, GenImage'ın resmî testinde gerçek ve yapay zekâ görüntülerini çok iyi ayırdı. İnternetten toplanan WildAIGC görüntülerinde ayrım daha zordu. Aşağıdaki oranlar yalnız piksel modeline aittir. Dosya etiketi bu ölçümlere dahil edilmedi.
+Sitedeki model G3-W3, eğitimine 18 güncel üretken modelin görüntüleri eklenen sürümdür. Bir kez açılan kilitli sınavda önceki modele (G3-W2) göre güncel araçları daha çok yakaladı. İnternetten toplanan WildAIGC görüntülerinde ayrım hâlâ zordur. Aşağıdaki oranlar yalnız piksel modeline aittir. Dosya etiketi bu ölçümlere dahil edilmedi.
 
-| Değerlendirme | Gerçek / YZ sayısı | AUC | Gerçeklere yanlış YZ kararı | YZ görüntülerini yakalama |
-|---|---:|---:|---:|---:|
-| GenImage resmî test | 50.000 / 49.989 | %99,97 | %0,55 | %99,22 |
-| DOCCI / OpenFake durağan YZ | 1.179 / 3.024 | %97,15 | %2,88 | %81,78 |
-| Frontier özgün dosyalar | 486 / 261 | %93,11 | %3,09 | %71,26 |
-| WildAIGC | 638 / 600 | %79,35 | %13,95 | %57,83 |
+| Değerlendirme | Gerçek / YZ sayısı | AUC | Gerçeklere yanlış YZ kararı | YZ görüntülerini yakalama | G3-W2 yakalama |
+|---|---:|---:|---:|---:|---:|
+| GenImage resmî test | 50.000 / 49.989 | %99,97 | %0,26 | %98,47 | %99,22 |
+| Qwen-Image-Bench testi, yeni istemler | 3.600 / 3.600 | %99,62 | %1,39 | %93,75 | %87,56 |
+| Frontier, dört kopya | 1.932 / 1.044 | %95,36 | %2,43 | %77,39 | %72,41 |
+| DOCCI / OpenFake durağan YZ | 1.179 / 3.024 | %97,88 | %2,04 | %82,11 | %81,78 |
+| WildAIGC | 638 / 600 | %78,75 | %11,44 | %54,00 | %57,83 |
 
-**AUC** rastgele seçilmiş bir YZ görüntüsüne gerçek bir fotoğraftan daha yüksek skor verme başarısını ölçer. Son iki sütun, uygulamanın sabit eşiklerinde kaç görüntüye YZ dediğini gösterir. Örneğin WildAIGC'deki 600 YZ görüntüsünün 347'si yakalandı, 83'ünde model kararsız kaldı ve 170'i gerçek olarak sınıflandırıldı.
+**AUC** rastgele seçilmiş bir YZ görüntüsüne gerçek bir fotoğraftan daha yüksek skor verme başarısını ölçer. Son üç sütun, uygulamanın sabit eşiklerinde kaç görüntüye YZ dendiğini gösterir. Örneğin WildAIGC'deki 600 YZ görüntüsünün 324'ü yakalandı, 121'inde model kararsız kaldı ve 155'i gerçek olarak sınıflandırıldı.
 
-[Ham sonuçlar](results/g3w/exam_results.csv) · [Üç kararın ayrı değerlendirilmesi](docs/model_card_g3w2.md) · [Deneyleri karşılaştırma](docs/experiments.md)
+[Sınav sonuçları](docs/w3j_results.md) · [Önceden yazılan beklentiler](docs/w3i_expectations.md) · [Model kartı](docs/model_card_g3w3.md) · [Deneyleri karşılaştırma](docs/experiments.md)
 
 ## Depo düzeni
 
@@ -72,7 +73,7 @@ G3-W2, GenImage'ın resmî testinde gerçek ve yapay zekâ görüntülerini çok
 | [notebooks](notebooks/) | Veri hazırlama, G1–G8 araştırmaları ve önceki kart deneyleri |
 | [src/data](src/data/) ve [src/features](src/features/) | Veri denetimi, dönüşümler ve özellik çıkarımı |
 | [src/models](src/models/) ve [src/eval](src/eval/) | Sınıflandırıcılar, eğitim ve değerlendirme |
-| [experiments](experiments/) | Veri artırma, G3-W, G3-W2, G4-W ve etiket deneyleri |
+| [experiments](experiments/) | Veri artırma, G3-W, G3-W2, G3-W3, G4-W ve etiket deneyleri |
 | [src/app](src/app/) ve [src/explain](src/explain/) | Model çağrısı, dosya kaydı, eşikler ve kart metinleri |
 | [realis](realis/) | Web sayfası, API, görüntü okuma, sunucu ve uygulama testleri |
 | [results](results/) | Seçilen sonuç tabloları, grafikler, eşikler ve deney ayarları |

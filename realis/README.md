@@ -5,7 +5,7 @@ tıklanır; site kendi penceresinde açılır, siyah pencere kapatılınca kapan
 
 ## Kurulum (bir kez)
 
-Yeni bilgisayar için [kurulum rehberini](../docs/setup.md) izleyin. DINOv3 ve G3-W2 ağırlıkları Git dışında tutulur. Aşağıdaki adımlar mevcut Anaconda düzeni içindir.
+Yeni bilgisayar için [kurulum rehberini](../docs/setup.md) izleyin. DINOv3 ve G3-W3 ağırlıkları Git dışında tutulur. Aşağıdaki adımlar mevcut Anaconda düzeni içindir.
 
 Sitenin paketleri kendi ortamındadır (`realis/.venv`); modelin eğitildiği ortama dokunulmaz. PyTorch ve Transformers o
 ortamdan okunur. Repo kökünde:
@@ -81,7 +81,7 @@ $result.card | Select-Object model, score, p_ai, model_decision, decision, reaso
 $result.text.headline
 ```
 
-`ornek.jpg` yerine kendi dosyanızın yolunu verin. `p_ai` değeri 0–1 aralığındadır. `model_decision` yalnız piksel tahminini, `decision` son kararı taşır. `reason` alanı `provenance` olduğunda dosya bilgisi ana kararı belirlemiştir. `boundary` iki eşik arasındaki bölgeyi, `model` ise doğrudan piksel kararını ifade eder. [Karar örnekleri](../docs/model_card_g3w2.md) ve [yanıt şeması](openapi.json) ayrıntıları gösterir.
+`ornek.jpg` yerine kendi dosyanızın yolunu verin. `p_ai` değeri 0–1 aralığındadır. `model_decision` yalnız piksel tahminini, `decision` son kararı taşır. `reason` alanı `provenance` olduğunda dosya bilgisi ana kararı belirlemiştir. `boundary` iki eşik arasındaki bölgeyi, `model` ise doğrudan piksel kararını ifade eder. [Karar örnekleri](../docs/model_card_g3w3.md) ve [yanıt şeması](openapi.json) ayrıntıları gösterir.
 
 ## Güvenlik
 
@@ -102,9 +102,9 @@ $result.text.headline
 1. `site.js` fotoğrafı API'ye yollar ve tarama animasyonunu başlatır; `api.py` isteği sıraya alır.
 2. `photo.py` dosyayı açar; bozuk, çok büyük ya da desteklenmeyen dosyayı geri çevirir, yan duran fotoğrafı düzeltir.
 3. `src/features/` kısa kenarı 256 piksele getirir, merkez kareyi alır ve DINOv3 ile 3.072 sayıya çevirir.
-4. `src/app/analyze.py` bu sayılardan G3-W2'nin puanını hesaplar: Beş küçük sinir ağının ortalaması (dosyanın SHA256'sı
+4. `src/app/analyze.py` bu sayılardan G3-W3'ün puanını hesaplar: Beş küçük sinir ağının ortalaması (dosyanın SHA256'sı
    denetlenir, değişmişse model yüklenmez).
-5. `src/explain/card.py` puanı iki sınırla karşılaştırır (`results/g3w/zones_g3w2.json`): Üst sınıra eşit veya daha yüksek puan yapay zekâ,
+5. `src/explain/card.py` puanı iki sınırla karşılaştırır (`results/g3w3/w3i/zones_g3w3.json`): Üst sınıra eşit veya daha yüksek puan yapay zekâ,
    alt sınıra eşit veya daha düşük puan gerçek, arası kararsız.
 6. `src/explain/provenance.py` dosyanın içindeki kaynak kaydına (C2PA) ve meta veriye bakar: IPTC "yapay zekâ üretti"
    alanı, Çin'in zorunlu AIGC etiketi (GB 45438-2025), Stable Diffusion / ComfyUI / InvokeAI / Fooocus / SwarmUI notları,
@@ -131,7 +131,7 @@ tıklanınca hepsi. "Başka fotoğraf dene" düğmesi başlığın yanında duru
 | Fotoğraf okuma | Pillow, pillow-heif | JPG, PNG, WebP ve iPhone'un HEIC biçimi |
 | Kaynak kaydı | c2pa-python (C2PA) | Dosyadaki imzalı kaydı okur ve imzayı doğrular; internete bağlanmaz |
 | Model | PyTorch, Hugging Face Transformers, DINOv3-L/16 | Fotoğrafı sayılara çevirir |
-| Karar | G3-W2 (PyTorch, beş küçük sinir ağının ortalama skoru), NumPy | Sayılardan puanı hesaplar |
+| Karar | G3-W3 (PyTorch, beş küçük sinir ağının ortalama skoru), NumPy | Sayılardan puanı hesaplar |
 | Test | pytest, GitHub Actions, pip-audit | Kodun bozulup bozulmadığını ve paketlerde açık olup olmadığını denetler |
 
 Veritabanı ve bulut hizmeti yok; site internet olmadan çalışır. Fotoğraf yalnız bellekte işlenir, diske yazılmaz.

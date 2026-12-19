@@ -2,7 +2,9 @@
 
 [Proje](../README.md) · [Deney rehberi](experiments.md) · [Kurulum](setup.md) · [Testler](testing.md)
 
-**Sürüm** — 11 Aralık 2026'da dondurulan G3-W2, 12 Aralık'ta Realis'e alındı. Bu kart 13 Aralık 2026 tarihindeki uygulamayı ve mevcut ölçümleri anlatır.
+> Realis 19 Aralık 2026'dan beri [G3-W3](model_card_g3w3.md) kullanıyor. Bu kart önceki modeli anlatır; aşağıdaki kod bağlantıları artık G3-W3'ün değerlerini okur.
+
+**Sürüm** — 11 Aralık 2026'da dondurulan G3-W2, 12–19 Aralık arasında Realis'te kullanıldı. Bu kart 13 Aralık 2026 tarihindeki uygulamayı ve mevcut ölçümleri anlatır.
 
 ## Ne yapar?
 

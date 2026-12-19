@@ -1,0 +1,23 @@
+{
+  "model": "g3w3",
+  "images": 118,
+  "largest_score_difference": 0.0001,
+  "changed_decisions": 0,
+  "ai_counts": [
+    13,
+    9,
+    56
+  ],
+  "real_counts": [
+    38,
+    2,
+    0
+  ],
+  "original_hits": 56,
+  "with_record": 78,
+  "real_final_counts": [
+    38,
+    2,
+    0
+  ]
+}

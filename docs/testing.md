@@ -1,4 +1,4 @@
-# G3-W2 ve Realis testleri
+# G3-W3 ve Realis testleri
 
 Komutları depo kökünde çalıştırın. Testler eğitilmiş modeli değiştirmez. Küçük eğitim ve dosya yazma denemeleri geçici dizinlerde yapılır.
 
@@ -14,13 +14,13 @@ GitHub Actions hafif testleri ve site testlerini ayrı çalıştırır. PyTorch,
 
 ## Gerçek modelle API denetimi
 
-Aşağıdaki komut yalnızca başlattığı Python sürecinde gerçek model testini etkinleştirir. Üç GenImage örneği, G3-W2 ve sabitlenmiş DINOv3 revizyonu gerekir. Flask test istemcisi kullanılır, sunucu portu açılmaz. S2 görüntüleri kullanılmaz.
+Aşağıdaki komut yalnızca başlattığı Python sürecinde gerçek model testini etkinleştirir. Üç GenImage örneği, G3-W3 ve sabitlenmiş DINOv3 revizyonu gerekir. Flask test istemcisi kullanılır, sunucu portu açılmaz. S2 görüntüleri kullanılmaz.
 
 ```powershell
 realis\.venv\Scripts\python.exe -B -c "import os, pytest; os.environ['REALIS_INTEGRATION']='1'; raise SystemExit(pytest.main(['-q','-rs','tests','realis']))"
 ```
 
-CPU referansı 1C sürümündeki ham puanlara dayanır. Balon 18,926199 (yapay zekâ), Göl kenarı −8,726152 (gerçek), Mercan 0,130192 (kararsız). Kabul edilen mutlak fark 0,01 puandır. Donanım veya kütüphane değişirse farkın kaynağını araştırın. Bu üç görüntü uygulama davranışını sınar, başarı oranını ölçmez.
+CPU referansı site ortamındaki (Pillow 13.0.0) ham puanlara dayanır. Balon 20,0857 (yapay zekâ), Göl kenarı −10,5161 (gerçek), Mercan 0,5383 (kararsız). Kabul edilen mutlak fark 0,01 puandır. Donanım veya kütüphane değişirse farkın kaynağını araştırın. Bu üç görüntü uygulama davranışını sınar, başarı oranını ölçmez.
 
 ## Kapsam
 

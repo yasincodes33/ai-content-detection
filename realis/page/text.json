@@ -56,13 +56,13 @@
     ],
     [
      "İnternetteki gerçek fotoğraflar",
-     "Model 100 fotoğraftan 14’ünü yapay zekâ sandı.",
-     14
+     "Model 100 fotoğraftan 11’ini yapay zekâ sandı.",
+     11
     ],
     [
      "İnternetteki yapay zekâ görüntüleri",
-     "Model 100 görüntüden 28’ini gerçek sandı. En yeni araçların doğrudan çıktılarında bu sayı 18.",
-     28
+     "Model 100 görüntüden 26’sını gerçek sandı. En yeni araçların doğrudan çıktılarında bu sayı 10.",
+     26
     ]
    ],
    "Bütün ölçümleri gör"
@@ -75,7 +75,7 @@
      "görüntülük veri havuzu"
     ],
     [
-     "276 bin",
+     "298 bin",
      "görüntüyle eğitim"
     ],
     [
@@ -83,7 +83,7 @@
      "yapay zekâ modeli tanıtıldı"
     ],
     [
-     "9",
+     "10",
      "sınav grubunda ölçüm"
     ]
    ]
@@ -133,14 +133,14 @@
     ],
     [
      "Şerit renk alır",
-     "Sonuç üç renkten biriyle gösterilir: Mavi gerçek, gri kararsız, turuncu yapay zekâ. Yanında modelin benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
+     "Sonuç üç renkten biriyle gösterilir: Mavi gerçek, gri kararsız, turuncu yapay zekâ. Karar modelden geldiyse yanında modelin benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
     ]
    ],
    [
     "Puan"
    ],
    "Neden ısı haritası yok?",
-   "İlk doğrusal modelin haritası dört kontrolden yalnız birini geçti. Güncel modelde de 200 fotoğrafta bir bölge değiştirip haritanın o yeri bulmasını sınadık.",
+   "İlk doğrusal modelin haritası dört kontrolden yalnız birini geçti. Önceki modelde de 200 fotoğrafta bir bölge değiştirip haritanın o yeri bulmasını sınadık.",
    "Haritanın yer bulma başarısı hedefin altında kaldı. Realis bu nedenle incelediği alanı ve modelin ölçülen hata oranlarını gösterir."
   ],
   "accuracy": [
@@ -161,6 +161,7 @@
    ],
    [
     "Modelin tanıdığı araçlardan",
+    "Güncel araçlar (18 model, yeni istemlerle)",
     "Stable Diffusion 2.1, XL ve 3",
     "DALL·E 3",
     "Midjourney v6",
@@ -170,7 +171,7 @@
    ],
    "fotoğraf",
    "görüntü",
-   "Yüzdeler yuvarlanmıştır. Bu tablolar 12 Aralık sınavına aittir. Bazı dış veri kaynakları geliştirmede daha önce incelenmiştir."
+   "Yüzdeler yuvarlanmıştır. Bu tablolar 19 Aralık sınavına aittir. Bazı dış veri kaynakları geliştirmede daha önce incelenmiştir."
   ],
   "faq": [
    "Sık sorulan sorular",
@@ -178,7 +179,7 @@
    [
     [
      "Sonuç kesin mi?",
-     "Hayır. Model bir tahmin yapar ve yanılabilir. Bu yüzden her sonucun altında benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
+     "Hayır. Model bir tahmin yapar ve yanılabilir. Bu yüzden modelin verdiği her kararın altında benzer fotoğraflarda ne sıklıkla yanıldığı yazar."
     ],
     [
      "Yüklenen fotoğraf nereye gidiyor?",
@@ -190,7 +191,7 @@
     ],
     [
      "Gerçek bir fotoğrafa neden “yapay zekâ” diyebiliyor?",
-     "Model bir tahmin yapar ve yanılabilir. İnternette dolaşan fotoğraflarda daha sık yanılıyor: 100 fotoğraftan yaklaşık 14’ünü yapay zekâ sandı. Doğrudan fotoğraf makinesinden ya da telefondan gelen fotoğraflarda bu sayı 3."
+     "Model bir tahmin yapar ve yanılabilir. İnternette dolaşan fotoğraflarda daha sık yanılıyor: 100 fotoğraftan yaklaşık 11’ini yapay zekâ sandı. Doğrudan fotoğraf makinesinden ya da telefondan gelen fotoğraflarda bu sayı 3."
     ],
     [
      "Fotoğrafın yalnız bir kısmı değiştirildiyse anlar mı?",
@@ -228,7 +229,7 @@
    [
     [
      "Model ve veriler",
-     "Görüntüler DINOv3 ile incelenir. Eğitimde GenImage, OpenFake, GPTtrace ve FODB; sınamalarda GenImage, OpenFake ve FODB’nin ayrılmış bölümleri ile MS COCOAI, WildAIGC-Bench ve frontier-image-video-bench veri setleri kullanıldı."
+     "Görüntüler DINOv3 ile incelenir. Eğitimde GenImage, OpenFake, GPTtrace, FODB ve Qwen-Image-Bench; sınamalarda GenImage, OpenFake, FODB ve Qwen-Image-Bench’in ayrılmış bölümleri ile MS COCOAI, WildAIGC-Bench ve frontier-image-video-bench veri setleri kullanıldı."
     ],
     [
      "Kullanım koşulları",
@@ -338,16 +339,16 @@
   "heroHint": "JPG, PNG, WebP ve HEIC desteklenir.",
   "resultNote": "Bu sonuç bir tahmindir. Görüntünün kaynağını doğrulamak için başka bilgilerden de yararlanın.",
   "s2Title": "Yeni görüntülerde model nasıl çalıştı?",
-  "s2Intro": "14 Aralık 2026 sınavında model daha önce eğitimde kullanılmamış 40 gerçek fotoğraf ve 78 Seedream üretimi üzerinde ölçüldü. Ana ölçümde dosyadaki etiketler kullanılmadı.",
+  "s2Intro": "Model 19 Aralık 2026’da, eğitimde kullanılmayan 40 gerçek fotoğraf ve 78 Seedream üretimi üzerinde ölçüldü. Aynı görüntüler 14 Aralık’ta önceki modelle de sınanmıştı. Ana ölçümde dosyadaki etiketler kullanılmadı.",
   "metricTitles": [
    "Yapay zekâ yakalama",
    "Yanlış alarm",
    "Ayırt etme puanı (AUC)"
   ],
   "metricNotes": [
-   "78 yapay zekâ görüntüsünden 49’u yakalandı.",
-   "40 gerçek fotoğraftan 2’si yanlışlıkla yapay zekâ sayıldı.",
-   "Bir gerçek ve bir yapay zekâ görüntüsü seçtiğimizi düşünün. Model yaklaşık 100 karşılaştırmanın 94’ünde yapay zekâ görüntüsüne daha yüksek puan verdi. Kesin kararları ölçen bir oran değildir."
+   "78 yapay zekâ görüntüsünden 56’sı yakalandı.",
+   "40 gerçek fotoğrafın hiçbiri yapay zekâ sayılmadı; 2’sinde model kararsız kaldı.",
+   "Bir gerçek ve bir yapay zekâ görüntüsü seçtiğimizi düşünün. Model yaklaşık 100 karşılaştırmanın 96’sında yapay zekâ görüntüsüne daha yüksek puan verdi. Kesin kararları ölçen bir oran değildir."
   ],
   "s2Rows": [
    "78 yapay zekâ görüntüsü",
@@ -419,13 +420,13 @@
     ],
     [
      "Real photos found online",
-     "The model mistook 14 in 100 photos for AI.",
-     14
+     "The model mistook 11 in 100 photos for AI.",
+     11
     ],
     [
      "AI images found online",
-     "The model mistook 28 in 100 images for real. For images straight from the newest AI tools, it mistook 18.",
-     28
+     "The model mistook 26 in 100 images for real. For images straight from the newest AI tools, it mistook 10.",
+     26
     ]
    ],
    "See all measurements"
@@ -438,7 +439,7 @@
      "images in the data pool"
     ],
     [
-     "276,000",
+     "298,000",
      "images used for training"
     ],
     [
@@ -446,7 +447,7 @@
      "AI models learned"
     ],
     [
-     "9",
+     "10",
      "evaluation groups"
     ]
    ]
@@ -496,14 +497,14 @@
     ],
     [
      "The strip takes a colour",
-     "The result is one of three colours: blue for real, grey for undecided, orange for AI. Next to it, you see how often the model is wrong on similar photos."
+     "The result is one of three colours: blue for real, grey for undecided, orange for AI. When the decision comes from the model, you also see how often it is wrong on similar photos."
     ]
    ],
    [
     "Score"
    ],
    "Why is there no heat map?",
-   "The original linear model’s map passed only one of four checks. We also changed a region in 200 photos to see whether the current model’s map could find it.",
+   "The original linear model’s map passed only one of four checks. We also changed a region in 200 photos to see whether the previous model’s map could find it.",
    "The map fell short of the localization target. Realis shows the area examined and the measured model error rates."
   ],
   "accuracy": [
@@ -524,6 +525,7 @@
    ],
    [
     "From tools the model knows",
+    "Current tools (18 models, new prompts)",
     "Stable Diffusion 2.1, XL and 3",
     "DALL·E 3",
     "Midjourney v6",
@@ -533,7 +535,7 @@
    ],
    "photos",
    "images",
-   "Percentages are rounded. These charts are from the 12 December evaluation. Some external sources had been examined earlier during development."
+   "Percentages are rounded. These charts are from the 19 December evaluation. Some external sources had been examined earlier during development."
   ],
   "faq": [
    "Frequently asked questions",
@@ -541,7 +543,7 @@
    [
     [
      "Is the result certain?",
-     "No. The model makes an estimate and can be wrong. That is why every result shows how often it is wrong on similar photos."
+     "No. The model makes an estimate and can be wrong. That is why every decision made by the model shows how often it is wrong on similar photos."
     ],
     [
      "Where does my photo go?",
@@ -553,7 +555,7 @@
     ],
     [
      "Why might it call a real photo AI?",
-     "The model makes an estimate and can be wrong. It is wrong more often with photos found online: It mistook about 14 in 100 for AI. For photos straight from a camera or phone, it mistook 3."
+     "The model makes an estimate and can be wrong. It is wrong more often with photos found online: It mistook about 11 in 100 for AI. For photos straight from a camera or phone, it mistook 3."
     ],
     [
      "Can it tell if only part of a photo was changed?",
@@ -591,7 +593,7 @@
    [
     [
      "Model and data",
-     "Images are examined with DINOv3. The model was trained on GenImage, OpenFake, GPTtrace and FODB, and tested on held-out parts of GenImage, OpenFake and FODB as well as on MS COCOAI, WildAIGC-Bench and frontier-image-video-bench."
+     "Images are examined with DINOv3. The model was trained on GenImage, OpenFake, GPTtrace, FODB and Qwen-Image-Bench, and tested on held-out parts of GenImage, OpenFake, FODB and Qwen-Image-Bench as well as on MS COCOAI, WildAIGC-Bench and frontier-image-video-bench."
     ],
     [
      "Terms of use",
@@ -701,16 +703,16 @@
   "heroHint": "JPG, PNG, WebP and HEIC supported.",
   "resultNote": "This result is an estimate. Use other information to help verify the origin of the image.",
   "s2Title": "How did the model perform on new images?",
-  "s2Intro": "On 14 December 2026, the model was tested on 40 real photos and 78 Seedream images that were not used for training. File labels were excluded from the main evaluation.",
+  "s2Intro": "On 19 December 2026, the model was tested on 40 real photos and 78 Seedream images that were not used for training. The previous model had been tested on the same images on 14 December. File labels were excluded from the main evaluation.",
   "metricTitles": [
    "AI detection",
    "False alarms",
    "Ranking score (AUC)"
   ],
   "metricNotes": [
-   "49 of 78 AI images were detected.",
-   "2 of 40 real photos were mistaken for AI.",
-   "Imagine choosing one real and one AI image. The model scored the AI image higher in about 94 out of 100 comparisons. This differs from the share of correct decisions."
+   "56 of 78 AI images were detected.",
+   "None of the 40 real photos were mistaken for AI; the model was undecided on 2.",
+   "Imagine choosing one real and one AI image. The model scored the AI image higher in about 96 out of 100 comparisons. This differs from the share of correct decisions."
   ],
   "s2Rows": [
    "78 AI images",

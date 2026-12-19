@@ -32,12 +32,12 @@ def check_assets():
     from src.model_assets import DINO_FILES, DINO_REPO, DINO_REVISION
 
     paths = load_config()["paths"]
-    folder = paths["results"] / "g3w"
-    zones = json.loads((folder / "zones_g3w2.json").read_text(encoding="utf-8"))
-    if zones["model"] != "params_g3w2.npz" or not zones["lower"] < zones["upper"]:
-        raise ValueError("G3-W2 adı veya eşikleri geçersiz.")
-    verify(folder / "params_g3w2.npz", zones["sha256"])
-    print("G3-W2 ağırlıkları eşik dosyasıyla eşleşti.")
+    folder = paths["results"] / "g3w3" / "w3i"
+    zones = json.loads((folder / "zones_g3w3.json").read_text(encoding="utf-8"))
+    if zones["model"] != "params_g3w3.npz" or not zones["lower"] < zones["upper"]:
+        raise ValueError("G3-W3 adı veya eşikleri geçersiz.")
+    verify(folder / "params_g3w3.npz", zones["sha256"])
+    print("G3-W3 ağırlıkları eşik dosyasıyla eşleşti.")
     snap = model_cache() / ("models--" + DINO_REPO.replace("/", "--")) / "snapshots" / DINO_REVISION
     for name, digest in DINO_FILES.items():
         verify(snap / name, digest)
@@ -52,7 +52,7 @@ def smoke_test():
     from src.app.analyze import Analyzer
 
     card = Analyzer("cpu")(Image.new("RGB", (320, 256), "gray"))["card"]
-    if card["model"] != "g3w2" or card["decision"] not in ("real", "unsure", "ai"):
+    if card["model"] != "g3w3" or card["decision"] not in ("real", "unsure", "ai"):
         raise ValueError("Beklenmeyen kart çıktısı.")
     print("CPU üzerinde örnek kart üretildi.")
 
