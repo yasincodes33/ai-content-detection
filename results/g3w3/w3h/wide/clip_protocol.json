@@ -1,0 +1,13 @@
+{
+  "model": "clip",
+  "rows": 38127,
+  "new_views": 48079,
+  "reused_rows": 9248,
+  "revision": null,
+  "features": [
+    "L18_cls"
+  ],
+  "seconds": 1478.359000000004,
+  "roster_sha256": "4005bbb36b35325947823baf07b8ee4f150f53307460fb3090dfd6d456843ff7",
+  "feature_sha256": "bc7eb516c233397314d953170753819ccbf302af3f4572050e5956545090013a"
+}

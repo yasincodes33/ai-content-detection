@@ -1,0 +1,28 @@
+{
+  "train": "8000 GenImage,4000 local OpenFake/FODB,7200 shared M2+D1+A2 Qwen; two views each",
+  "val": "8000 old GenImage + 7200 Qwen select/cal + 2497 Reddit + 1230 OpenFake/FODB",
+  "weight": {
+    "genimage": 0.325,
+    "extra": 0.325,
+    "qwen": 0.35
+  },
+  "models": [
+    "DINO3AVG+MLP",
+    "DINO3AVG+LR",
+    "CLIP18CLS+MLP",
+    "CLIP18CLS+LR"
+  ],
+  "logistic_C": "original G3 C from g2_g3_diffs.json",
+  "MLP": {
+    "epochs": 8,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch": 256
+  },
+  "selection": "highest common select macro recall among guards against G3W2: old_genimage AUC loss <=.003, old_M loss <=.01, select FPR <=.075; fallback provisional if none",
+  "bootstrap": "500 paired calibration/select prompt clusters",
+  "test_opened": false
+}

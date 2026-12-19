@@ -1,0 +1,7 @@
+{
+  "winner": "clip_MLP",
+  "guard_passed": false,
+  "C": 0.023713737056616554,
+  "rule": "max macro recall among GenImage/old M/FPR guard passes, provisional when none",
+  "test_opened": false
+}

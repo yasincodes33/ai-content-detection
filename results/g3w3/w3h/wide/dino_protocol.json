@@ -1,0 +1,15 @@
+{
+  "model": "dino",
+  "rows": 38127,
+  "new_views": 0,
+  "reused_rows": 38127,
+  "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "features": [
+    "L18_avg",
+    "L23_avg",
+    "L24_avg"
+  ],
+  "seconds": 52.85899999999674,
+  "roster_sha256": "4005bbb36b35325947823baf07b8ee4f150f53307460fb3090dfd6d456843ff7",
+  "feature_sha256": "cee29709e72e17ac7b079c23d0333b2aee6faf496fab98d5fa9071c34acc7bd3"
+}

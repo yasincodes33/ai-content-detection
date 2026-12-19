@@ -1,0 +1,10 @@
+{
+  "raw_path_cross_split": 0,
+  "key_cross_split": 0,
+  "qwen_prompt_cross_split": 0,
+  "train_rows": 19200,
+  "all_rows": 38127,
+  "test_opened": false,
+  "source_roster_sha256": "4005bbb36b35325947823baf07b8ee4f150f53307460fb3090dfd6d456843ff7",
+  "g3w2_sha256": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a"
+}
