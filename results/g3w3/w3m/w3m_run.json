@@ -1,0 +1,35 @@
+{
+ "protocol_sha256": "422e6820a82c1da51df6facb4410a906fbd6dff941d700a11d336152e8d2580a",
+ "started": "2026-12-19T15:34:22",
+ "largest_gap_to_previous_g3w2": 2.544250492064748e-06,
+ "reading": {
+  "g3w2": {
+   "rules": {
+    "1_informative": true,
+    "2_tone_not_decisive": true,
+    "3_layout_over_colour": true,
+    "4_operation_harmless": true
+   },
+   "expectations_met": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  },
+  "g3w3": {
+   "rules": {
+    "1_informative": true,
+    "2_tone_not_decisive": true,
+    "3_layout_over_colour": true,
+    "4_operation_harmless": true
+   },
+   "expectations_met": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  }
+ }
+}

@@ -1,0 +1,309 @@
+generator,stem,pool_path,width,height,prompt,pilot
+adm,ILSVRC2012_val_00004690,ADM_jpeg96/val/nature/ILSVRC2012_val_00004690.jpg,1560,1560,a photo of a bolete,True
+biggan,ILSVRC2012_val_00013264,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013264.jpg,534,800,a photo of a macaque,True
+glide,ILSVRC2012_val_00023346,Glide_jpeg96/val/nature/ILSVRC2012_val_00023346.jpg,837,1034,a photo of a Sussex spaniel,True
+midjourney,ILSVRC2012_val_00032035,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032035.jpg,800,524,a photo of a otter,True
+sd14,ILSVRC2012_val_00015134,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00015134.jpg,650,533,a photo of a mosquito net,True
+sd15,ILSVRC2012_val_00030321,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030321.jpg,690,526,a photo of a electric ray,True
+vqdm,ILSVRC2012_val_00016550,VQDM_jpeg96/val/nature/ILSVRC2012_val_00016550.jpg,1144,856,a photo of a mud turtle,True
+wukong,ILSVRC2012_val_00010591,wukong_jpeg96/val/nature/ILSVRC2012_val_00010591.jpg,1022,767,a photo of a cauliflower,True
+adm,ILSVRC2012_val_00044153,ADM_jpeg96/val/nature/ILSVRC2012_val_00044153.jpg,800,684,a photo of a leafhopper,False
+biggan,ILSVRC2012_val_00043852,BigGan_jpeg96/val/nature/ILSVRC2012_val_00043852.jpg,586,768,a photo of a gasmask,False
+glide,ILSVRC2012_val_00039978,Glide_jpeg96/val/nature/ILSVRC2012_val_00039978.jpg,800,600,a photo of a barracouta,False
+midjourney,ILSVRC2012_val_00047883,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00047883.jpg,600,800,a photo of a whiskey jug,False
+sd14,ILSVRC2012_val_00000725,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00000725.jpg,1463,881,a photo of a Dandie Dinmont,False
+sd15,ILSVRC2012_val_00038889,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00038889.jpg,1200,900,a photo of a badger,False
+vqdm,ILSVRC2012_val_00045228,VQDM_jpeg96/val/nature/ILSVRC2012_val_00045228.jpg,800,605,a photo of a stinkhorn,False
+wukong,ILSVRC2012_val_00041293,wukong_jpeg96/val/nature/ILSVRC2012_val_00041293.jpg,640,542,a photo of a hognose snake,False
+adm,ILSVRC2012_val_00039421,ADM_jpeg96/val/nature/ILSVRC2012_val_00039421.jpg,768,576,a photo of a polecat,False
+biggan,ILSVRC2012_val_00030244,BigGan_jpeg96/val/nature/ILSVRC2012_val_00030244.jpg,1600,1200,a photo of a waffle iron,False
+glide,ILSVRC2012_val_00037749,Glide_jpeg96/val/nature/ILSVRC2012_val_00037749.jpg,1024,768,a photo of a thresher,False
+midjourney,ILSVRC2012_val_00023718,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00023718.jpg,1440,900,a photo of a convertible,False
+sd14,ILSVRC2012_val_00001804,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00001804.jpg,780,800,a photo of a safe,False
+sd15,ILSVRC2012_val_00033403,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00033403.jpg,800,600,a photo of a hare,False
+vqdm,ILSVRC2012_val_00025974,VQDM_jpeg96/val/nature/ILSVRC2012_val_00025974.jpg,800,600,a photo of a leafhopper,False
+wukong,ILSVRC2012_val_00024926,wukong_jpeg96/val/nature/ILSVRC2012_val_00024926.jpg,667,543,a photo of a macaque,False
+adm,ILSVRC2012_val_00044581,ADM_jpeg96/val/nature/ILSVRC2012_val_00044581.jpg,1024,768,a photo of a sea cucumber,False
+biggan,ILSVRC2012_val_00013023,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013023.jpg,600,800,a photo of a joystick,False
+glide,ILSVRC2012_val_00020167,Glide_jpeg96/val/nature/ILSVRC2012_val_00020167.jpg,930,653,a photo of a butcher shop,False
+midjourney,ILSVRC2012_val_00017460,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00017460.jpg,1024,825,a photo of a magnetic compass,False
+sd14,ILSVRC2012_val_00045192,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00045192.jpg,1000,569,a photo of a conch,False
+sd15,ILSVRC2012_val_00018740,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00018740.jpg,1600,1200,a photo of a fur coat,False
+vqdm,ILSVRC2012_val_00041612,VQDM_jpeg96/val/nature/ILSVRC2012_val_00041612.jpg,799,793,a photo of a barn spider,False
+wukong,ILSVRC2012_val_00006572,wukong_jpeg96/val/nature/ILSVRC2012_val_00006572.jpg,515,621,a photo of a mosquito net,False
+adm,ILSVRC2012_val_00036665,ADM_jpeg96/val/nature/ILSVRC2012_val_00036665.jpg,792,641,a photo of a chain mail,False
+biggan,ILSVRC2012_val_00042852,BigGan_jpeg96/val/nature/ILSVRC2012_val_00042852.jpg,615,820,a photo of a swab,False
+glide,ILSVRC2012_val_00017833,Glide_jpeg96/val/nature/ILSVRC2012_val_00017833.jpg,671,602,a photo of a cellular telephone,False
+midjourney,ILSVRC2012_val_00010766,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00010766.jpg,700,559,a photo of a volleyball,False
+sd14,ILSVRC2012_val_00004897,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00004897.jpg,1393,1083,a photo of a mud turtle,False
+sd15,ILSVRC2012_val_00020331,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020331.jpg,1280,1024,a photo of a fly,False
+vqdm,ILSVRC2012_val_00029765,VQDM_jpeg96/val/nature/ILSVRC2012_val_00029765.jpg,1024,768,a photo of a safe,False
+wukong,ILSVRC2012_val_00019807,wukong_jpeg96/val/nature/ILSVRC2012_val_00019807.jpg,691,916,a photo of a squirrel monkey,False
+adm,ILSVRC2012_val_00002129,ADM_jpeg96/val/nature/ILSVRC2012_val_00002129.jpg,1280,1024,a photo of a drumstick,False
+biggan,ILSVRC2012_val_00041103,BigGan_jpeg96/val/nature/ILSVRC2012_val_00041103.jpg,700,525,a photo of a chiton,False
+glide,ILSVRC2012_val_00019862,Glide_jpeg96/val/nature/ILSVRC2012_val_00019862.jpg,1600,1200,a photo of a American black bear,False
+midjourney,ILSVRC2012_val_00025247,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00025247.jpg,512,768,a photo of a bookcase,False
+sd14,ILSVRC2012_val_00049250,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00049250.jpg,1408,1056,a photo of a English setter,False
+sd15,ILSVRC2012_val_00017100,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00017100.jpg,704,528,a photo of a lycaenid,False
+vqdm,ILSVRC2012_val_00035204,VQDM_jpeg96/val/nature/ILSVRC2012_val_00035204.jpg,800,600,a photo of a baboon,False
+wukong,ILSVRC2012_val_00001872,wukong_jpeg96/val/nature/ILSVRC2012_val_00001872.jpg,709,600,a photo of a EntleBucher,False
+adm,ILSVRC2012_val_00018311,ADM_jpeg96/val/nature/ILSVRC2012_val_00018311.jpg,900,666,a photo of a timber wolf,False
+biggan,ILSVRC2012_val_00024524,BigGan_jpeg96/val/nature/ILSVRC2012_val_00024524.jpg,800,961,a photo of a electric fan,False
+glide,ILSVRC2012_val_00037826,Glide_jpeg96/val/nature/ILSVRC2012_val_00037826.jpg,960,720,a photo of a English foxhound,False
+midjourney,ILSVRC2012_val_00029588,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00029588.jpg,1188,1154,a photo of a space bar,False
+sd14,ILSVRC2012_val_00021481,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00021481.jpg,800,533,a photo of a scale,False
+sd15,ILSVRC2012_val_00030898,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030898.jpg,516,550,a photo of a entertainment center,False
+vqdm,ILSVRC2012_val_00042220,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042220.jpg,1280,720,a photo of a komondor,False
+wukong,ILSVRC2012_val_00036754,wukong_jpeg96/val/nature/ILSVRC2012_val_00036754.jpg,800,600,a photo of a handkerchief,False
+adm,ILSVRC2012_val_00022494,ADM_jpeg96/val/nature/ILSVRC2012_val_00022494.jpg,1095,675,a photo of a entertainment center,False
+biggan,ILSVRC2012_val_00015995,BigGan_jpeg96/val/nature/ILSVRC2012_val_00015995.jpg,800,800,a photo of a solar dish,False
+glide,ILSVRC2012_val_00007421,Glide_jpeg96/val/nature/ILSVRC2012_val_00007421.jpg,650,650,a photo of a web site,False
+midjourney,ILSVRC2012_val_00018369,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00018369.jpg,1200,799,a photo of a brown bear,False
+sd14,ILSVRC2012_val_00040723,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00040723.jpg,619,800,a photo of a macaque,False
+sd15,ILSVRC2012_val_00029267,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00029267.jpg,569,823,a photo of a tiger,False
+vqdm,ILSVRC2012_val_00042180,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042180.jpg,560,560,a photo of a ground beetle,False
+wukong,ILSVRC2012_val_00022300,wukong_jpeg96/val/nature/ILSVRC2012_val_00022300.jpg,1293,798,a photo of a mouse,False
+adm,ILSVRC2012_val_00009881,ADM_jpeg96/val/nature/ILSVRC2012_val_00009881.jpg,1280,960,a photo of a polecat,False
+biggan,ILSVRC2012_val_00023123,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023123.jpg,600,600,a photo of a gasmask,False
+glide,ILSVRC2012_val_00035849,Glide_jpeg96/val/nature/ILSVRC2012_val_00035849.jpg,800,600,a photo of a langur,False
+midjourney,ILSVRC2012_val_00041538,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00041538.jpg,800,530,a photo of a hare,False
+sd14,ILSVRC2012_val_00015449,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00015449.jpg,866,588,a photo of a photocopier,False
+sd15,ILSVRC2012_val_00037080,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00037080.jpg,623,768,a photo of a red fox,False
+vqdm,ILSVRC2012_val_00021071,VQDM_jpeg96/val/nature/ILSVRC2012_val_00021071.jpg,800,534,a photo of a lesser panda,False
+wukong,ILSVRC2012_val_00013524,wukong_jpeg96/val/nature/ILSVRC2012_val_00013524.jpg,644,1008,a photo of a Brabancon griffon,False
+adm,ILSVRC2012_val_00004391,ADM_jpeg96/val/nature/ILSVRC2012_val_00004391.jpg,900,601,a photo of a binder,False
+biggan,ILSVRC2012_val_00024967,BigGan_jpeg96/val/nature/ILSVRC2012_val_00024967.jpg,800,537,a photo of a Brabancon griffon,False
+glide,ILSVRC2012_val_00000942,Glide_jpeg96/val/nature/ILSVRC2012_val_00000942.jpg,656,613,a photo of a electric fan,False
+midjourney,ILSVRC2012_val_00009125,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00009125.jpg,1600,1200,a photo of a tiger cat,False
+sd14,ILSVRC2012_val_00025335,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025335.jpg,600,598,a photo of a wolf spider,False
+sd15,ILSVRC2012_val_00043015,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00043015.jpg,800,600,a photo of a polecat,False
+vqdm,ILSVRC2012_val_00025884,VQDM_jpeg96/val/nature/ILSVRC2012_val_00025884.jpg,1280,1024,a photo of a Brabancon griffon,False
+wukong,ILSVRC2012_val_00041385,wukong_jpeg96/val/nature/ILSVRC2012_val_00041385.jpg,1600,1200,a photo of a black widow,False
+adm,ILSVRC2012_val_00034099,ADM_jpeg96/val/nature/ILSVRC2012_val_00034099.jpg,675,873,a photo of a hen-of-the-woods,False
+biggan,ILSVRC2012_val_00021857,BigGan_jpeg96/val/nature/ILSVRC2012_val_00021857.jpg,1296,776,a photo of a sea urchin,False
+glide,ILSVRC2012_val_00035755,Glide_jpeg96/val/nature/ILSVRC2012_val_00035755.jpg,900,1154,a photo of a sandal,False
+midjourney,ILSVRC2012_val_00036605,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00036605.jpg,752,800,a photo of a binder,False
+sd14,ILSVRC2012_val_00025720,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025720.jpg,799,566,a photo of a malinois,False
+sd15,ILSVRC2012_val_00030934,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030934.jpg,1024,768,a photo of a grey fox,False
+vqdm,ILSVRC2012_val_00036693,VQDM_jpeg96/val/nature/ILSVRC2012_val_00036693.jpg,1000,750,a photo of a fly,False
+wukong,ILSVRC2012_val_00043439,wukong_jpeg96/val/nature/ILSVRC2012_val_00043439.jpg,909,682,a photo of a handkerchief,False
+adm,ILSVRC2012_val_00031711,ADM_jpeg96/val/nature/ILSVRC2012_val_00031711.jpg,1150,786,a photo of a crutch,False
+biggan,ILSVRC2012_val_00028501,BigGan_jpeg96/val/nature/ILSVRC2012_val_00028501.jpg,852,1200,a photo of a cellular telephone,False
+glide,ILSVRC2012_val_00018525,Glide_jpeg96/val/nature/ILSVRC2012_val_00018525.jpg,550,712,a photo of a espresso maker,False
+midjourney,ILSVRC2012_val_00033240,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00033240.jpg,1158,1061,a photo of a bassinet,False
+sd14,ILSVRC2012_val_00048616,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048616.jpg,1280,960,a photo of a fountain pen,False
+sd15,ILSVRC2012_val_00029183,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00029183.jpg,753,570,a photo of a paintbrush,False
+vqdm,ILSVRC2012_val_00035547,VQDM_jpeg96/val/nature/ILSVRC2012_val_00035547.jpg,768,857,a photo of a hamper,False
+wukong,ILSVRC2012_val_00019616,wukong_jpeg96/val/nature/ILSVRC2012_val_00019616.jpg,640,586,a photo of a knee pad,False
+adm,ILSVRC2012_val_00033351,ADM_jpeg96/val/nature/ILSVRC2012_val_00033351.jpg,600,821,a photo of a hourglass,False
+biggan,ILSVRC2012_val_00034094,BigGan_jpeg96/val/nature/ILSVRC2012_val_00034094.jpg,1600,1175,a photo of a apron,False
+glide,ILSVRC2012_val_00032483,Glide_jpeg96/val/nature/ILSVRC2012_val_00032483.jpg,800,571,a photo of a barracouta,False
+midjourney,ILSVRC2012_val_00032752,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00032752.jpg,1024,768,a photo of a mashed potato,False
+sd14,ILSVRC2012_val_00005856,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00005856.jpg,800,533,a photo of a rock beauty,False
+sd15,ILSVRC2012_val_00046891,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00046891.jpg,800,853,a photo of a goblet,False
+vqdm,ILSVRC2012_val_00011868,VQDM_jpeg96/val/nature/ILSVRC2012_val_00011868.jpg,622,653,a photo of a crash helmet,False
+wukong,ILSVRC2012_val_00031355,wukong_jpeg96/val/nature/ILSVRC2012_val_00031355.jpg,800,542,a photo of a Brabancon griffon,False
+adm,ILSVRC2012_val_00016036,ADM_jpeg96/val/nature/ILSVRC2012_val_00016036.jpg,941,836,a photo of a chain mail,False
+biggan,ILSVRC2012_val_00028612,BigGan_jpeg96/val/nature/ILSVRC2012_val_00028612.jpg,800,793,a photo of a upright,False
+glide,ILSVRC2012_val_00009690,Glide_jpeg96/val/nature/ILSVRC2012_val_00009690.jpg,1600,1200,a photo of a maraca,False
+midjourney,ILSVRC2012_val_00001041,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001041.jpg,700,656,a photo of a carpenter's kit,False
+sd14,ILSVRC2012_val_00028148,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00028148.jpg,707,1024,a photo of a half track,False
+sd15,ILSVRC2012_val_00002552,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00002552.jpg,1600,1200,a photo of a bassoon,False
+vqdm,ILSVRC2012_val_00008058,VQDM_jpeg96/val/nature/ILSVRC2012_val_00008058.jpg,541,800,a photo of a bolo tie,False
+wukong,ILSVRC2012_val_00023779,wukong_jpeg96/val/nature/ILSVRC2012_val_00023779.jpg,600,557,a photo of a tabby,False
+adm,ILSVRC2012_val_00014792,ADM_jpeg96/val/nature/ILSVRC2012_val_00014792.jpg,1004,672,a photo of a gyromitra,False
+biggan,ILSVRC2012_val_00026763,BigGan_jpeg96/val/nature/ILSVRC2012_val_00026763.jpg,1000,651,a photo of a speedboat,False
+glide,ILSVRC2012_val_00037960,Glide_jpeg96/val/nature/ILSVRC2012_val_00037960.jpg,763,600,a photo of a Japanese spaniel,False
+midjourney,ILSVRC2012_val_00030724,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00030724.jpg,812,616,a photo of a hyena,False
+sd14,ILSVRC2012_val_00032130,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032130.jpg,800,532,a photo of a tiger shark,False
+sd15,ILSVRC2012_val_00026092,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00026092.jpg,538,521,a photo of a oxygen mask,False
+vqdm,ILSVRC2012_val_00002251,VQDM_jpeg96/val/nature/ILSVRC2012_val_00002251.jpg,600,712,a photo of a swab,False
+wukong,ILSVRC2012_val_00038449,wukong_jpeg96/val/nature/ILSVRC2012_val_00038449.jpg,850,638,a photo of a common newt,False
+adm,ILSVRC2012_val_00041174,ADM_jpeg96/val/nature/ILSVRC2012_val_00041174.jpg,512,768,a photo of a meerkat,False
+biggan,ILSVRC2012_val_00028057,BigGan_jpeg96/val/nature/ILSVRC2012_val_00028057.jpg,1005,900,a photo of a yellow lady's slipper,False
+glide,ILSVRC2012_val_00038573,Glide_jpeg96/val/nature/ILSVRC2012_val_00038573.jpg,1071,1600,a photo of a whiskey jug,False
+midjourney,ILSVRC2012_val_00003346,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00003346.jpg,800,600,a photo of a muzzle,False
+sd14,ILSVRC2012_val_00048489,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048489.jpg,699,1048,a photo of a knee pad,False
+sd15,ILSVRC2012_val_00001352,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00001352.jpg,800,607,a photo of a snow leopard,False
+vqdm,ILSVRC2012_val_00048715,VQDM_jpeg96/val/nature/ILSVRC2012_val_00048715.jpg,600,900,a photo of a soccer ball,False
+wukong,ILSVRC2012_val_00004661,wukong_jpeg96/val/nature/ILSVRC2012_val_00004661.jpg,800,559,a photo of a lacewing,False
+adm,ILSVRC2012_val_00030271,ADM_jpeg96/val/nature/ILSVRC2012_val_00030271.jpg,800,908,a photo of a English setter,False
+biggan,ILSVRC2012_val_00020142,BigGan_jpeg96/val/nature/ILSVRC2012_val_00020142.jpg,800,533,a photo of a bulletproof vest,False
+glide,ILSVRC2012_val_00041605,Glide_jpeg96/val/nature/ILSVRC2012_val_00041605.jpg,559,570,a photo of a miniature schnauzer,False
+midjourney,ILSVRC2012_val_00022156,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00022156.jpg,520,560,a photo of a black and gold garden spider,False
+sd14,ILSVRC2012_val_00038678,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038678.jpg,630,900,a photo of a volleyball,False
+sd15,ILSVRC2012_val_00009274,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009274.jpg,1024,944,a photo of a gong,False
+vqdm,ILSVRC2012_val_00030552,VQDM_jpeg96/val/nature/ILSVRC2012_val_00030552.jpg,778,583,a photo of a abacus,False
+wukong,ILSVRC2012_val_00016331,wukong_jpeg96/val/nature/ILSVRC2012_val_00016331.jpg,816,612,a photo of a electric ray,False
+adm,ILSVRC2012_val_00046724,ADM_jpeg96/val/nature/ILSVRC2012_val_00046724.jpg,768,572,a photo of a sea urchin,False
+biggan,ILSVRC2012_val_00045037,BigGan_jpeg96/val/nature/ILSVRC2012_val_00045037.jpg,612,815,a photo of a baboon,False
+glide,ILSVRC2012_val_00022535,Glide_jpeg96/val/nature/ILSVRC2012_val_00022535.jpg,550,587,a photo of a Siamese cat,False
+midjourney,ILSVRC2012_val_00027027,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00027027.jpg,900,600,a photo of a binder,False
+sd14,ILSVRC2012_val_00038689,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00038689.jpg,800,600,a photo of a motor scooter,False
+sd15,ILSVRC2012_val_00003118,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00003118.jpg,1024,685,a photo of a howler monkey,False
+vqdm,ILSVRC2012_val_00046953,VQDM_jpeg96/val/nature/ILSVRC2012_val_00046953.jpg,1442,828,a photo of a cassette player,False
+wukong,ILSVRC2012_val_00011721,wukong_jpeg96/val/nature/ILSVRC2012_val_00011721.jpg,520,780,a photo of a black and gold garden spider,False
+adm,ILSVRC2012_val_00001845,ADM_jpeg96/val/nature/ILSVRC2012_val_00001845.jpg,800,519,a photo of a swab,False
+biggan,ILSVRC2012_val_00031848,BigGan_jpeg96/val/nature/ILSVRC2012_val_00031848.jpg,1199,1200,a photo of a spatula,False
+glide,ILSVRC2012_val_00030727,Glide_jpeg96/val/nature/ILSVRC2012_val_00030727.jpg,600,800,a photo of a baboon,False
+midjourney,ILSVRC2012_val_00025813,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00025813.jpg,800,661,a photo of a mushroom,False
+sd14,ILSVRC2012_val_00021100,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00021100.jpg,600,600,a photo of a mortar,False
+sd15,ILSVRC2012_val_00011119,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00011119.jpg,804,588,a photo of a bucket,False
+vqdm,ILSVRC2012_val_00014291,VQDM_jpeg96/val/nature/ILSVRC2012_val_00014291.jpg,690,1000,a photo of a catamaran,False
+wukong,ILSVRC2012_val_00002179,wukong_jpeg96/val/nature/ILSVRC2012_val_00002179.jpg,800,600,a photo of a fig,False
+adm,ILSVRC2012_val_00006173,ADM_jpeg96/val/nature/ILSVRC2012_val_00006173.jpg,720,966,a photo of a whiskey jug,False
+biggan,ILSVRC2012_val_00011808,BigGan_jpeg96/val/nature/ILSVRC2012_val_00011808.jpg,768,512,a photo of a barn spider,False
+glide,ILSVRC2012_val_00022306,Glide_jpeg96/val/nature/ILSVRC2012_val_00022306.jpg,1000,667,a photo of a electric fan,False
+midjourney,ILSVRC2012_val_00036528,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00036528.jpg,886,666,a photo of a baboon,False
+sd14,ILSVRC2012_val_00041813,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00041813.jpg,1160,1226,a photo of a American black bear,False
+sd15,ILSVRC2012_val_00027564,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00027564.jpg,1024,768,a photo of a mosquito net,False
+vqdm,ILSVRC2012_val_00038425,VQDM_jpeg96/val/nature/ILSVRC2012_val_00038425.jpg,1024,768,a photo of a scabbard,False
+wukong,ILSVRC2012_val_00048934,wukong_jpeg96/val/nature/ILSVRC2012_val_00048934.jpg,800,537,a photo of a daisy,False
+adm,ILSVRC2012_val_00013695,ADM_jpeg96/val/nature/ILSVRC2012_val_00013695.jpg,800,531,a photo of a bobsled,False
+biggan,ILSVRC2012_val_00022301,BigGan_jpeg96/val/nature/ILSVRC2012_val_00022301.jpg,1024,768,a photo of a mosquito net,False
+glide,ILSVRC2012_val_00005903,Glide_jpeg96/val/nature/ILSVRC2012_val_00005903.jpg,800,600,a photo of a plane,False
+midjourney,ILSVRC2012_val_00006008,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00006008.jpg,1024,768,a photo of a safe,False
+sd14,ILSVRC2012_val_00049973,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00049973.jpg,1261,1211,a photo of a American black bear,False
+sd15,ILSVRC2012_val_00028780,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00028780.jpg,1024,683,a photo of a mortar,False
+vqdm,ILSVRC2012_val_00043030,VQDM_jpeg96/val/nature/ILSVRC2012_val_00043030.jpg,1024,768,a photo of a Sussex spaniel,False
+wukong,ILSVRC2012_val_00031845,wukong_jpeg96/val/nature/ILSVRC2012_val_00031845.jpg,1600,1200,a photo of a Sealyham terrier,False
+adm,ILSVRC2012_val_00015198,ADM_jpeg96/val/nature/ILSVRC2012_val_00015198.jpg,800,600,a photo of a convertible,False
+biggan,ILSVRC2012_val_00044188,BigGan_jpeg96/val/nature/ILSVRC2012_val_00044188.jpg,700,525,a photo of a teapot,False
+glide,ILSVRC2012_val_00004618,Glide_jpeg96/val/nature/ILSVRC2012_val_00004618.jpg,600,800,a photo of a lotion,False
+midjourney,ILSVRC2012_val_00030785,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00030785.jpg,800,600,a photo of a wardrobe,False
+sd14,ILSVRC2012_val_00043548,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00043548.jpg,800,600,a photo of a pay-phone,False
+sd15,ILSVRC2012_val_00045681,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00045681.jpg,1134,1467,a photo of a whiskey jug,False
+vqdm,ILSVRC2012_val_00006380,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006380.jpg,640,638,a photo of a thresher,False
+wukong,ILSVRC2012_val_00017156,wukong_jpeg96/val/nature/ILSVRC2012_val_00017156.jpg,1000,750,a photo of a English setter,False
+adm,ILSVRC2012_val_00047300,ADM_jpeg96/val/nature/ILSVRC2012_val_00047300.jpg,512,600,a photo of a safe,False
+biggan,ILSVRC2012_val_00023229,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023229.jpg,1600,1200,a photo of a space bar,False
+glide,ILSVRC2012_val_00022064,Glide_jpeg96/val/nature/ILSVRC2012_val_00022064.jpg,750,950,a photo of a bucket,False
+midjourney,ILSVRC2012_val_00038537,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00038537.jpg,1200,920,a photo of a walking stick,False
+sd14,ILSVRC2012_val_00048587,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048587.jpg,812,1023,a photo of a buckle,False
+sd15,ILSVRC2012_val_00008710,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00008710.jpg,709,600,a photo of a iron,False
+vqdm,ILSVRC2012_val_00017126,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017126.jpg,800,600,a photo of a otterhound,False
+wukong,ILSVRC2012_val_00000600,wukong_jpeg96/val/nature/ILSVRC2012_val_00000600.jpg,900,610,a photo of a leopard,False
+adm,ILSVRC2012_val_00031403,ADM_jpeg96/val/nature/ILSVRC2012_val_00031403.jpg,800,600,a photo of a baboon,False
+biggan,ILSVRC2012_val_00040995,BigGan_jpeg96/val/nature/ILSVRC2012_val_00040995.jpg,800,533,a photo of a black widow,False
+glide,ILSVRC2012_val_00043390,Glide_jpeg96/val/nature/ILSVRC2012_val_00043390.jpg,735,543,a photo of a laptop,False
+midjourney,ILSVRC2012_val_00014902,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00014902.jpg,1024,768,a photo of a agama,False
+sd14,ILSVRC2012_val_00008163,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00008163.jpg,600,600,a photo of a cauliflower,False
+sd15,ILSVRC2012_val_00030274,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00030274.jpg,1024,768,a photo of a oxcart,False
+vqdm,ILSVRC2012_val_00030207,VQDM_jpeg96/val/nature/ILSVRC2012_val_00030207.jpg,1016,1512,a photo of a apron,False
+wukong,ILSVRC2012_val_00015895,wukong_jpeg96/val/nature/ILSVRC2012_val_00015895.jpg,580,580,a photo of a bookcase,False
+adm,ILSVRC2012_val_00017643,ADM_jpeg96/val/nature/ILSVRC2012_val_00017643.jpg,1200,1002,a photo of a red wolf,False
+biggan,ILSVRC2012_val_00017517,BigGan_jpeg96/val/nature/ILSVRC2012_val_00017517.jpg,716,601,a photo of a badger,False
+glide,ILSVRC2012_val_00019042,Glide_jpeg96/val/nature/ILSVRC2012_val_00019042.jpg,871,805,a photo of a barn spider,False
+midjourney,ILSVRC2012_val_00001585,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001585.jpg,1067,1600,a photo of a walking stick,False
+sd14,ILSVRC2012_val_00027862,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00027862.jpg,624,800,a photo of a Brabancon griffon,False
+sd15,ILSVRC2012_val_00036790,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00036790.jpg,625,927,a photo of a daisy,False
+vqdm,ILSVRC2012_val_00022593,VQDM_jpeg96/val/nature/ILSVRC2012_val_00022593.jpg,1456,1472,a photo of a otterhound,False
+wukong,ILSVRC2012_val_00025962,wukong_jpeg96/val/nature/ILSVRC2012_val_00025962.jpg,1200,1600,a photo of a maraca,False
+adm,ILSVRC2012_val_00039483,ADM_jpeg96/val/nature/ILSVRC2012_val_00039483.jpg,878,731,a photo of a photocopier,False
+biggan,ILSVRC2012_val_00024760,BigGan_jpeg96/val/nature/ILSVRC2012_val_00024760.jpg,800,600,a photo of a Siamese cat,False
+glide,ILSVRC2012_val_00033719,Glide_jpeg96/val/nature/ILSVRC2012_val_00033719.jpg,795,596,a photo of a oxcart,False
+midjourney,ILSVRC2012_val_00010105,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00010105.jpg,800,1219,a photo of a fire screen,False
+sd14,ILSVRC2012_val_00048205,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048205.jpg,768,1024,a photo of a bucket,False
+sd15,ILSVRC2012_val_00021191,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00021191.jpg,1198,778,a photo of a English setter,False
+vqdm,ILSVRC2012_val_00041127,VQDM_jpeg96/val/nature/ILSVRC2012_val_00041127.jpg,960,720,a photo of a black widow,False
+wukong,ILSVRC2012_val_00014303,wukong_jpeg96/val/nature/ILSVRC2012_val_00014303.jpg,859,708,a photo of a mosquito net,False
+adm,ILSVRC2012_val_00046937,ADM_jpeg96/val/nature/ILSVRC2012_val_00046937.jpg,800,600,a photo of a mushroom,False
+biggan,ILSVRC2012_val_00017829,BigGan_jpeg96/val/nature/ILSVRC2012_val_00017829.jpg,1000,750,a photo of a castle,False
+glide,ILSVRC2012_val_00040371,Glide_jpeg96/val/nature/ILSVRC2012_val_00040371.jpg,1024,768,a photo of a convertible,False
+midjourney,ILSVRC2012_val_00035105,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00035105.jpg,900,675,a photo of a sandal,False
+sd14,ILSVRC2012_val_00048407,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00048407.jpg,600,539,a photo of a poncho,False
+sd15,ILSVRC2012_val_00020386,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00020386.jpg,800,600,a photo of a ice bear,False
+vqdm,ILSVRC2012_val_00040572,VQDM_jpeg96/val/nature/ILSVRC2012_val_00040572.jpg,700,525,a photo of a chow,False
+wukong,ILSVRC2012_val_00002727,wukong_jpeg96/val/nature/ILSVRC2012_val_00002727.jpg,1000,734,a photo of a walking stick,False
+adm,ILSVRC2012_val_00033593,ADM_jpeg96/val/nature/ILSVRC2012_val_00033593.jpg,800,615,a photo of a lycaenid,False
+biggan,ILSVRC2012_val_00032066,BigGan_jpeg96/val/nature/ILSVRC2012_val_00032066.jpg,900,767,a photo of a English setter,False
+glide,ILSVRC2012_val_00029942,Glide_jpeg96/val/nature/ILSVRC2012_val_00029942.jpg,778,583,a photo of a sandal,False
+midjourney,ILSVRC2012_val_00048792,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00048792.jpg,800,672,a photo of a fox squirrel,False
+sd14,ILSVRC2012_val_00016594,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00016594.jpg,800,590,a photo of a ground beetle,False
+sd15,ILSVRC2012_val_00017170,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00017170.jpg,750,563,a photo of a bucket,False
+vqdm,ILSVRC2012_val_00042759,VQDM_jpeg96/val/nature/ILSVRC2012_val_00042759.jpg,919,600,a photo of a hare,False
+wukong,ILSVRC2012_val_00037431,wukong_jpeg96/val/nature/ILSVRC2012_val_00037431.jpg,988,538,a photo of a fig,False
+adm,ILSVRC2012_val_00032684,ADM_jpeg96/val/nature/ILSVRC2012_val_00032684.jpg,529,800,a photo of a chimpanzee,False
+biggan,ILSVRC2012_val_00023598,BigGan_jpeg96/val/nature/ILSVRC2012_val_00023598.jpg,600,592,a photo of a grey fox,False
+glide,ILSVRC2012_val_00016505,Glide_jpeg96/val/nature/ILSVRC2012_val_00016505.jpg,795,597,a photo of a oxcart,False
+midjourney,ILSVRC2012_val_00029439,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00029439.jpg,567,852,a photo of a abaya,False
+sd14,ILSVRC2012_val_00026287,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026287.jpg,590,884,a photo of a gong,False
+sd15,ILSVRC2012_val_00026742,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00026742.jpg,564,1000,a photo of a balance beam,False
+vqdm,ILSVRC2012_val_00040694,VQDM_jpeg96/val/nature/ILSVRC2012_val_00040694.jpg,873,788,a photo of a golf ball,False
+wukong,ILSVRC2012_val_00048465,wukong_jpeg96/val/nature/ILSVRC2012_val_00048465.jpg,1029,683,a photo of a sandbar,False
+adm,ILSVRC2012_val_00037742,ADM_jpeg96/val/nature/ILSVRC2012_val_00037742.jpg,600,800,a photo of a photocopier,False
+biggan,ILSVRC2012_val_00032635,BigGan_jpeg96/val/nature/ILSVRC2012_val_00032635.jpg,802,1024,a photo of a scale,False
+glide,ILSVRC2012_val_00028290,Glide_jpeg96/val/nature/ILSVRC2012_val_00028290.jpg,546,799,a photo of a colobus,False
+midjourney,ILSVRC2012_val_00010344,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00010344.jpg,1200,1600,a photo of a valley,False
+sd14,ILSVRC2012_val_00013315,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00013315.jpg,1199,883,a photo of a harvester,False
+sd15,ILSVRC2012_val_00031642,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00031642.jpg,700,525,a photo of a weasel,False
+vqdm,ILSVRC2012_val_00017559,VQDM_jpeg96/val/nature/ILSVRC2012_val_00017559.jpg,1024,768,a photo of a otter,False
+wukong,ILSVRC2012_val_00022048,wukong_jpeg96/val/nature/ILSVRC2012_val_00022048.jpg,800,609,a photo of a screw,False
+adm,ILSVRC2012_val_00048086,ADM_jpeg96/val/nature/ILSVRC2012_val_00048086.jpg,1200,807,a photo of a ice bear,False
+biggan,ILSVRC2012_val_00014357,BigGan_jpeg96/val/nature/ILSVRC2012_val_00014357.jpg,750,890,a photo of a otterhound,False
+glide,ILSVRC2012_val_00018056,Glide_jpeg96/val/nature/ILSVRC2012_val_00018056.jpg,800,599,a photo of a gong,False
+midjourney,ILSVRC2012_val_00001667,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00001667.jpg,1200,900,a photo of a European fire salamander,False
+sd14,ILSVRC2012_val_00033690,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00033690.jpg,700,536,a photo of a EntleBucher,False
+sd15,ILSVRC2012_val_00009515,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00009515.jpg,600,600,a photo of a entertainment center,False
+vqdm,ILSVRC2012_val_00006550,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006550.jpg,712,1072,a photo of a abaya,False
+wukong,ILSVRC2012_val_00032263,wukong_jpeg96/val/nature/ILSVRC2012_val_00032263.jpg,896,822,a photo of a paintbrush,False
+adm,ILSVRC2012_val_00001155,ADM_jpeg96/val/nature/ILSVRC2012_val_00001155.jpg,800,600,a photo of a baboon,False
+biggan,ILSVRC2012_val_00029646,BigGan_jpeg96/val/nature/ILSVRC2012_val_00029646.jpg,813,556,a photo of a Brabancon griffon,False
+glide,ILSVRC2012_val_00011245,Glide_jpeg96/val/nature/ILSVRC2012_val_00011245.jpg,800,600,a photo of a chimpanzee,False
+midjourney,ILSVRC2012_val_00044300,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00044300.jpg,531,800,a photo of a lycaenid,False
+sd14,ILSVRC2012_val_00008076,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00008076.jpg,1600,1200,a photo of a cocktail shaker,False
+sd15,ILSVRC2012_val_00022915,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00022915.jpg,898,674,a photo of a ant,False
+vqdm,ILSVRC2012_val_00048082,VQDM_jpeg96/val/nature/ILSVRC2012_val_00048082.jpg,1002,669,a photo of a moped,False
+wukong,ILSVRC2012_val_00041298,wukong_jpeg96/val/nature/ILSVRC2012_val_00041298.jpg,1000,671,a photo of a axolotl,False
+adm,ILSVRC2012_val_00037630,ADM_jpeg96/val/nature/ILSVRC2012_val_00037630.jpg,800,600,a photo of a timber wolf,False
+biggan,ILSVRC2012_val_00013477,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013477.jpg,640,527,a photo of a harmonica,False
+glide,ILSVRC2012_val_00031558,Glide_jpeg96/val/nature/ILSVRC2012_val_00031558.jpg,960,720,a photo of a convertible,False
+midjourney,ILSVRC2012_val_00030759,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00030759.jpg,1600,1200,a photo of a space bar,False
+sd14,ILSVRC2012_val_00026935,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00026935.jpg,576,642,a photo of a wolf spider,False
+sd15,ILSVRC2012_val_00019547,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00019547.jpg,1024,768,a photo of a mud turtle,False
+vqdm,ILSVRC2012_val_00006053,VQDM_jpeg96/val/nature/ILSVRC2012_val_00006053.jpg,1280,826,a photo of a dam,False
+wukong,ILSVRC2012_val_00016702,wukong_jpeg96/val/nature/ILSVRC2012_val_00016702.jpg,1000,1444,a photo of a loudspeaker,False
+adm,ILSVRC2012_val_00016050,ADM_jpeg96/val/nature/ILSVRC2012_val_00016050.jpg,800,600,a photo of a American black bear,False
+biggan,ILSVRC2012_val_00045652,BigGan_jpeg96/val/nature/ILSVRC2012_val_00045652.jpg,625,514,a photo of a barracouta,False
+glide,ILSVRC2012_val_00009635,Glide_jpeg96/val/nature/ILSVRC2012_val_00009635.jpg,800,600,a photo of a ant,False
+midjourney,ILSVRC2012_val_00023825,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00023825.jpg,1000,664,a photo of a mongoose,False
+sd14,ILSVRC2012_val_00032687,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00032687.jpg,1280,857,a photo of a meerkat,False
+sd15,ILSVRC2012_val_00038903,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00038903.jpg,1592,1052,a photo of a leafhopper,False
+vqdm,ILSVRC2012_val_00003524,VQDM_jpeg96/val/nature/ILSVRC2012_val_00003524.jpg,565,580,a photo of a oboe,False
+wukong,ILSVRC2012_val_00009276,wukong_jpeg96/val/nature/ILSVRC2012_val_00009276.jpg,1240,930,a photo of a volleyball,False
+adm,ILSVRC2012_val_00021544,ADM_jpeg96/val/nature/ILSVRC2012_val_00021544.jpg,1000,666,a photo of a printer,False
+biggan,ILSVRC2012_val_00016648,BigGan_jpeg96/val/nature/ILSVRC2012_val_00016648.jpg,600,532,a photo of a cassette player,False
+glide,ILSVRC2012_val_00033172,Glide_jpeg96/val/nature/ILSVRC2012_val_00033172.jpg,650,650,a photo of a goblet,False
+midjourney,ILSVRC2012_val_00016429,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00016429.jpg,640,512,a photo of a analog clock,False
+sd14,ILSVRC2012_val_00025444,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00025444.jpg,1200,1600,a photo of a saltshaker,False
+sd15,ILSVRC2012_val_00002181,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00002181.jpg,880,574,a photo of a bow,False
+vqdm,ILSVRC2012_val_00023195,VQDM_jpeg96/val/nature/ILSVRC2012_val_00023195.jpg,800,600,a photo of a brass,False
+wukong,ILSVRC2012_val_00015938,wukong_jpeg96/val/nature/ILSVRC2012_val_00015938.jpg,633,768,a photo of a hamper,False
+adm,ILSVRC2012_val_00013786,ADM_jpeg96/val/nature/ILSVRC2012_val_00013786.jpg,998,698,a photo of a space bar,False
+biggan,ILSVRC2012_val_00013891,BigGan_jpeg96/val/nature/ILSVRC2012_val_00013891.jpg,1600,1200,a photo of a Dungeness crab,False
+glide,ILSVRC2012_val_00047085,Glide_jpeg96/val/nature/ILSVRC2012_val_00047085.jpg,900,600,a photo of a marmoset,False
+midjourney,ILSVRC2012_val_00034834,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00034834.jpg,1024,577,a photo of a screw,False
+sd14,ILSVRC2012_val_00029278,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00029278.jpg,700,1091,a photo of a American black bear,False
+sd15,ILSVRC2012_val_00001985,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00001985.jpg,800,600,a photo of a fiddler crab,False
+vqdm,ILSVRC2012_val_00031506,VQDM_jpeg96/val/nature/ILSVRC2012_val_00031506.jpg,650,528,a photo of a ground beetle,False
+wukong,ILSVRC2012_val_00019935,wukong_jpeg96/val/nature/ILSVRC2012_val_00019935.jpg,1024,768,a photo of a waffle iron,False
+adm,ILSVRC2012_val_00011950,ADM_jpeg96/val/nature/ILSVRC2012_val_00011950.jpg,1075,806,a photo of a scabbard,False
+biggan,ILSVRC2012_val_00027074,BigGan_jpeg96/val/nature/ILSVRC2012_val_00027074.jpg,1600,1200,a photo of a mud turtle,False
+glide,ILSVRC2012_val_00009455,Glide_jpeg96/val/nature/ILSVRC2012_val_00009455.jpg,590,590,a photo of a iron,False
+midjourney,ILSVRC2012_val_00040669,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00040669.jpg,582,800,a photo of a saltshaker,False
+sd14,ILSVRC2012_val_00044906,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00044906.jpg,640,799,a photo of a whiskey jug,False
+sd15,ILSVRC2012_val_00003541,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00003541.jpg,1600,1200,a photo of a marmoset,False
+vqdm,ILSVRC2012_val_00014700,VQDM_jpeg96/val/nature/ILSVRC2012_val_00014700.jpg,1500,1210,a photo of a keeshond,False
+wukong,ILSVRC2012_val_00005124,wukong_jpeg96/val/nature/ILSVRC2012_val_00005124.jpg,700,922,a photo of a joystick,False
+adm,ILSVRC2012_val_00020117,ADM_jpeg96/val/nature/ILSVRC2012_val_00020117.jpg,538,600,a photo of a desktop computer,False
+biggan,ILSVRC2012_val_00043991,BigGan_jpeg96/val/nature/ILSVRC2012_val_00043991.jpg,561,700,a photo of a bell pepper,False
+glide,ILSVRC2012_val_00041763,Glide_jpeg96/val/nature/ILSVRC2012_val_00041763.jpg,827,1179,a photo of a bassinet,False
+midjourney,ILSVRC2012_val_00019769,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00019769.jpg,1024,768,a photo of a handkerchief,False
+sd14,ILSVRC2012_val_00018675,Stable Diffusion V1.4_jpeg96/val/nature/ILSVRC2012_val_00018675.jpg,832,759,a photo of a agama,False
+sd15,ILSVRC2012_val_00048514,stable_diffusion_v_1_5_jpeg96/val/nature/ILSVRC2012_val_00048514.jpg,891,594,a photo of a chain mail,False
+vqdm,ILSVRC2012_val_00044217,VQDM_jpeg96/val/nature/ILSVRC2012_val_00044217.jpg,1024,1003,a photo of a Mexican hairless,False
+wukong,ILSVRC2012_val_00031680,wukong_jpeg96/val/nature/ILSVRC2012_val_00031680.jpg,1024,768,a photo of a magnetic compass,False
+adm,ILSVRC2012_val_00049859,ADM_jpeg96/val/nature/ILSVRC2012_val_00049859.jpg,800,533,a photo of a trimaran,False
+biggan,ILSVRC2012_val_00041155,BigGan_jpeg96/val/nature/ILSVRC2012_val_00041155.jpg,800,600,a photo of a gorilla,False
+glide,ILSVRC2012_val_00013440,Glide_jpeg96/val/nature/ILSVRC2012_val_00013440.jpg,800,632,a photo of a lycaenid,False
+midjourney,ILSVRC2012_val_00037367,Midjourney_jpeg96/val/nature/ILSVRC2012_val_00037367.jpg,800,597,a photo of a hognose snake,False

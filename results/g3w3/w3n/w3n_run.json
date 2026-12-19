@@ -1,0 +1,20 @@
+{
+ "protocol_sha256": "5df509b891c9c5f124e00e3e546be64f14a04f8c0e71ffb6dc0b7bffe983ec24",
+ "started": "2026-12-19T23:52:08",
+ "photos": 300,
+ "reading": {
+  "rules": {
+   "1_informative": true,
+   "2_tone": "belirsiz",
+   "3_color": "belirleyici",
+   "4_operation_harmless": true
+  },
+  "expectations_met": {
+   "1": true,
+   "2": true,
+   "3": false,
+   "4": true,
+   "5": false
+  }
+ }
+}

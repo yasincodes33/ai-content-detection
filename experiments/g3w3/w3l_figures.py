@@ -2,7 +2,7 @@
 
     python experiments/g3w3/w3l_figures.py            # hepsi
     python experiments/g3w3/w3l_figures.py roc site   # adı verilenler
-Çıktı: results/g3w3/figures/*.png (01–07 geliştirme, 08–21 kilitli sınav)
+Çıktı: results/g3w3/figures/*.png (01–07 geliştirme, 08–21 kilitli sınav, 22–27 jüri testleri)
 """
 import json
 import sys
@@ -561,8 +561,128 @@ def flips():
     return fig
 
 
+# --- Jürinin iki testi (22–23, docs/w3m_results.md) ---
+
+def patch_shuffle():
+    """T1: Parçalar karıştırılınca sitenin "yapay zekâ" cevabı."""
+    table = read("w3m/w3m_t1.csv").set_index(["detector", "y", "view"]).sort_index()
+    views = {"clean": "Özgün", "t1_ps128": "128", "t1_ps64": "64", "t1_ps32": "32", "t1_ps16": "16"}
+    fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.9), gridspec_kw=dict(wspace=.25))
+    panels = ((0, "site_ai", "Gerçeğe yanlış alarm (%)", (-4, 100), -1), (1, "site_ai", "Yapay zekâyı yakalama (%)", (-4, 112), 0),
+              (1, "auc", "Ayırma gücü (AUC)", (70, 102), 1))
+    for ax, (y, column, title, limits, side) in zip(axes, panels):      # side: üstteki sayı çizginin hangi yanında
+        values = {m: table.loc[(m, y)].loc[list(views), column] for m in MODELS}
+        for key, (_, color, marker) in MODELS.items():
+            ax.plot(range(len(views)), values[key], color=color, marker=marker, ms=7, mec="white", lw=2)
+        for x in (3, 4):
+            for key, other, ink in (("g3w2", "g3w3", MUTED), ("g3w3", "g3w2", INK)):
+                value, up = values[key].iloc[x], 1 if values[key].iloc[x] > values[other].iloc[x] else -1
+                place = {-1: "right", 0: "center", 1: "left"}[side * up]
+                ax.annotate(number(value), (x, value), xytext=(8 * side * up, 8 * up), textcoords="offset points", ha=place, va="center",
+                            fontsize=8, color=ink, fontweight="bold" if key == "g3w3" else "normal")
+        ax.set(xticks=range(len(views)), xticklabels=views.values(), xlim=(-.35, 4.8), ylim=limits, xlabel="Parça boyu (piksel)")
+        ax.set_title(title)
+        clean(ax, "y")
+    model_legend(fig, .98)
+    return fig
+
+
+def color_match():
+    """T2: Aynı görüntünün gerçek, VAE'den geçmiş ve renkleri eşitlenmiş hallerine verilen "yapay zekâ" cevabı."""
+    names = {"R": "Gerçek", "R_kanalF": "Gerçek + sahtenin tonları", "R_b16F": "Gerçek + sahtenin renkleri (16 px blok)", "F": "Sahte (VAE)",
+             "F_kanal": "Sahte + gerçeğin tonları", "F_b16": "Sahte + gerçeğin renkleri (16 px blok)"}
+    table = read("w3m/w3m_t2.csv").pivot(index="view", columns="detector", values="site_ai").loc[list(names)]
+    fig, ax = plt.subplots(figsize=(7.2, 2.9))
+    dumbbells(ax, names.values(), table.g3w2, table.g3w3, (-2, 22), "Sitenin “yapay zekâ” dediği pay (1.000 çift)", "%")
+    ax.axhline(2.5, color=NEUTRAL, lw=.8)
+    model_legend(fig, .96)
+    return fig
+
+
+def regenerated():
+    """Yeni T2: Fotoğrafı yeniden üretme gücüne göre, üç renk işleminden önce ve sonra "yapay zekâ" cevabı."""
+    rate = read("w3n/w3n_rates.csv").query("detector == 'g3w3'").set_index("view").site_ai
+    strengths = (0, 30, 50, 70, 100)
+    before = [rate[f"F{s}"] for s in strengths]
+    panels = (("tone", "Gerçeğin tonları verilince"), ("block", "Küçük bloklarda gerçeğin\nrenkleri verilince"), ("gray", "Siyah beyaza çevrilince"))
+    fig, axes = plt.subplots(1, 3, figsize=(9.8, 3.3), sharey=True, gridspec_kw=dict(wspace=.08))
+    for ax, (kind, title) in zip(axes, panels):
+        after = [rate[f"F{s}_{kind}"] for s in strengths]
+        control = [rate["R_gray"] if kind == "gray" else rate[f"R_{kind}_F{s}"] for s in strengths]
+        ax.plot(strengths, control, color=REAL, marker="s", ms=5, mec="white", lw=1.6, ls="--")
+        ax.plot(strengths, before, color=LIGHT, marker="o", ms=8, mec="white", lw=2.4)
+        ax.plot(strengths, after, color=DARK, marker="D", ms=6.5, mec="white", lw=2)
+        for x, old, new in zip(strengths, before, after):
+            peak = new > after[-1] + 20                 # tepe noktasının sayısı altına, ötekilerinki sağına
+            if x >= 30:
+                ax.annotate(number(old), (x, old), xytext=(-4, 7), textcoords="offset points", ha="right", fontsize=8, color=MUTED)
+                ax.annotate(number(new), (x, new), xytext=(0, -19) if peak and x == 70 else (5, -13), textcoords="offset points",
+                            ha="center" if peak and x == 70 else "left", fontsize=8, color=INK,
+                            fontweight="bold" if x == 50 else "normal")
+        ax.set(xticks=strengths, xlim=(-6, 116), ylim=(-4, 112), yticks=range(0, 101, 20), xlabel="Yeniden üretme gücü (%)")
+        ax.set_title(title)
+        clean(ax, "y")
+    axes[0].set_ylabel("“Yapay zekâ” cevabı (%)")
+    legend(fig, markers((("Üretim", LIGHT, "o"), ("Üretim, işlemden sonra", DARK, "D"), ("Gerçek, aynı işlemden sonra", REAL, "s"))), 1.04)
+    return fig
+
+
+def regenerated_answers():
+    """Yeni T2: Sitenin üç cevabı; solda tonlara dokunulmadan, sağda tonlar eşitlenince."""
+    rates = read("w3n/w3n_rates.csv").query("detector == 'g3w3'").set_index("view")
+    strengths = (0, 30, 50, 70, 100)
+    labels = ["Gerçek fotoğraf", *(f"Güç %{s}" for s in strengths)]
+    panels = (("Dokunulmamış", ["R", *(f"F{s}" for s in strengths)]),
+              ("Tonlar eşitlenince", ["R_tone_F50", *(f"F{s}_tone" for s in strengths)]))
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3), sharey=True, gridspec_kw=dict(wspace=.06))
+    for ax, (title, views) in zip(axes, panels):
+        stacked(ax, labels, rates.loc[views, [a[0] for a in ANSWERS]].to_numpy().T, [a[2] for a in ANSWERS], (INK,) * 3, minimum=7)
+        ax.axhline(4.5, color=MUTED, lw=.8)
+        ax.set_title(title, pad=8)
+        ax.set_xlabel("Görüntülerin yüzdesi (300 fotoğraf)")
+    legend(fig, patches(a[1:] for a in ANSWERS), .98)
+    return fig
+
+
+def regenerated_changes():
+    """Yeni T2, %50 güç: Her işlemin cevabı ne kadar oynattığı, %95 aralık ve önceden yazılan ±5 puan bandı."""
+    table = read("w3n/w3n_differences.csv").query("detector == 'g3w3'").set_index("view")
+    rows = {"F50_tone": "Üretim + gerçeğin tonları", "F50_gray": "Üretim, siyah beyaz", "F50_block": "Üretim + gerçeğin renkleri (16 px blok)",
+            "R_tone_F50": "Gerçek + üretimin tonları", "R_gray": "Gerçek, siyah beyaz", "R_block_F50": "Gerçek + üretimin renkleri (16 px blok)"}
+    fig, ax = plt.subplots(figsize=(7.4, 3.1))
+    ax.axvspan(-5, 5, color=GRID, alpha=.6, lw=0, zorder=0)
+    ax.axvline(0, color=MUTED, lw=.9, zorder=1)
+    for y, view in zip(set_rows(ax, rows.values()), rows):
+        change, low, high = table.loc[view, ["change", "low", "high"]].astype(float)
+        color = REAL if view.startswith("R") else DARK
+        ax.plot([low, high], [y, y], color=color, lw=2.2, solid_capstyle="round", zorder=2)
+        ax.scatter(change, y, s=52, color=color, edgecolor="white", zorder=3)
+        ax.text(*((low - 1, y) if change < 0 else (high + 1, y)), signed(change), va="center", ha="right" if change < 0 else "left", fontsize=8.5, fontweight="bold")
+    ax.axhline(2.5, color=NEUTRAL, lw=.8)
+    ax.set(xlim=(-34, 38), xlabel="“Yapay zekâ” cevabındaki değişim (yüzde puan)")
+    legend(fig, [plt.Line2D([], [], color=DARK, marker="o", lw=2, label="Üretim"), plt.Line2D([], [], color=REAL, marker="o", lw=2, label="Gerçek"),
+                 *patches((("±5 puan bandı (önceden yazıldı)", GRID),))], .93)
+    clean(ax)
+    return fig
+
+
+def regenerated_models():
+    """Yeni T2: G3-W2 ile G3-W3, tonlara dokunulmadan ve tonlar eşitlenince."""
+    table = read("w3n/w3n_rates.csv").pivot(index="view", columns="detector", values="site_ai")
+    strengths = (0, 30, 50, 70, 100)
+    labels = ["Gerçek fotoğraf", *(f"Güç %{s}" for s in strengths)]
+    panels = (("Dokunulmamış", ["R", *(f"F{s}" for s in strengths)]), ("Tonlar eşitlenince", ["R_tone_F50", *(f"F{s}_tone" for s in strengths)]))
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3), sharey=True, gridspec_kw=dict(wspace=.08))
+    for ax, (title, views) in zip(axes, panels):
+        dumbbells(ax, labels, table.g3w2[views], table.g3w3[views], (-10, 112), title, "“Yapay zekâ” cevabı (%)")
+        ax.set_xticks(range(0, 101, 20))
+    model_legend(fig, .98)
+    return fig
+
+
 FIGURES = (data, matching, shortcuts, choices, qwen_share, encoders, family_out,
-           expectations, sources, roc, scores, qwen_models, frontier_models, older_models, content, site, calibration, degradations, sharing, s2, flips)
+           expectations, sources, roc, scores, qwen_models, frontier_models, older_models, content, site, calibration, degradations, sharing, s2, flips,
+           patch_shuffle, color_match, regenerated, regenerated_answers, regenerated_changes, regenerated_models)
 
 
 def main():
