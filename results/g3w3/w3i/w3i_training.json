@@ -1,0 +1,25 @@
+{
+  "rows": 595834,
+  "old_rows": 552634,
+  "qwen_rows": 43200,
+  "epochs": 8,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "architecture": {
+    "hidden": 256,
+    "lr": 0.001,
+    "weight_decay": 0.1
+  },
+  "shares": {
+    "genimage": 0.325,
+    "extra": 0.325,
+    "qwen": 0.35
+  },
+  "old_row_mean_difference": 4.8066922317957506e-06,
+  "sha256": "0786f00bdde42506522b2afb16ac18330eadaa11224701a15fde903fd48deaae"
+}

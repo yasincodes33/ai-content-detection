@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-19",
+  "comparison_rule": "Qwen kalibrasyon + Reddit + OpenFake gerçekleri, eşit pay, ortalama %5",
+  "zone_rule": "Reddit geliştirme: üst sınır gerçeklerin %97, alt sınır durağan YZ'nin %3 yüzdeliği",
+  "models": {
+    "g3w2": {
+      "model": "g3w2",
+      "comparison_threshold": 0.5792281031608583,
+      "lower": -1.4007455396652222,
+      "upper": 1.0012707531452165,
+      "probability": {
+        "slope": 0.5207903500253726,
+        "intercept": -0.43222043230720514
+      },
+      "sha256": "dfea74d173cbe0ffa5c3b9f94d62d697e34af1bb0757ff5147fb53e31631000a"
+    },
+    "g3w3": {
+      "model": "g3w3",
+      "comparison_threshold": 0.5995448231697084,
+      "lower": -0.9290954303741454,
+      "upper": 1.9804313898086523,
+      "probability": {
+        "slope": 0.48332123807563065,
+        "intercept": -0.6856429448135386
+      },
+      "sha256": "0786f00bdde42506522b2afb16ac18330eadaa11224701a15fde903fd48deaae"
+    }
+  }
+}

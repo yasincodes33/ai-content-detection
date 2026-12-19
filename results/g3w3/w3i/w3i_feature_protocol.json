@@ -1,0 +1,14 @@
+{
+  "images": 21600,
+  "views": 43200,
+  "reused_images": 7200,
+  "largest_difference_from_pilot": 0.0,
+  "revision": "ea8dc2863c51be0a264bab82070e3e8836b02d51",
+  "layers": [
+    "L18_avg",
+    "L23_avg",
+    "L24_avg"
+  ],
+  "seconds": 687.6,
+  "feature_sha256": "2cc090e5eb1fa3f619cddc0ae0a2954cb606987ef78ef0aeb5e2e34908de7490"
+}

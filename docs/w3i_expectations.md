@@ -114,3 +114,16 @@ python experiments/g3w3/family_out_pilot.py --repo .
 ```
 
 Çıktılar: `results/g3w3/w3i_prep/family_out_metrics.csv`, `family_out_bootstrap.csv`, `family_out_removed.csv`.
+
+## W3-I tam eğitim: önceden yazılanlar
+
+Eğitimden önce yazıldı (19 Aralık 2026). Tarif yukarıdaki gibidir; pilotla farkı yalnız veri miktarı ve ağ sayısıdır.
+
+| | Pilot (R3) | Tam eğitim (G3-W3) |
+|---|---:|---:|
+| GenImage görüntüsü | 64.000 | 256.000 |
+| Eski ek kaynak görüntüsü | 20.317 | 20.317 |
+| Qwen ve gerçek eşleri | 7.200 (200 istem) | 21.600 (600 istem) |
+| Ağ sayısı | 1 (üç ayrı tohum) | 5 (ortalama) |
+
+**Beklenti:** Doğrulamada Qwen yakalaması ve eski kaynaklardaki YZ yakalaması R3 pilotundan düşük olmaz. Olursa tarif yine değiştirilmez, fark raporlanır. Eşikler yalnız geliştirme verisinde konur ve model dosyasının özetiyle birlikte dondurulur.
