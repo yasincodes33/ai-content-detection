@@ -1,0 +1,9 @@
+family,old_images,qwen_images,old_names
+OpenAI,1442,600,"GPT Image 1.5 (High), GPT Image 1.5 (high), GPT Image 2.0, GPT Image 2.5 (Flare), GPT Image 2.5 (Sunburst), GPT Image 2.6 (Flare), GPT Image 2.6 (Sunburst), dalle-3, gpt-image-1"
+Google,2219,800,"Imagen 3, Imagen 4, Imagen 4 Fast, Imagen 4 Ultra, Nano Banana, Nano Banana 2.1 (High Thinking), imagen-3.0-002, imagen-4.0, nano-banana-2, nano-banana-2.1, nano-banana-2.1 (high thinking), nano-banana-pro, nanobananasfw"
+ByteDance,15,600,"seedream-v4.0, seedream-v4.5"
+Alibaba,261,600,"Qwen-Image, qwen-image"
+BlackForestLabs,2064,400,"FLUX.1 Krea [dev], FLUX.2 dev, FLUX.2 klein 9B, FLUX.3 klein, amateur-photography-v2.0, amateur-photography-v5-final, amateur-photography-v6, amateurphotography, chroma, flux-1.1-pro, flux-amateursnapshotphotos, flux-mvc5000, flux-realism, flux.1-dev, flux.1-schnell, flux.2-dev, flux.2-klein-4b, flux.2-klein-base-4b, mystic, openflux.1"
+Zhipu,0,200,
+Kuaishou,8,200,kolors-v1.0
+Tencent,0,200,
