@@ -11,7 +11,7 @@
 | Üç referans görüntüyü API'den doğrulamak | Yukarıdakilere ek olarak üç GenImage dosyası ve test paketleri | [Test rehberi](testing.md) |
 | Hazır özelliklerle sınavı yeniden hesaplamak | G3, G4, G3-W ve G3-W2 ağırlıkları, kalibrasyonlar, ilgili özellik matrisleri ve satır listeleri | [Sınav betiği](../experiments/g3w/final_exam.py) |
 | G3-W2'yi yeniden eğitmek | Eğitim ortamı, yerel ve uzak veri kaynakları veya önceden çıkarılmış özellikler, bölme listeleri | Aşağıdaki eğitim sırası |
-| G3-W3'ü yeniden eğitmek ve sınavını okumak | Yukarıdakilere ek olarak Qwen-Image-Bench özellikleri | [Tam eğitim](w3i_results.md) · [Sınav](w3j_results.md) |
+| G3-W3'ü yeniden eğitmek ve sınavını okumak | Yukarıdakilere ek olarak Qwen-Image-Bench görüntüleri ve GenImage gerçekleri | [Bölüm 4](#4-g3-w3-için-veri-hazırlama-ve-çalışma-sırası) |
 
 **Git kopyasının sınırı.** Depo, kayıtlı sonuçların incelenmesine yeter. Tam eğitim için ham veri, büyük bölme listeleri, model ağırlıkları ve özellik dosyaları ayrıca gerekir. S1 kişisel fotoğrafları dağıtılmadığından farklı bir koleksiyonla elde edilen sonuç yeni bir ölçüm olur. Baştan sona sıfırdan kurulum ve yeniden eğitim doğrulanmış değildir.
 
@@ -23,15 +23,15 @@ Aşağıdaki Python kodunu depo kökünde çalıştırın. Yalnız standart küt
 import csv
 from pathlib import Path
 
-path = Path("results/g3w/exam_results.csv")
+path = Path("results/g3w3/w3j/w3j_rates.csv")
 with path.open(encoding="utf-8", newline="") as stream:
-    rows = {row["group"]: row for row in csv.DictReader(stream) if row["set"] == "S5"}
+    rows = {row["group"]: row for row in csv.DictReader(stream) if row["detector"] == "g3w3"}
 
-for name in ("WildAIGC gerçek", "WildAIGC YZ"):
+for name in ("wildaigc_real", "wildaigc_ai"):
     row = rows[name]
-    count = int(float(row["n"]))
+    count = int(row["n"])
     decisions = [
-        round(count * float(row["g3w2_" + key]) / 100)
+        round(count * float(row["site_" + key]) / 100)
         for key in ("real", "unsure", "ai")
     ]
     assert sum(decisions) == count
@@ -41,8 +41,8 @@ for name in ("WildAIGC gerçek", "WildAIGC YZ"):
 Beklenen sıra gerçek, kararsız ve YZ'dir.
 
 ```text
-WildAIGC gerçek [459, 90, 89]
-WildAIGC YZ [170, 83, 347]
+wildaigc_real [453, 112, 73]
+wildaigc_ai [155, 121, 324]
 ```
 
 Bu yöntem bu iki satırdaki yuvarlama hassasiyeti için uygundur. Büyük kümelerde yuvarlanmış yüzdelerden kesin sayılara geri dönmek her zaman mümkün olmaz.
@@ -113,7 +113,48 @@ python -I experiments/g3w/final_exam.py dry_run
 
 [Tam sınav](../experiments/g3w/final_exam.py) S1 ve S3–S9 gruplarını kabul eder. S2 bu sürümde yoktur. Hazır sonuçları okumak için sınavı yeniden çalıştırmaya gerek yoktur. [Tamamlayıcı betik](../experiments/g3w/followup_g5_g6_g7.py) G5 ölçek etkisini, G6 kararlarını, T1–T2'yi ve G7 kalibrasyonunu inceler. [Ağ sayısı deneyi](../experiments/g3w/ensemble_size.py) ayrı ağlar kullanır.
 
-## 4. Sık karşılaşılan durumlar
+## 4. G3-W3 için veri hazırlama ve çalışma sırası
+
+G3-W3, G3-W2'nin eğitim verisine Qwen-Image-Bench görüntülerini ve eşleştirilmiş gerçekleri ekler. Bu yüzden bölüm 3'teki özellikler de gerekir. Aşağıdaki sıra yalnız son modele giden yolu verir; seçim deneyleri kendi belgelerindedir. Bütün komutlar depo kökünde çalışır. `--project`, veri kökünü gösterir. Sıfırdan tam tekrar denenmedi.
+
+| Adım | Ne yapar? | Komutlar |
+|---|---|---|
+| W3-A | Qwen görüntülerinin envanteri ve denetimi | [w3a_inventory.md](w3a_inventory.md) |
+| W3-B | Kullanılmamış GenImage gerçeklerinden aday havuzu, kopya taraması | [w3b_candidate_pool.md](w3b_candidate_pool.md) |
+| W3-C | İstem bölmesi (600 / 100 / 100 / 200), DINOv3 ile içerik eşleştirme (M2) | [w3c_matching.md](w3c_matching.md) |
+| W3-D | PNG görüntüleri gerçeklerin JPEG profiliyle kaydetme (D1). Test bölümü değişmez. | [w3d_technical_bias.md](w3d_technical_bias.md) |
+| W3-E, F, G, H | Artırma, eşleştirme, ağırlık ve omurga seçimi | [Artırma](w3e_augmentation.md) · [Eşleştirme](w3f_results.md) · [Artırma sonuçları](w3g_results.md) · [Ağırlık](w3h_results.md) · [Omurga](w3h_wide_results.md) |
+| W3-I | Tam eğitim ve eşiklerin dondurulması | Aşağıda |
+| W3-J | Kilitli sınav | Aşağıda |
+
+W3-F'nin 200 istemlik pilot özellikleri W3-I'da yeniden kullanılır. Bu yüzden W3-F'nin çıkarım adımı atlanamaz.
+
+```powershell
+python experiments/g3w3/w3i_extract.py --repo . --project "D:/Bitirme Projesi"
+python experiments/g3w3/w3i_train.py train
+python experiments/g3w3/w3i_train.py validate
+```
+
+İlk komut Qwen eğitim bölümünün özelliklerini çıkarır ve yarıda kalırsa sürer. İkincisi beş ağı eğitir. Üçüncüsü eşikleri geliştirme verisinden hesaplayıp `w3i_frozen.json` dosyasına yazar. Bölüm 3'teki uyarı burada da geçerlidir: Var olan ağırlık ve eşik dosyalarının üzerine yazmayın, yeni deney için ayrı bir kopya kullanın.
+
+**Sınav.** G3-W3'ün sınavı 19 Aralık 2026'da bir kez koşuldu. Betik ikinci kez çalışmaz. `dry_run` yalnız kodu denetler ve G3-W3'ü sınav verisinde puanlamaz.
+
+```powershell
+python experiments/g3w3/w3j_exam.py dry_run
+```
+
+**Sınavdan sonraki ölçümler.** Hepsi betimleyicidir; model ve eşikler bunlara göre değişmedi. Sonuç kaydı (`*_run.json`) varsa ölçüm betikleri yeniden koşmaz.
+
+| Ölçüm | Betik | Sonuç |
+|---|---|---|
+| Jürinin iki testi (T1, T2) | `w3m_jury_tests.py` | [w3m_results.md](w3m_results.md) |
+| Yeni T2, SD 1.5 ile yeniden üretim | `w3n_generate.py full`, `w3n_measure.py views`, `w3n_measure.py` | [w3n_results.md](w3n_results.md) |
+| Bozulma, boyut, paylaşım, kalibrasyon | `w3o_missing_parts.py` | [w3o_results.md](w3o_results.md) |
+| Kayıtlı sonuçlardan bütün şekiller | `w3l_figures.py` | [Şekiller](../results/g3w3/figures/) |
+
+Betikler `experiments/g3w3/` klasöründedir. Şekil betiği model çalıştırmaz ve yalnız depodaki sonuç dosyalarını okur.
+
+## 5. Sık karşılaşılan durumlar
 
 | Belirti | İlk kontrol |
 |---|---|

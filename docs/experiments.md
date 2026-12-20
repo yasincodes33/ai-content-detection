@@ -20,6 +20,7 @@ Bir dedektör eğitimdeki yapay zekâ görüntülerinin çoğunu PNG, gerçekler
 | COCOAI | G5'te veri kaynağı ve üretim aracı değişimini inceleme | S7'de beş üretken model aynı gerçek görüntü grubuyla karşılaştırılır. |
 | WildAIGC | İnternetten alınan içerikle dış değerlendirme | Önceki sonuçlar geliştirme yönünü etkiledi. Tamamen yeni bir kör sınav gibi yorumlanmamalıdır. |
 | Frontier | Yeni araçlar ve paylaşım işlemleri | S9'da özgün dosyalar ile paylaşılmış kopyalar ayrı raporlanır. |
+| Qwen-Image-Bench | G3-W3 ile eklendi. 1.000 istem; 600 eğitim, 100 seçim, 100 kalibrasyon, 200 kilitli sınav | Sınav istemleri yenidir, ama 18 üretken model eğitimdekilerle aynıdır. |
 
 **Bölmeler nasıl kontrol edildi?** Yerel GenImage listelerinde eğitim, seçim ve resmî test arasında ortak MD5 değeri bulunmadı. Resmî testin kendi içinde 29 gerçek fotoğraf çifti aynı içeriğe sahip. 99.989 satır için 99.960 farklı MD5 var. Karşılaştırma kuralını korumak için bu satırlar silinmedi. Aynı içeriğin yeniden sıkıştırılmış kopyaları farklı dosya özeti verebilir. Bu nedenle ek eğitim verisinde [yakın kopya eşleşmeleri](../results/g3w/near_duplicates_g3w2.csv) de incelendi ve [11 eğitim anahtarı](../results/g3w/excluded_keys_g3w2.json) dışlandı. [Otomatik ayrım testleri](../tests/test_g3w_splits.py)
 
@@ -31,7 +32,7 @@ Bir dedektör eğitimdeki yapay zekâ görüntülerinin çoğunu PNG, gerçekler
 | Eğitimde çeşitlilik faydalı mı? | G2'de sıradaki hedef araç dışarıda bırakıldı. G3'te sekizi de eğitime girdi. | G2'nin yedi hedefteki ortalaması G1'den yüksek. G3 ayrıca hedefi görmenin etkisini içeriyor. |
 | Hangi araç üretti? | G4, G4-W ve G4-W2 ile aile tanıma | Farklı kaynağa geçince güvenilir aile tayini sağlanamadı. |
 | Dosya işlemleri sonucu etkiliyor mu? | G6'da aynı görüntüler farklı bozulmalarla sınandı. | Ağır bulanıklık yanlış alarmı, bazı gürültü koşulları kaçırmayı artırıyor. |
-| Yüzdeler güvenilir mi? | G7 ve G3-W2 kalibrasyon incelemesi | Kalibrasyon hatası dış kaynaklarda artıyor. |
+| Yüzdeler güvenilir mi? | G7, G3-W2 ve G3-W3 kalibrasyon incelemesi | Kalibrasyon hatası dış kaynaklarda artıyor. |
 | Hangi tasarım seçimleri önemli? | G8'de omurga, katman, ön işleme ve artırma seçenekleri karşılaştırıldı. | Uygulama için DINOv3, üç katmandan alınan vektörlerin birleştirilmesi ve `rc256` yolu benimsendi. |
 
 ### G1, G2 ve G3'ü doğru karşılaştırma
@@ -91,22 +92,35 @@ Beşten ona çıkmanın getirisi 0,009 puandır. İki ayrı onlu grubu karşıla
 
 ## 4. Model hangi ipuçlarına duyarlı?
 
-**Ölçek deneyi (G5).** COCOAI'de YZ görüntülerinin ölçeği gerçeklerle eşleştirildiğinde G3-W2 AUC değişiminin mutlak değeri en fazla yaklaşık 0,15 puandı. En büyük fark Midjourney v6'da görüldü. Bu bulgu COCOAI'deki bu dönüşüm için geçerlidir. [Ölçek karşılaştırması](../results/g3w/followup/g5b.csv)
+Bu bölümdeki oranlar sitedeki G3-W3'ün cevabıdır. Parantez içindeki değer önceki model G3-W2'ye aittir. Beklentiler her ölçümden önce yazıldı.
 
-**Bozulma deneyi (G6).** Gerçek fotoğraflarda yanlış alarmın sekiz kaynak ortalaması temiz durumda %0,55, güçlü bulanıklıkta (`g6_blur5`) %25,43 oldu. YZ görüntülerinin yakalanması `g6_noise0p01` koşulunda %70,8'e düştü. S8'in yüksek ortalama AUC'si bu sabit eşik sorunlarını tek başına göstermez. [Karar oranları](../results/g3w/followup/g6_t1.csv)
+**Ölçek deneyi (G5).** COCOAI'de YZ görüntülerinin ölçeği gerçeklerle eşleştirildiğinde AUC en fazla 0,16 puan değişti (0,15). Bu bulgu COCOAI'deki bu dönüşüm için geçerlidir. [Sonuçlar, bölüm D](w3o_results.md)
 
-**Parçaların yerini değiştirince (T1).** 128 piksellik parçalar karıştırıldığında gerçeklerde yanlış alarm %0,79, 16 piksellik parçalar karıştırıldığında %80,94 oldu. Çok küçük parça karıştırma görüntünün bütünlüğünü ve komşuluklarını bozuyor. Bu deney, modelin belirli bir nesneye baktığını kanıtlamaz.
+**Boyut kontrolü (WildAIGC).** Bu kümede gerçekler YZ görüntülerinden belirgin büyüktür. Yalnız uzun kenara bakan bir kural 84,0 AUC verir, G3-W3 ise 78,8. Boyutu yakın görüntüler karşılaştırıldığında G3-W3'ün AUC'si düşmedi, 81,6 ve 82,3 oldu. Model boyutun ötesinde bir ayrım yapıyor, ama bu küme tek başına güçlü bir kanıt sayılmamalıdır. [Sonuçlar, bölüm B](w3o_results.md)
 
-**Renkleri eşleyince (T2).** Eşleştirilmiş gerçek ve yeniden üretilmiş görüntülerde G3-W2'nin YZ deme oranları %0,3 ve %17,0 oldu. Kanal tonu eşleştirmesi ikinci oranı %18,4'e taşıdı. Bu örneklerde renk tonu tek başına belirleyici görünmüyor. [T2 ölçümleri](../results/g3w/followup/t2.csv) · [Eşleştirilmiş farklar](../results/g3w/followup/t2_diffs.csv)
+**Bozulma deneyi (G6).** Gerçek fotoğraflarda yanlış alarm temiz durumda %0,3 (%0,5), en güçlü bulanıklıkta (`g6_blur5`) %19,2 (%25,4) oldu. YZ görüntülerini yakalama en güçlü gürültüde (`g6_noise0p01`) %61,8'e (%70,8) düştü. 33 bozulmanın ortalama AUC'si iki modelde de %99,45'tir; yüksek AUC bu sabit eşik sorunlarını tek başına göstermez. [Sonuçlar, bölüm A](w3o_results.md)
+
+**Paylaşım kopyaları (Frontier).** Yakalama özgün dosyalarda %78,5, WhatsApp kopyalarında %76,2, Instagram kopyalarında %77,8 oldu. Küme 261 YZ görüntüsü içerir. [Sonuçlar, bölüm C](w3o_results.md)
+
+**Parçaların yerini değiştirince (T1).** 128 piksellik parçalar karıştırıldığında gerçeklerde yanlış alarm %0,4 (%0,8), 16 piksellik parçalar karıştırıldığında %64,3 (%80,9) oldu. Çok küçük parça karıştırma görüntünün bütünlüğünü ve komşuluklarını bozuyor. Bu deney, modelin belirli bir nesneye baktığını kanıtlamaz. [Sonuçlar](w3m_results.md)
+
+**Renkleri eşleyince (T2).** İki sahte türüyle sınandı.
+
+| Sahte | Dokunulmamış | Gerçeğin tonlarıyla | Siyah beyaz |
+|---|---:|---:|---:|
+| Gerçek fotoğrafın yalnız kod çözücüden (VAE) geçmiş hali, 1.000 çift | %13,9 | %15,3 | – |
+| Aynı fotoğrafın SD 1.5 ile yeniden üretimi, %50 güç, 300 fotoğraf | %88,0 | %84,7 | %70,0 |
+
+Renk tonlarını birebir eşitlemek yakalamayı büyük ölçüde değiştirmiyor. Siyah beyazda ise belirgin düşüş var: Renk kararın bir parçasıdır, tek dayanağı değildir. İkinci deneyde önceden yazılan beş beklentinin ikisi tutmadı. [VAE deneyi](w3m_results.md) · [Yeniden üretim deneyi](w3n_results.md)
 
 ## 5. Hangi özellikler uygulamaya alınmadı?
 
 **Üretken model ailesi.** G4-W2'nin üç bilinen ailede COCOAI dengeli doğruluğu %28,28 oldu. Yalnız cevap verilenlerde doğruluk %48,47'ydi. Bu iki ölçünün paydaları farklıdır. Realis piksel skorundan araç adı göstermiyor. [Aile sonuçları](../results/g4w/exam_g4w2.csv)
 
-**Isı haritası.** G3 dönemindeki katkı haritası dört geçerlilik sınamasından yalnız dördüncüsünü geçti. Bu nedenle sitede şüpheli bölge boyanmıyor. Kullanıcıya kararın kaynağı, model tahmini, hata oranları ve sınırlılıklar gösteriliyor. G3-W2 için geçerli bir yerel açıklama yöntemi hâlâ açık bir araştırma sorusudur. [XAI sınamaları](../results/xai/xai_expectations.json)
+**Isı haritası.** G3 dönemindeki katkı haritası dört geçerlilik sınamasından yalnız dördüncüsünü geçti. Bu nedenle sitede şüpheli bölge boyanmıyor. Kullanıcıya kararın kaynağı, model tahmini, hata oranları ve sınırlılıklar gösteriliyor. Bu sınama yalnız G3'ün doğrusal yapısıyla yapıldı. G3-W2 ve G3-W3'ün sinir ağları için geçerli bir yerel açıklama yöntemi hâlâ açık bir araştırma sorusudur. [XAI sınamaları](../results/xai/xai_expectations.json)
 
 ## Sonuç okurken üç kontrol
 
-1. **Modeli kontrol edin.** Eski G5–G7 tabloları G3 dönemine aittir. G3-W2 için [tamamlayıcı ölçümlere](../results/g3w/followup/) bakın.
+1. **Modeli kontrol edin.** Eski G5–G7 tabloları G3 dönemine aittir. Sitedeki G3-W3 için [sınav](w3j_results.md) ve [ek ölçümlere](w3o_results.md), G3-W2 için [tamamlayıcı ölçümlere](../results/g3w/followup/) bakın.
 2. **Birimi kontrol edin.** `exam_results.csv` yüzdelik değerler taşır. `followup` tablolarında oranlar çoğunlukla 0–1 aralığındadır. Örneğin 0,0752 ECE yaklaşık %7,52'dir.
 3. **Paydayı kontrol edin.** S6 havuz AUC'si bütün örnekleri birlikte değerlendirir. `mean AUC` satırı kaynakları eşit ağırlıkla ortalar. S9'da özgün dosyalar ve paylaşım kopyaları aynı içeriği tekrar içerebilir.

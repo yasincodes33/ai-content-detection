@@ -53,12 +53,44 @@ Site sınırlarıyla, dosya etiketleri kullanılmadan. Bütün sonuçlar: [w3j_r
 
 S2'de (40 gerçek, 78 Seedream) 56/78 üretim yakalandı (G3-W2 49/78), yanlış alarm 0/40, kararsız gerçek 2/40. Dosya kaydı desteğiyle 78/78. Bu kümenin sonuçları önceki modelle görülmüştü; seçimde kullanılmadı.
 
+## Sınavdan sonraki ölçümler
+
+Betimleyicidir; model ve sınırlar bunlara göre değişmedi. Oranlar sitenin "yapay zekâ" cevabıdır.
+
+| Soru | G3-W2 → G3-W3 | Okuma |
+|---|---:|---|
+| 33 bozulmada gerçeklere yanlış YZ, ortalama | %2,8 → %1,9 | Azaldı |
+| 33 bozulmada YZ yakalama, ortalama | %95,8 → %93,8 | Azaldı; AUC ikisinde %99,45 |
+| Frontier'de özgün dosya / WhatsApp yakalama | %71,3 / 72,4 → %78,5 / 76,2 | Paylaşım cevabı az etkiliyor |
+| T1: 16 piksellik parçalar karışınca gerçeklere yanlış YZ | %80,9 → %64,3 | Zayıflık sürüyor |
+| T2: SD 1.5 ile yeniden üretilen fotoğraf (%50 güç) | %92,3 → %88,0 | G3-W2 burada daha iyi |
+| T2: Aynı üretim, gerçeğin renk tonlarıyla | %91,7 → %84,7 | Çoğu yine yakalanıyor |
+| T2: Aynı üretim, siyah beyaz | %80,0 → %70,0 | Rengin kararda payı var |
+
+[Jüri testleri](w3m_results.md) · [Yeniden üretim deneyi](w3n_results.md) · [Ek ölçümler](w3o_results.md)
+
+### Yüzdeye ne kadar güvenebiliriz?
+
+Kalibrasyon hatası (ECE), 15 aralık, iki sınıf eşit ağırlıklı; düşük iyidir. Sınav belgesindeki değerler 10 aralıkla hesaplandığı için biraz farklıdır.
+
+| Küme | G3-W2 | G3-W3 | G3-W3, %95 aralık |
+|---|---:|---:|---:|
+| GenImage `val_rest` | %0,64 | %0,95 | %0,92–0,99 |
+| COCOAI | %4,07 | %6,02 | %5,88–6,16 |
+| OpenFake test | %7,52 | %6,64 | %6,15–7,12 |
+| Frontier özgün | %12,03 | %7,98 | %6,49–10,17 |
+| WildAIGC | %13,68 | %13,00 | %11,51–15,56 |
+
+Bu değerler tek bir fotoğrafın yanılma olasılığı değildir. [Bütün kümeler](../results/g3w3/w3o/w3o_calibration.csv)
+
 ## Bilinen zayıflıklar
 
-- **2022–2024 modelleri:** COCOAI'de "YZ" cevabı azaldı, en çok Midjourney v6'da (%78,9 → %68,5). Kaybın çoğu kararsıza gitti.
-- **WildAIGC:** Dört YZ görüntüsünden biri hâlâ "gerçek" deniyor; 100 gerçekten 11'i YZ sanılıyor.
+- **2022–2024 modelleri:** COCOAI'de "YZ" cevabı azaldı, en çok Midjourney v6'da (%78,9 → %68,5). Kaybın çoğu kararsıza gitti. Midjourney v6'da yüzdeler de daha yanıltıcı (ECE %10,8 → %14,3).
+- **WildAIGC:** Dört YZ görüntüsünden biri hâlâ "gerçek" deniyor; 100 gerçekten 11'i YZ sanılıyor. Bu kümede gerçekler daha büyüktür ve yalnız uzun kenara bakan bir kural modelden yüksek AUC alır (84,0 / 78,8). Boyutu yakın görüntülerde modelin AUC'si 82 dolayındadır.
+- **Güçlü bulanıklık:** En güçlü düzeyde gerçeklerin %19,2'sine YZ deniyor.
+- **Güçlü gürültü:** En güçlü düzeyde yakalama %61,8'e iniyor; G3-W2'de %70,8'di.
+- **Fotoğrafa çok yakın üretimler:** Gerçek bir fotoğraf SD 1.5 ile %30 güçte yeniden üretildiğinde yakalama %58,7.
 - **Bazı yeni modeller:** Frontier'de gpt-image-2 ortak eşikte %52 yakalandı (12 farklı görüntü, dört kopya).
-- **Kalibrasyon:** Dış kaynaklarda yüzde yanıltıcı olabilir (ECE: WildAIGC %12,9, Frontier %8,6).
 - **Qwen testinin sınırı:** İstemler yeni, fakat 18 üretken model eğitimdekilerle aynı. Görülmemiş modeller için Frontier'e bakın.
 - Kısmi düzenleme bulunmaz, şüpheli bölge gösterilmez, araç adı piksellerden çıkarılmaz.
 
