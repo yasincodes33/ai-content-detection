@@ -2,7 +2,7 @@
 
     python experiments/g3w3/w3l_figures.py            # hepsi
     python experiments/g3w3/w3l_figures.py roc site   # adı verilenler
-Çıktı: results/g3w3/figures/*.png (01–07 geliştirme, 08–21 kilitli sınav, 22–27 jüri testleri)
+Çıktı: results/g3w3/figures/*.png (01–07 geliştirme, 08–21 kilitli sınav, 22–27 jüri testleri, 28–30 ek ölçümler)
 """
 import json
 import sys
@@ -680,9 +680,53 @@ def regenerated_models():
     return fig
 
 
+def damaged_answers():
+    """Bozulmuş görüntülerde sitenin "yapay zekâ" cevabı: solda yanlış alarm, sağda yakalama."""
+    views = {"clean": "Temiz", "g6_web": "Web zinciri", "g6_jpeg40": "JPEG 40", "g6_webp50": "WebP 50", "g6_scale0p25": "Küçültme ×0,25",
+             "g6_blur2": "Bulanıklık σ 2", "g6_blur3": "Bulanıklık σ 3", "g6_blur5": "Bulanıklık σ 5", "g6_noise0p005": "Gürültü 0,005",
+             "g6_noise0p01": "Gürültü 0,01", "g6_chain5": "Karışık zincir 5"}
+    table = read("w3o/w3o_degradations.csv").pivot(index=["y", "view"], columns="detector", values="site_ai")
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3), sharey=True, gridspec_kw=dict(wspace=.06))
+    for ax, y, limits, title in zip(axes, (0, 1), ((-4, 32), (54, 106)), ("Gerçeğe yanlış “yapay zekâ”", "Yapay zekâyı yakalama")):
+        part = table.loc[y].loc[list(views)]
+        dumbbells(ax, views.values(), part.g3w2, part.g3w3, limits, title, "Görüntülerin yüzdesi")
+    model_legend(fig, .95)
+    return fig
+
+
+def size_control():
+    """WildAIGC: yalnız boyutla, modelle ve boyutu yakın görüntüler içinde modelle ayırma gücü."""
+    table = read("w3o/w3o_size.csv").query("detector == 'g3w3'").set_index("side")
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 2.3), sharey=True, gridspec_kw=dict(wspace=.08))
+    for ax, side, title in zip(axes, ("short", "long"), ("Boyut ölçüsü: Kısa kenar", "Boyut ölçüsü: Uzun kenar")):
+        row = table.loc[side]
+        names = ("Yalnız boyuta bakan kural", "G3-W3, bütün görüntüler", "G3-W3, boyutu yakın görüntüler")
+        for y, value, color in zip(set_rows(ax, names), (row.size_only_auc, row.overall_auc, row.within_auc), (NEUTRAL, MIDDLE, DARK)):
+            ax.scatter(value, y, s=62, color=color, edgecolor="white", zorder=3)
+            ax.text(value, y + .24, number(value), ha="center", va="bottom", fontsize=8.5, fontweight="bold")
+        ax.plot([row.within_low, row.within_high], [0, 0], color=DARK, lw=2.2, solid_capstyle="round")
+        ax.set(xlim=(48, 92), ylim=(-.5, 2.75), xlabel="AUC (50 = yazı tura)")
+        ax.set_title(title, pad=8)
+        clean(ax)
+    return fig
+
+
+def shared_copies():
+    """Frontier: özgün dosya ve üç paylaşım kopyasında sitenin "yapay zekâ" cevabı."""
+    names = {"original": "Özgün dosya", "whatsapp": "WhatsApp", "instagram": "Instagram", "reshared": "Yeniden paylaşım"}
+    table = read("w3o/w3o_copies.csv").pivot(index=["y", "copy"], columns="detector", values="site_ai")
+    fig, axes = plt.subplots(1, 2, figsize=(8.8, 2.3), sharey=True, gridspec_kw=dict(wspace=.06))
+    for ax, y, limits, title in zip(axes, (0, 1), ((-1, 11), (64, 86)), ("Gerçeğe yanlış “yapay zekâ”", "Yapay zekâyı yakalama")):
+        part = table.loc[y].loc[list(names)]
+        dumbbells(ax, names.values(), part.g3w2, part.g3w3, limits, title, "Görüntülerin yüzdesi")
+    model_legend(fig, .98)
+    return fig
+
+
 FIGURES = (data, matching, shortcuts, choices, qwen_share, encoders, family_out,
            expectations, sources, roc, scores, qwen_models, frontier_models, older_models, content, site, calibration, degradations, sharing, s2, flips,
-           patch_shuffle, color_match, regenerated, regenerated_answers, regenerated_changes, regenerated_models)
+           patch_shuffle, color_match, regenerated, regenerated_answers, regenerated_changes, regenerated_models,
+           damaged_answers, size_control, shared_copies)
 
 
 def main():

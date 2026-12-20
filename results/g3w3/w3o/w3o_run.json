@@ -1,0 +1,24 @@
+{
+ "protocol_sha256": "2084b0fab6ca2280d397c4fa89d974a85ac2da76a38a794df9b91ed85aef4c0a",
+ "started": "2026-12-20T13:57:11",
+ "largest_gap_to_previous_g3w2": {
+  "degradations": 2.97515867941911e-06,
+  "scale": 8.888888820557383e-07,
+  "calibration": 1.4547955000665524e-06,
+  "copies": 0.00041975308641983844
+ },
+ "reading": {
+  "information_beyond_size": true,
+  "expectations_met": {
+   "1": true,
+   "2": true,
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true,
+   "7": true,
+   "8": true,
+   "9": true
+  }
+ }
+}
