@@ -47,7 +47,8 @@
 
 - Site kabul etmediği için 2 gerçek fotoğraf ölçüm dışında kaldı (20 MB üstü).
 - HEIC dosyaları ölçülmedi.
-- Ölçüm geliştirme kümelerinde yapıldı. Sınav kümelerinde okuyucu farkı S2 dışında ölçülmedi.
+- Ölçüm geliştirme kümelerinde yapıldı. Sınav kümelerinden yalnız S2 ve kendi 60 fotoğraf (S1) iki okuyucuyla karşılaştırıldı.
+- **Düzeltme (20 Aralık):** Farkın daha önce yalnız S2'de ölçüldüğü söylenmişti; bu eksikti. 10 Aralık'ta, o günkü G3 modeliyle 791 seçim görüntüsü (değişen karar yok) ve kendi 60 fotoğraf (bir kararsız sonuç "yapay zekâ" oldu) da ölçülmüştü.
 
 ## Yeniden üretim
 
