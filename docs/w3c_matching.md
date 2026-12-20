@@ -2,6 +2,8 @@
 
 Başlangıç: W3-B GitHub `a521d69`. **Durum: eşleştirme araştırması ve üç 36.000 satırlık veri manifesti tamamlandı.** İçerik eşleştirme için M2 ön tercih; dedektör başarısına göre nihai eğitim seçimi W3-F'de yapılacaktır.
 
+> **M3:** Bu belge M0, M1 ve M2'yi anlatır. Sınıf bonuslu dördüncü yöntem (M3) ayrı bir ek deneyde eklendi: [w3c_m3_matching.md](w3c_m3_matching.md). W3-D ve W3-F dört yöntemi birlikte kullanır; eğitim için M2 seçildi ([w3f_results.md](w3f_results.md)).
+
 ## Sabit veri bölümü
 
 975 W3-A istem grubunun tamamı tek bölümde tutuldu. 1.000 istem tohum 42 ile sınıf/etiket, içerik skoru, PNG sayısı ve grup boyutu bakımından dengelendi. W3-B gerçek adayları kendi havuzlarında kaldı; validation havuzu model seçimi ve kalibrasyona ayrıca ayrıldı.

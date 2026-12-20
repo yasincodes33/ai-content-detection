@@ -81,7 +81,7 @@ $result.card | Select-Object model, score, p_ai, model_decision, decision, reaso
 $result.text.headline
 ```
 
-`ornek.jpg` yerine kendi dosyanızın yolunu verin. `p_ai` değeri 0–1 aralığındadır. `model_decision` yalnız piksel tahminini, `decision` son kararı taşır. `reason` alanı `provenance` olduğunda dosya bilgisi ana kararı belirlemiştir. `boundary` iki eşik arasındaki bölgeyi, `model` ise doğrudan piksel kararını ifade eder. [Karar örnekleri](../docs/model_card_g3w3.md) ve [yanıt şeması](openapi.json) ayrıntıları gösterir.
+`ornek.jpg` yerine kendi dosyanızın yolunu verin. `p_ai` değeri 0–1 aralığındadır. `model_decision` yalnız piksel tahminini, `decision` son kararı taşır. `reason` alanı `provenance` olduğunda dosya bilgisi ana kararı belirlemiştir. `boundary` iki eşik arasındaki bölgeyi, `model` ise doğrudan piksel kararını ifade eder. [Karar örnekleri](../docs/model_card_g3w2.md#model-ve-dosya-kaydı-çelişirse) ve [yanıt şeması](openapi.json) ayrıntıları gösterir.
 
 ## Güvenlik
 
@@ -109,7 +109,7 @@ $result.text.headline
 6. `src/explain/provenance.py` dosyanın içindeki kaynak kaydına (C2PA) ve meta veriye bakar: IPTC "yapay zekâ üretti"
    alanı, Çin'in zorunlu AIGC etiketi (GB 45438-2025), Stable Diffusion / ComfyUI / InvokeAI / Fooocus / SwarmUI notları,
    Midjourney'nin Job ID'si ve yazılım adı. Hangi aracın ne yazdığı dosyanın başındaki açıklamada. İmzalı ya da imzasız bir
-   yapay zekâ etiketi varsa karar "yapay zekâ" olur, modelin kendi kararı da kartta kalır. Kamera imzası ve diğer kayıtlar
+   yapay zekâ üretim ya da düzenleme etiketi varsa karar "yapay zekâ" olur, modelin kendi kararı da kartta kalır. Kamera imzası ve diğer kayıtlar
    yalnız gösterilir. Etiket yoksa bu hiçbir şey söylemez: yeniden paylaşma ve ekran görüntüsü alma kaydı silebilir.
 7. `src/explain/wording.py` kararı Türkçe ve İngilizce cümlelere çevirir.
 8. `site.js` sonucu ekranda gösterir.

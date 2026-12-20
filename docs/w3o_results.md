@@ -21,6 +21,7 @@ GenImage resmî test, 99.989 görüntü.
 | Gürültü 0,01 | 0,3 → 0,1 | 70,8 → **61,8** | 17,2 → **22,4** |
 | Karışık zincir 5 | 3,8 → 2,4 | 88,0 → 84,0 | 6,4 → 8,0 |
 
+- **Hesap notu:** Buradaki oranlar ve AUC, sekiz üretken model klasörünün eşit ağırlıklı ortalamasıdır. Sınav belgesi bütün görüntüleri tek havuzda sayar; bu yüzden orada G3-W2'nin temiz yanlış alarmı %0,6, bozulma AUC'si %99,46 görünür.
 - **Ayırma gücü aynı:** 33 bozulmanın ortalama AUC'si iki modelde de 99,45. Fark, G3-W3'ün daha yüksek sınırından geliyor: Yanlış alarm azalıyor, yakalama da azalıyor.
 - **Bulanık gerçek fotoğraf hâlâ en büyük yanlış alarm nedeni.** σ 5'te her beş gerçekten birine "yapay zekâ" deniyor.
 - **Gürültü geriledi:** En güçlü gürültüde yakalama 9 puan düştü.

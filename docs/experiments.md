@@ -76,7 +76,7 @@ S1'deki %3,33 yalnız iki hataya karşılık gelir. Küme küçük olduğu için
 
 ### G3-W2'den G3-W3'e
 
-G3-W2 güncel araçların görüntülerini daha sık kaçırıyordu. 13–19 Aralık'ta Qwen-Image-Bench'ten 18 üretken modelin görüntüleri, eşleştirilmiş gerçek fotoğraflarla birlikte eğitime eklendi. Mimari değişmedi. Kilitli sınavda yeni istemlerde yakalama %88,9'dan %96,3'e, eğitimde olmayan beş üretken modelde %70,3'ten %83,8'e çıktı (ortak eşik). Önceden yazılan sekiz beklenti tuttu, daha eski +10 puan hedefi tutmadı. COCOAI ve WildAIGC'de site artık daha az "YZ" diyor. G3-W3 19 Aralık'ta siteye alındı. [Sınav sonuçları](w3j_results.md) · [Model kartı](model_card_g3w3.md)
+G3-W2 güncel araçların görüntülerini daha sık kaçırıyordu. 13–19 Aralık'ta Qwen-Image-Bench'ten 18 üretken modelin görüntüleri, eşleştirilmiş gerçek fotoğraflarla birlikte eğitime eklendi. Mimari değişmedi. Kilitli sınavda yeni istemlerde yakalama %88,9'dan %96,3'e, bu sürümleriyle eğitimde olmayan beş üretken modelde %70,3'ten %83,8'e çıktı (ortak eşik). İkisinin eski sürümlerinden az sayıda örnek eğitimde vardı; şirketi de hiç görülmemiş üç modelde artış %62,8'den %82,0'a oldu. Önceden yazılan sekiz beklenti tuttu, daha eski +10 puan hedefi tutmadı. COCOAI ve WildAIGC'de site artık daha az "YZ" diyor. G3-W3 19 Aralık'ta siteye alındı. [Sınav sonuçları](w3j_results.md) · [Model kartı](model_card_g3w3.md)
 
 ### Neden beş ağ?
 

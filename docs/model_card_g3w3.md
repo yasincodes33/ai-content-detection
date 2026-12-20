@@ -71,7 +71,7 @@ Betimleyicidir; model ve sınırlar bunlara göre değişmedi. Oranlar sitenin "
 
 ### Yüzdeye ne kadar güvenebiliriz?
 
-Kalibrasyon hatası (ECE), 15 aralık, iki sınıf eşit ağırlıklı; düşük iyidir. Sınav belgesindeki değerler 10 aralıkla hesaplandığı için biraz farklıdır.
+Kalibrasyon hatası (ECE), 15 aralık, iki sınıf eşit ağırlıklı; düşük iyidir. Sınav belgesindeki değerler 10 aralıkla ve bazı kümelerde başka görüntü gruplarıyla (OpenFake'te yalnız DOCCI gerçekleri, Frontier'de dört kopya birlikte) hesaplandığı için farklıdır.
 
 | Küme | G3-W2 | G3-W3 | G3-W3, %95 aralık |
 |---|---:|---:|---:|

@@ -38,7 +38,7 @@
 | 3. F_b16 − R_b16F sıfırdan büyük | +3,9 [2,7, 5,1] | Diziliş renkten daha belirleyici |
 | 4. Eşitleme işleminin etkisi en fazla 5 puan | en çok +1,0 [0,5, 1,6] | İşlem tek başına yanıltmıyor |
 
-- **Karar renk tonundan gelmiyor.** Gerçeğin tonlarını birebir taşıyan sahteye "yapay zekâ" deme oranı düşmüyor.
+- **Bu testte karar renk tonundan gelmiyor.** (Sonradan yapılan [yeniden üretim deneyinde](w3n_results.md) tonun küçük, rengin ise belirgin bir payı çıktı.) Gerçeğin tonlarını birebir taşıyan sahteye "yapay zekâ" deme oranı düşmüyor.
 - **Küçük bloklarda renkler eşitlenince oran üçte bire iniyor.** Bu işlem ince dokuyu da gerçeğe yaklaştırıyor; sonuç, kararın birkaç piksellik dokuda olmasıyla uyumlu.
 - **Olumsuz sonuç:** Sitenin modeli bu sahtelerin yalnız %13,9'una "yapay zekâ" diyor (G3-W2'de %17,0), %77'sine "gerçek" diyor. Yalnız kod çözücüden geçmiş gerçek bir fotoğraf zor bir örnektir. AUC değişmedi (83,5 → 83,2); fark sınırın yükselmesinden.
 
