@@ -1,0 +1,31 @@
+{
+  "time": "2026-12-20T15:17:25",
+  "protocol_sha256": "651534f55adfb40d95a508cb912629aa3f9eab63123cb7de5ae67bb2055568a7",
+  "model_sha256": "0786f00bdde42506522b2afb16ac18330eadaa11224701a15fde903fd48deaae",
+  "images": 4809,
+  "refused_by_site": {
+    "openfake_real / too_large": 1,
+    "reddit_real / too_large": 1
+  },
+  "expectations": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "small_effect": true,
+  "versions": {
+    "site": {
+      "pillow": "13.0.0",
+      "jpeg": "8.0",
+      "jpeg_turbo": true,
+      "webp": "1.6.0"
+    },
+    "analysis": {
+      "pillow": "10.4.0",
+      "jpeg": "9.0",
+      "jpeg_turbo": false,
+      "webp": "1.3.2"
+    }
+  }
+}

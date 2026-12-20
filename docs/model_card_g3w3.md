@@ -83,6 +83,8 @@ Kalibrasyon hatası (ECE), 15 aralık, iki sınıf eşit ağırlıklı; düşük
 
 Bu değerler tek bir fotoğrafın yanılma olasılığı değildir. [Bütün kümeler](../results/g3w3/w3o/w3o_calibration.csv)
 
+**Görüntü okuyucusu:** Site ile analiz ortamı JPEG'i farklı kütüphanelerle açar. Aynı 4.809 geliştirme görüntüsünde sitenin cevabı yalnız 24'ünde (%0,5) değişti; "gerçek" ile "yapay zekâ" arasında doğrudan geçiş olmadı ([ayrıntı](w3p_results.md)).
+
 ## Bilinen zayıflıklar
 
 - **2022–2024 modelleri:** COCOAI'de "YZ" cevabı azaldı, en çok Midjourney v6'da (%78,9 → %68,5). Kaybın çoğu kararsıza gitti. Midjourney v6'da yüzdeler de daha yanıltıcı (ECE %10,8 → %14,3).
